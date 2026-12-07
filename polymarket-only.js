@@ -257,3 +257,52 @@
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
 })();
+
+// Dec 7 2026 (Aidan: "For Bet365 and Polymarket, only include those sites"; he chose removing leftover text that names other books):
+// every sentence on the page that names another sportsbook or exchange is taken out as the page draws it (notes, "How this works",
+// status lines, tooltips). Code, inputs and this site's own book are left alone.
+(function () {
+  var BK = window.BOOK_ONLY || {}; if (!BK.scrub) return;
+  var OTHER = /\b(FanDuel|BetMGM|Caesars(?! Superdome| Palace| Forum)|Fanatics|DraftKings|theScore(?: Bet)?|Novig|Kalshi|BetRivers|Hard Rock(?! Stadium| Cafe| Hotel)(?: Bet)?|Polymarket|bet ?365|ESPN ?Bet|BestFightOdds)\b/i;
+  var OWN = new RegExp('^' + String(BK.name || '').replace(/(\d+)/, ' ?$1') + '$', 'i');
+  var names = function (s) { var re = new RegExp(OTHER.source, 'gi'), m, out = []; while ((m = re.exec(s))) out.push(m[0]); return out; };
+  var bad = function (s) { return names(s).some(function (n) { return !OWN.test(n); }); };
+  function clean(s) {
+    if (!bad(s)) return s;
+    // split into sentences (keeping their spacing) and drop the ones that name another book
+    var t = s.split(/((?<=[.!?;])\s+|\n)/), out = '';
+    for (var i = 0; i < t.length; i += 2) if (!bad(t[i])) out += t[i] + (t[i + 1] || '');
+    return out;
+  }
+  var SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|CODE|PRE|NOSCRIPT)$/;
+  function fixText(n) {
+    var p = n.parentNode; if (!p || SKIP.test(p.nodeName) || p.isContentEditable) return;
+    var v = n.nodeValue; if (!v || !OTHER.test(v)) return;
+    var c = clean(v); if (c === v) return;
+    n.nodeValue = c;
+    // an element left with no text at all (e.g. a one-line note) is hidden
+    var el = p; if (!c.trim() && el.nodeType === 1 && !el.textContent.trim() && !el.querySelector('img,svg,canvas,input,button')) el.style.display = 'none';
+  }
+  function fixAttrs(el) {
+    ['title', 'aria-label', 'data-tip'].forEach(function (a) { var v = el.getAttribute && el.getAttribute(a); if (v && OTHER.test(v)) { var c = clean(v); if (c !== v) el.setAttribute(a, c); } });
+  }
+  function scan(root) {
+    if (!root) return;
+    if (root.nodeType === 3) return fixText(root);
+    if (root.nodeType !== 1 || SKIP.test(root.nodeName)) return;
+    fixAttrs(root);
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT), n;
+    while ((n = w.nextNode())) { if (n.nodeType === 3) fixText(n); else fixAttrs(n); }
+  }
+  var start = function () {
+    scan(document.body);
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        if (m.type === 'characterData') fixText(m.target);
+        else if (m.type === 'attributes') fixAttrs(m.target);
+        else m.addedNodes.forEach(scan);
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title', 'aria-label', 'data-tip'] });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();

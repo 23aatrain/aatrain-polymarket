@@ -79,7 +79,7 @@ def main():
                 n = t.count(old); t = t.replace(old, new)
             if not n: warn.append(f'{f}: no match for {str(getattr(old, "pattern", old))[:70]!r}')
         open(p, 'w', encoding='utf-8').write(t)
-    cfg = json.dumps({k: BK[k] for k in ('id', 'name', 'bg', 'fg', 'line') if k in BK})
+    cfg = json.dumps({k: BK[k] for k in ('id', 'name', 'bg', 'fg', 'line', 'scrub') if k in BK})
     tag = '<script>window.BOOK_ONLY=%s</script><script src="%s"></script>' % (cfg, BK.get('script', 'book-only.js'))
     for f in os.listdir(OUT):
         if not f.endswith('.html'): continue
