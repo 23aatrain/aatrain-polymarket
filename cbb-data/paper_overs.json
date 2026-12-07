@@ -1,0 +1,193 @@
+{
+ "rule": "Over the closing total when regulars who sat out their last game add up to 30%+ of the two teams' production (2025-26 and 2026-27: 267-218, 55.1%, vs the DraftKings close). Paper only, not a bet.",
+ "bets": [
+  {
+   "key": "2026-12-05|Stony Brook|Maine",
+   "date": "2026-12-05",
+   "start": "2026-12-05T13:00:00-05:00",
+   "away": "Stony Brook",
+   "home": "Maine",
+   "miss_val": 0.417,
+   "away_out": [
+    "Collin O'Connor",
+    "Ozgur Cengiz"
+   ],
+   "home_out": [
+    "Killian Gribben",
+    "Villiam Garcia Adsten"
+   ],
+   "model_total": 135.5,
+   "close": 134.5,
+   "final": 115.0,
+   "result": "Loss"
+  },
+  {
+   "key": "2026-12-05|Illinois State|Chicago State",
+   "date": "2026-12-05",
+   "start": "2026-12-05T14:00:00-05:00",
+   "away": "Illinois State",
+   "home": "Chicago State",
+   "miss_val": 0.318,
+   "away_out": [
+    "Demarion Burch"
+   ],
+   "home_out": [
+    "Will Lovings-Watts",
+    "Malik Olafioye"
+   ],
+   "model_total": 147.5,
+   "close": 139.5,
+   "final": 117.0,
+   "result": "Loss"
+  },
+  {
+   "key": "2026-12-05|Sacramento State|Utah Valley",
+   "date": "2026-12-05",
+   "start": "2026-12-05T16:00:00-05:00",
+   "away": "Sacramento State",
+   "home": "Utah Valley",
+   "miss_val": 0.311,
+   "away_out": [
+    "Mikey Williams"
+   ],
+   "home_out": [
+    "Isaac Hawkins"
+   ],
+   "model_total": 157.0,
+   "close": 154.5,
+   "final": 145.0,
+   "result": "Loss"
+  },
+  {
+   "key": "2026-12-05|Houston Christian|McNeese",
+   "date": "2026-12-05",
+   "start": "2026-12-05T17:00:00-05:00",
+   "away": "Houston Christian",
+   "home": "McNeese",
+   "miss_val": 0.328,
+   "away_out": [
+    "Mambourou Mara"
+   ],
+   "home_out": [
+    "Larry Johnson"
+   ],
+   "model_total": 147.5,
+   "close": 140.5,
+   "final": 164.0,
+   "result": "Win"
+  },
+  {
+   "key": "2026-12-05|Army|UAlbany",
+   "date": "2026-12-05",
+   "start": "2026-12-05T19:00:00-05:00",
+   "away": "Army",
+   "home": "UAlbany",
+   "miss_val": 0.319,
+   "away_out": [
+    "Kevin McCarthy"
+   ],
+   "home_out": [
+    "Ollie Engen"
+   ],
+   "model_total": 140.0,
+   "close": 142.5,
+   "final": 179.0,
+   "result": "Win"
+  },
+  {
+   "key": "2026-12-06|Vermont|Florida",
+   "date": "2026-12-06",
+   "start": "2026-12-06T12:00:00-05:00",
+   "away": "Vermont",
+   "home": "Florida",
+   "miss_val": 0.384,
+   "away_out": [
+    "Gus Yalden",
+    "Darrel Yepdo"
+   ],
+   "home_out": [
+    "Boogie Fland"
+   ],
+   "model_total": 151.0,
+   "close": 141.5,
+   "final": 134.0,
+   "result": "Loss"
+  },
+  {
+   "key": "2026-12-06|Louisiana|Tulane",
+   "date": "2026-12-06",
+   "start": "2026-12-06T14:00:00-05:00",
+   "away": "Louisiana",
+   "home": "Tulane",
+   "miss_val": 0.322,
+   "away_out": [
+    "Mekhi Cooper"
+   ],
+   "home_out": [
+    "Joah Chappelle"
+   ],
+   "model_total": 137.0,
+   "close": 132.5,
+   "final": 151.0,
+   "result": "Win"
+  },
+  {
+   "key": "2026-12-08|Binghamton|Delaware State",
+   "date": "2026-12-08",
+   "start": "2026-12-08T19:30:00-05:00",
+   "away": "Binghamton",
+   "home": "Delaware State",
+   "miss_val": 0.399,
+   "away_out": [
+    "Jeremiah Quigley"
+   ],
+   "home_out": [
+    "Nehemiah Reedus"
+   ],
+   "model_total": 138.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-09|UMass Lowell|Sacred Heart",
+   "date": "2026-12-09",
+   "start": "2026-12-09T11:00:00-05:00",
+   "away": "UMass Lowell",
+   "home": "Sacred Heart",
+   "miss_val": 0.319,
+   "away_out": [],
+   "home_out": [
+    "Jaylen Robinson",
+    "Jojo Wallace"
+   ],
+   "model_total": 158.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-09|Prairie View A&M|Pepperdine",
+   "date": "2026-12-09",
+   "start": "2026-12-09T21:30:00-05:00",
+   "away": "Prairie View A&M",
+   "home": "Pepperdine",
+   "miss_val": 0.318,
+   "away_out": [
+    "Anthony Gause",
+    "Davis Bynum"
+   ],
+   "home_out": [],
+   "model_total": 145.5,
+   "close": null,
+   "final": null,
+   "result": null
+  }
+ ],
+ "record": {
+  "w": 3,
+  "l": 4,
+  "p": 0,
+  "open": 3
+ }
+}

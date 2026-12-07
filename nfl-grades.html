@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en" data-sport="nflgrades">
+<head>
+<script>window.BOOK_ONLY={"id": 69, "name": "Polymarket"}</script><script src="polymarket-only.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NFL Team Grades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/* NFL Team Grades on the prop-card site: same "night court" look. Data lives in nfl-data/ (copied from the weekly NFL model run). */
+:root{
+  --bg:#0c0d1c; --bg2:#14152b; --surface:#1a1b33; --surface2:#222440; --fg:#f4f6fb; --muted:#9aa3b8; --line:#2c2e52;
+  --accent:#ff8a3d; --good:#3ddc84; --bad:#ff6b72; --warn:#ffc24b; --chip:#262848;
+  --display:"Bebas Neue","Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root{
+  --bg:#f1f2f8; --bg2:#e7e9f4; --surface:#ffffff; --surface2:#f6f7fb; --fg:#12132a; --muted:#565d74; --line:#d9dcea;
+  --accent:#c2410c; --good:#15803d; --bad:#c0262f; --warn:#8a5a00; --chip:#eef0f8; color-scheme:light}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;
+  background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--accent) 18%,var(--bg2)) 0%,var(--bg) 55%) fixed,var(--bg)}
+.wrap{max-width:1100px;margin:0 auto;padding:20px max(14px,env(safe-area-inset-left,0px)) 56px;display:flex;flex-direction:column;gap:16px}
+.switch{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:22px}
+.switch a{font-family:var(--cond);font-size:15px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:999px}
+.switch a:hover{color:var(--fg)} .switch a[aria-current="page"]{background:var(--accent);color:var(--bg)}
+.eyebrow{font-family:var(--cond);font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,13.4vw,64px);line-height:.9;margin:0;letter-spacing:.02em}
+h2{font-family:var(--cond);font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+p.sub,.hint{margin:0;color:var(--muted);font-size:14px}
+.card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font-family:var(--cond);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input,button{font:inherit;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+button{cursor:pointer}
+button.ov{font-size:13px;padding:3px 9px;border-radius:999px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+th{font-family:var(--cond);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:700;padding:6px;white-space:nowrap;position:sticky;top:0;background:var(--surface)}
+th[data-k]{cursor:pointer} th[data-k]:hover{color:var(--fg)} th.sorted{color:var(--accent)}
+td{padding:6px;border-top:1px solid var(--line);white-space:nowrap}
+td.n,th.n{text-align:right}
+.up{color:var(--good)} .down{color:var(--bad)}
+.gr{display:inline-block;min-width:26px;text-align:center;font-family:var(--cond);font-weight:700;border-radius:6px;padding:0 6px;background:var(--chip)}
+.gr.A{background:var(--good);color:var(--bg)} .gr.B{background:color-mix(in srgb,var(--good) 45%,var(--chip))} .gr.C{background:color-mix(in srgb,var(--warn) 35%,var(--chip))}
+.bar{height:8px;border-radius:4px;background:var(--accent);opacity:.85}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tile b{display:block;font-family:var(--display);font-weight:400;font-size:30px;line-height:1}
+.tile span{font-family:var(--cond);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.calc{font-size:17px} .calc b{font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:.02em}
+a{color:var(--accent)}
+.tl{width:22px;height:22px;border-radius:22%;vertical-align:-5px;margin-right:7px}
+.mx{display:inline-grid;grid-template-columns:auto 2.7em 1.3em auto 2.7em;align-items:center;column-gap:4px;white-space:nowrap} .mx .tl{margin-right:0} .mx .at{color:var(--muted);font-size:12.5px;text-align:center}
+.wp{display:grid;grid-template-columns:2.7em 3.2em;column-gap:4px;white-space:nowrap} .wp b:nth-child(odd){text-align:left} .wp b:nth-child(even){text-align:right}
+h3{font-family:var(--cond);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+[hidden]{display:none!important}
+#gTable tbody tr.tr-team{cursor:pointer} #gTable tbody tr.tr-team:hover td{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+#gTable tbody tr.tr-team.open td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+#gTable td.tp{white-space:normal;padding:12px 8px 16px;background:var(--surface)}
+.tp-in{position:sticky;left:8px}
+.tp-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:8px}
+.tp-head .tl{width:34px;height:34px}
+.tp-head h4{margin:0;font-family:var(--display);font-weight:400;font-size:30px;line-height:1;letter-spacing:.02em}
+.ov-tiles{grid-template-columns:repeat(3,minmax(0,150px));margin:0 0 8px}
+table.ts{max-width:560px;font-size:14px} table.ts .rk{display:inline-block;min-width:3.1em;text-align:right}
+@media (max-width:480px){table.ts{font-size:12.5px} table.ts th,table.ts td{padding:4px 3px} table.ts tbody th{font-size:12.5px;width:34%} table.ts .rk{min-width:2.5em} table.ts thead th{font-size:11px;letter-spacing:.04em;white-space:normal}} table.ts th,table.ts td{position:static;background:none;padding:5px 6px} table.ts tbody th{font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;color:var(--fg);font-weight:500;white-space:normal}
+.simbtn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-family:var(--cond);font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--bg);background:var(--accent);padding:9px 16px;border-radius:999px}
+.simbtn:hover{filter:brightness(1.08)} .simbtn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+</style>
+</head>
+<body><script src="site-nav.js"></script>
+<div class="wrap">
+  <header>
+    <div class="eyebrow" id="eyebrow">NFL · model</div>
+    <h1>NFL Team Grades</h1>
+    <p class="sub">Each team's nfelo rating plus its QB adjustment and an injury adjustment, turned into a model spread for every game and compared with the market line, plus a separate over/under model and home field numbers. Information only: across 2016–2026 the spread model and the over/under model have both missed by slightly more than the closing lines have.</p>
+    <a class="simbtn" href="nfl-sim.html">2026 NFL Playoff Simulator →</a>
+  </header>
+
+  <div class="tiles" id="sumTiles"></div>
+
+  <section class="card" aria-label="Matchup calculator">
+    <h2>Matchup calculator</h2>
+    <div class="row">
+      <select id="cAway" aria-label="Away team"></select><span>at</span><select id="cHome" aria-label="Home team"></select>
+      <label class="row" style="gap:6px"><input type="checkbox" id="cNeutral"> Neutral site</label>
+    </div>
+    <p class="calc" id="cOut" style="margin:10px 0 0"></p>
+    <p class="hint" style="margin-top:6px">A quick estimate: the rating gap (team rating + QB adjustment + injuries, times the model's 1.048 weight) plus the typical home edge (see the Home field tab). The weekly model also adds game context (byes, travel, divisional games) and rest, so its numbers on the "This week" tab can differ by a point or two.</p>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="grades" aria-selected="true">Team grades</button>
+    <button role="tab" data-t="spreads" aria-selected="false">This week</button>
+    <button role="tab" data-t="inj" aria-selected="false">Injuries</button>
+    <button role="tab" data-t="totals" aria-selected="false">Over/unders</button>
+    <button role="tab" data-t="hfa" aria-selected="false">Home field</button>
+    <button role="tab" data-t="model" aria-selected="false">Model bets</button>
+    <button role="tab" data-t="tiers" aria-selected="false">Record by bet grade</button>
+    <button role="tab" data-t="seasons" aria-selected="false">By season</button>
+  </div>
+
+  <section class="card" id="p-grades">
+    <div class="row" style="margin-bottom:10px"><input id="q" placeholder="Search team or QB" aria-label="Search"><span class="hint" id="gCount"></span></div>
+    <p class="hint" style="margin:-4px 0 8px">Tap a team for its season stats and rankings, offense and defense.</p>
+    <div class="scroll"><table id="gTable"></table></div>
+  </section>
+  <section class="card" id="p-spreads" hidden>
+    <p class="hint" style="margin-bottom:8px">Model spread against the market line when the model ran. Gap = how far apart they are; A and B grades are the model's bets. <b>Win %</b> is each team's chance to win the game outright, from the model spread (model margin turned into a win chance; a little overconfident, and not tested against moneyline prices). The Record by bet grade tab shows how often each grade's side covered. The Injuries tab lists the players moving each team's number. Tap a game for every live line in the <a href="lines.html">Line Shop</a>.</p>
+    <div class="scroll"><table id="sTable"></table></div>
+  </section>
+  <section class="card" id="p-inj" hidden>
+    <div class="row" style="margin-bottom:8px"><select id="iPick" aria-label="Game or team"></select><span class="hint" id="iSum"></span></div>
+    <p class="hint" style="margin-bottom:8px">The players behind each team's injury number this week, which feeds the team grade and the model spread. <b>Points</b> is what the player adds to (green) or takes from (red) his team in the model: his usual snap share times his <b>chance to play</b>, minus how much of him recent results already contain, weighted by his Madden rating. A star who is out but has missed most recent games costs little, because the team's results already show life without him; a player coming back counts as a plus. Only players worth 0.1 points or more are listed. The Injuries column on the Team grades tab is the team's total compared with the league average, so it isn't simply the sum of these rows.</p>
+    <div class="scroll"><table id="iTable"></table></div>
+    <h3>Set a player's status yourself</h3>
+    <p class="hint" style="margin-bottom:8px">When you know more than the injury report (a questionable player is confirmed active, or a late scratch), tap <b>Playing</b> or <b>Out</b> next to the player, or use the form for someone who isn't listed. It saves straight from this page; the model then reruns by itself and the page updates in about five minutes, with the player shown as "set by hand". <b>Use report</b> shows next to a player you have set by hand and takes your setting off again. A setting only applies to the week shown.</p>
+    <div class="row"><select id="oTeam" aria-label="Team"></select><input id="oPlayer" list="oPlayers" placeholder="Player's full name" aria-label="Player"><datalist id="oPlayers"></datalist>
+      <select id="oWhat" aria-label="Status"><option value="1">Playing</option><option value="0">Out</option><option value="clear">Use report</option></select><button type="button" id="oGo">Save</button></div>
+    <p class="hint" id="oMsg" style="margin-top:6px" role="status"></p>
+    <details id="oSetup" style="margin-top:8px"><summary class="hint" style="cursor:pointer">One-time setup on this device: GitHub access token <span id="oTokState"></span></summary>
+      <p class="hint" style="margin:6px 0">So this page can save without opening GitHub, give it an access token that can only write to this repo. On GitHub: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">create a fine-grained token</a>, set Repository access to <b>Only select repositories: prop-card</b>, and under Repository permissions set <b>Contents: Read and write</b>. Paste it here. It is stored only in this browser, so do this once on each device you use; without it, a tap opens GitHub's pre-filled page instead.</p>
+      <div class="row"><input id="oTok" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="GitHub access token" style="flex:1;min-width:180px"><button type="button" id="oTokSave">Save token</button><button type="button" id="oTokDel">Remove</button></div>
+    </details>
+  </section>
+  <section class="card" id="p-totals" hidden>
+    <p class="hint" style="margin-bottom:8px">Model total against the market total when the model ran, with each team's projected points (the model total split by the model spread). The total comes from each team's scoring and defense ratings (updated after every game), both QBs, the roof, wind and cold, and injuries on offense and defense. It never looks at the betting line.</p>
+    <div class="scroll"><table id="oTable"></table></div>
+    <h3>How the over/under model has done</h3>
+    <div class="tiles" id="oTiles" style="margin-bottom:10px"></div>
+    <p class="hint" style="margin-bottom:8px">Walk-forward results against closing totals, by how far the model was from the line. 52.4% breaks even at -110. No grade has cleared that, so treat these as information, not bets.</p>
+    <div class="scroll"><table id="otTable"></table></div>
+  </section>
+  <section class="card" id="p-hfa" hidden>
+    <div class="tiles" id="hTiles" style="margin-bottom:10px"></div>
+    <p class="hint" style="margin-bottom:8px"><b>Home edge</b> is the estimate for each team, in points. It starts from how much better the team has done at home than on the road over the last 10 seasons compared with what the model expected (<b>Raw</b>), then keeps only the share of team-to-team differences that isn't luck (about <span id="hShare">a third</span>). <b>This week</b> is the home field number actually inside this week's model spread: the league edge adjusted for travel, time zones, byes, surface and divisional games.</p>
+    <div class="scroll"><table id="hTable"></table></div>
+    <p class="hint" style="margin:8px 0 0">Tested on 2018 through this season, adding team-by-team home edges did not make the spread model more accurate, so the grades and spreads don't use them.</p>
+    <h3>Home field by season</h3>
+    <p class="hint" style="margin-bottom:8px">Home edge = how many points better home teams did than the ratings, rest and injuries said, in non-neutral games.</p>
+    <div class="scroll"><table id="hsTable"></table></div>
+  </section>
+  <section class="card" id="p-model" hidden>
+    <div class="tiles" id="mTiles" style="margin-bottom:12px"></div>
+    <div class="scroll"><table id="mTable"></table></div>
+  </section>
+  <section class="card" id="p-tiers" hidden>
+    <p class="hint" style="margin-bottom:8px">Walk-forward results against closing lines, 2016 through this season, by how far the model was from the line. 52.4% covers break even at -110.</p>
+    <div class="scroll"><table id="tTable"></table></div>
+  </section>
+  <section class="card" id="p-seasons" hidden>
+    <p class="hint" style="margin-bottom:8px">Average miss on the final margin (lower is better) for the model, the model without injuries, and the market's closing line, plus the A and B bets' record each season.</p>
+    <div class="scroll"><table id="ssTable"></table></div>
+  </section>
+  <p class="hint" id="foot"></p>
+</div>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parseCSV(t){ const rows=[]; let r=[], f='', q=false; for (let i=0;i<t.length;i++){ const c=t[i];
+  if (q){ if (c==='"'){ if (t[i+1]==='"'){ f+='"'; i++; } else q=false; } else f+=c; }
+  else if (c==='"') q=true; else if (c===','){ r.push(f); f=''; } else if (c==='\n'||c==='\r'){ if (c==='\r'&&t[i+1]==='\n') i++; r.push(f); rows.push(r); r=[]; f=''; } else f+=c; }
+  if (f!==''||r.length){ r.push(f); rows.push(r); }
+  const hd = rows.shift(); return rows.filter(x=>x.length>1).map(x=>Object.fromEntries(hd.map((k,i)=>[k,x[i]??''])));
+}
+const load = async f => parseCSV(await (await fetch('nfl-data/' + f + '?t=' + Math.floor(Date.now()/60000))).text());
+const num = v => v === '' || v == null || isNaN(+v) ? null : +v;
+const sgn = v => v > 0 ? '+' + v : String(v);
+let G = [], S = [], M = [], T = [], SS = [], O = [], OT = [], OSUM = {}, H = [], HS = [], SUM = {}, meta = {}, INJ = [];
+const INJ_ST = { roster_out: 'Off the active roster (IR, PUP, suspended or released)', out: 'Out or doubtful', qL: 'Questionable', qN: 'Questionable, missed last game',
+  listedL: 'On the injury report, no game status', listedN: 'On the injury report, missed last game', noneL: 'Not on the report', noneN: 'Not on the report, did not play last game',
+  confirmed: 'Confirmed playing (set by hand)', ruled_out: 'Ruled out (set by hand)' };
+
+const logo = t => `<img class="tl" src="logos/nfl/${esc(t)}.png" alt="" loading="lazy">`;
+const mx = m => { const [a, h] = String(m).split('@').map(x => x.trim()); return `<span class="mx">${logo(a)}<span>${esc(a)}</span><span class="at">@</span>${logo(h)}<span>${esc(h)}</span></span>`; };   // fixed-width slots so every row lines up
+function table(el, cols, rows, sortKey, desc, rowKey, onDraw){
+  let key = sortKey, d = desc;
+  const draw = () => {
+    const sorted = [...rows].sort((a,b) => { const x = a[key], y = b[key]; const nx = num(x), ny = num(y);
+      const c = (nx != null && ny != null) ? nx - ny : String(x).localeCompare(String(y)); return d ? -c : c; });
+    el.innerHTML = `<thead><tr>${cols.map(c=>`<th data-k="${c.k}" class="${c.n?'n':''} ${c.k===key?'sorted':''}">${esc(c.h)}${c.k===key?(d?' ▾':' ▴'):''}</th>`).join('')}</tr></thead>
+      <tbody>${sorted.map(r=>`<tr${rowKey ? ` class="tr-team" tabindex="0" data-key="${esc(r[rowKey])}"` : ''}>${cols.map(c=>`<td class="${c.n?'n':''}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    el.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => { const k = th.dataset.k; if (k === key) d = !d; else { key = k; d = !!cols.find(c=>c.k===k).n; } draw(); });
+    if (onDraw) onDraw();
+  };
+  draw();
+}
+const pm = v => { const n = num(v); return n == null ? '' : `<span class="${n>0?'up':n<0?'down':''}">${sgn(n.toFixed(1))}</span>`; };
+const grade = g => g ? `<span class="gr ${esc(g)}">${esc(g)}</span>` : '';
+const homeLine = m => { const v = -num(m); return v === 0 ? 'PK' : (v > 0 ? '+' + v : String(v)); };      // nflverse home margin -> home spread
+const fav = (r, k) => { const v = num(r[k]); if (v == null) return ''; const [a, h] = r.matchup.split('@').map(s=>s.trim()); return v === 0 ? 'Pick\u2019em' : v > 0 ? `${h} -${v}` : `${a} -${-v}`; };
+function drawGrades(){
+  const q = $('#q').value.trim().toLowerCase();
+  const rows = G.filter(r => !q || (r.team + ' ' + r.qb).toLowerCase().includes(q));
+  $('#gCount').textContent = `${rows.length} of ${G.length} teams`;
+  const max = Math.max(...G.map(r=>+r.grade));
+  table($('#gTable'), [
+    {k:'rank',h:'#',n:1}, {k:'team',h:'Team',f:r=>`${logo(r.team)}<b>${esc(r.team)}</b>`}, {k:'record',h:'Rec'},
+    {k:'grade',h:'Grade',n:1,f:r=>`<div style="display:flex;align-items:center;gap:8px;justify-content:flex-end"><div class="bar" style="width:${Math.round(60*(+r.grade-35)/(max-35))}px"></div><b>${esc(r.grade)}</b></div>`},
+    {k:'team_rating',h:'Team rating',n:1,f:r=>pm(r.team_rating)}, {k:'qb_adj',h:'QB adj',n:1,f:r=>pm(r.qb_adj)}, {k:'injuries',h:'Injuries',n:1,f:r=>pm(r.injuries)},
+    {k:'qb',h:'QB'}, {k:'note',h:'Note',f:r=>`<span class="hint">${esc(r.note)}</span>`}
+  ], rows, 'rank', false, 'team', () => { if (OPEN_TEAM) openTeam(OPEN_TEAM, true); });
+}
+// ---------- Team panel (Aidan, Dec 1 2026: tap a team for "their team stats and rankings") ----------
+// Season stats from nfl_matchups.json "teams" (built by tools/build_nfl_matchups.py from nflverse play-by-play and final scores):
+// offense and defense (what it allowed), each ranked 1-32 with 1 = best; "adj" = rank after adjusting for the opponents faced.
+let OPEN_TEAM = null, MU = null;
+const ordn = n => n + (['th','st','nd','rd'][(n%100>10&&n%100<14)?0:n%10]||'th');
+const TS_ROWS = [
+  ['ppg', 'Points per game', v => v.toFixed(1)], ['ypp', 'Yards per play', v => v.toFixed(2)], ['epa', 'EPA per play', v => (v>0?'+':'') + v.toFixed(3)],
+  ['rush_epa', 'Rushing EPA per play', v => (v>0?'+':'') + v.toFixed(3)], ['pass_epa', 'Passing EPA per dropback', v => (v>0?'+':'') + v.toFixed(3)],
+  ['sr', 'Success rate', v => (100*v).toFixed(1) + '%'], ['third', '3rd-down conversions', v => (100*v).toFixed(1) + '%'],
+  ['expl', 'Explosive plays', v => (100*v).toFixed(1) + '%'], ['stuff', 'Runs stuffed', v => (100*v).toFixed(1) + '%'],
+  ['sack_rate', 'Sack rate', v => (100*v).toFixed(1) + '%'], ['to_pg', 'Turnovers per game', v => v.toFixed(2)],
+  ['plays', 'Plays per game', v => v.toFixed(1)], ['pass_rate', 'Pass rate', v => (100*v).toFixed(1) + '%']
+];
+const tsCell = (u, f) => { if (!u) return '<td class="n"></td>';
+  if (u.rank == null) return `<td class="n">${f(u.v)}</td>`;
+  const c = u.rank <= 8 ? 'up' : u.rank >= 25 ? 'down' : '';
+  return `<td class="n">${f(u.v)} <b class="rk ${c}">${ordn(u.rank)}</b>${u.adj_rank != null && u.adj_rank !== u.rank ? `<br><span class="hint">adj ${ordn(u.adj_rank)}</span>` : ''}</td>`; };
+function stTable(st){
+  if (!st) return '';
+  const pc = v => (100*v).toFixed(1) + '%', yd = v => v.toFixed(1) + ' yds';
+  const R = [['st_epa', 'Special teams EPA per game', v => (v>0?'+':'') + v.toFixed(2)],
+    ['fg_pct', 'Field goals', v => pc(v) + (st.fga != null ? ` <span class="hint">(${st.fga} att${st.fg50 ? ', 50+: ' + esc(st.fg50) : ''})</span>` : '')],
+    ['xp_pct', 'Extra points', pc], ['punt_net', 'Net punt', yd], ['kr_avg', 'Kick return avg', yd], ['pr_avg', 'Punt return avg', yd],
+    ['kr_allowed', 'Kick return avg allowed', yd], ['pr_allowed', 'Punt return avg allowed', yd]];
+  return `<h3 style="margin:12px 0 4px">Special teams</h3><div class="scroll"><table class="ts"><tbody>${R.filter(([k]) => st[k]).map(([k, lbl, f]) => `<tr><th>${lbl}</th>${tsCell(st[k], f)}</tr>`).join('')}</tbody></table></div>`;
+}
+function teamPanel(team){
+  const g = G.find(r => r.team === team); if (!g) return '';
+  let h = `<div class="tp-head">${logo(team)}<h4>${esc(team)}</h4><span>Grade <b>${esc(g.grade)}</b> (#${esc(g.rank)}) · ${esc(g.record)} · QB ${esc(g.qb)}</span>
+    <span class="hint">team rating ${pm(g.team_rating)}, QB adj ${pm(g.qb_adj)}, injuries ${pm(g.injuries)}</span></div>`;
+  const ts = MU && MU.teams && MU.teams[team];
+  if (!ts) return h + '<p class="hint">No season stats for this team yet.</p>';
+  if (ts.overall){ const ov = ts.overall, cls = r => r <= 8 ? 'up' : r >= 25 ? 'down' : '';
+    h += `<div class="tiles ov-tiles"><div class="tile"><b class="${cls(ov.off)}">${ordn(ov.off)}</b><span>Overall offense</span></div><div class="tile"><b class="${cls(ov.def)}">${ordn(ov.def)}</b><span>Overall defense</span></div>${ts.st && ts.st.st_epa ? `<div class="tile"><b class="${cls(ts.st.st_epa.rank)}">${ordn(ts.st.st_epa.rank)}</b><span>Special teams</span></div>` : ''}</div>`; }
+  const rows = TS_ROWS.map(([k, lbl, f]) => { const o = ts.off && ts.off[k], d = ts.def && ts.def[k];
+    return `<tr><th>${lbl}</th>${tsCell(o, f)}${tsCell(d, f)}</tr>`; }).join('');
+  return h + `<div class="scroll"><table class="ts"><thead><tr><th></th><th class="n">Offense · rank</th><th class="n">Defense · rank</th></tr></thead><tbody>${rows}</tbody></table></div>${stTable(ts.st)}
+    <p class="hint" style="margin:6px 0 0">${esc(MU.season)} season through week ${esc(MU.through_week)}, ${esc(ts.gp)} games. Defense = what it allowed. Overall = EPA per play adjusted for the opponents faced (every run and dropback). Special teams = EPA per game on kickoffs, punts, field goals and extra points, both ways (not used by the spread model). Ranks are out of 32, 1st = best (for defense, 1st = allows the least, or forces the most stuffs, sacks and turnovers); <i>adj</i> is the rank after adjusting for the opponents faced. Explosive = runs of 10+ and passes of 20+; passing counts sacks and scrambles; turnovers = interceptions + lost fumbles.</p>`;
+}
+function openTeam(team, keep){
+  const tb = $('#gTable tbody'); if (!tb) return;
+  tb.querySelectorAll('tr.tp-row').forEach(r => r.remove()); tb.querySelectorAll('tr.tr-team.open').forEach(r => { r.classList.remove('open'); r.setAttribute('aria-expanded', 'false'); });
+  if (!keep && OPEN_TEAM === team){ OPEN_TEAM = null; return; }
+  const tr = [...tb.querySelectorAll('tr.tr-team')].find(r => r.dataset.key === team); if (!tr){ OPEN_TEAM = null; return; }
+  OPEN_TEAM = team; tr.classList.add('open'); tr.setAttribute('aria-expanded', 'true');
+  const row = document.createElement('tr'); row.className = 'tp-row';
+  // keep the panel inside the visible part of the scrolling table (phones), not the table's full width
+  const vis = $('#gTable').parentElement.clientWidth - 16;
+  row.innerHTML = `<td class="tp" colspan="${tr.children.length}"><div class="tp-in" style="max-width:${vis}px">${teamPanel(team)}</div></td>`; tr.after(row);
+}
+// Win % (Aidan, Nov 26 2026: "win percentage as in how often a particular team wins the game"): each team's chance to win the
+// game straight up, from the model's expected home margin (model_home): P(home wins) = Phi(model_home / 11.1), the same conversion
+// the pre-game board uses for moneylines (11.0 fits closing spreads to winners 2016-2026, scaled up slightly for the model's error).
+const PHI = x => { const t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989423 * Math.exp(-x * x / 2),
+  q = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x >= 0 ? 1 - q : q; };
+function drawSpreads(){
+  S.forEach(r => { const m = num(r.model_home); const [a, h] = r.matchup.split('@').map(x => x.trim());
+    r.ph = m == null ? null : PHI(m / 11.1); r.win_home = h; r.win_away = a;
+    r.win_side = r.ph == null ? '' : (r.side === h ? r.ph : 1 - r.ph) * 100; });
+  table($('#sTable'), [
+    {k:'grade',h:'Grade',f:r=>grade(r.grade)}, {k:'date',h:'Date'}, {k:'matchup',h:'Game',f:r=>`<a href="lines.html" style="text-decoration:none;color:inherit">${mx(r.matchup)}</a>`},
+    {k:'side',h:'Model side',f:r=>`<b>${esc(r.side)} ${esc(sgn(num(r.line)))}</b>`},
+    {k:'win_side',h:'Win %',n:1,f:r=>{ if (r.ph == null) return ''; const ph = Math.round(r.ph * 100), pa = 100 - ph;
+      return `<span class="wp"><b>${esc(r.win_away)}</b><b>${pa}%</b><b>${esc(r.win_home)}</b><b>${ph}%</b></span>`; }},
+    {k:'gap',h:'Gap',n:1},
+    {k:'model_home',h:'Model',f:r=>fav(r,'model_home')}, {k:'market_home',h:'Market',f:r=>fav(r,'market_home')},
+    {k:'away_qb',h:'QBs',f:r=>`<span class="hint">${esc(r.away_qb)} at ${esc(r.home_qb)}</span>`}
+  ], S, 'gap', true);
+}
+// Injuries tab (Nov 25 2026): nfl-data/injury_detail.csv, the players behind each team's injury number this week.
+// Hand-set statuses (Nov 25 2026): one small file per change in nfl-data/madden/overrides/; tools/nfl_auto.py merges them (later files win)
+// and the workflow reruns the model when one is added. Saved straight from this page with a GitHub token kept in this browser
+// (fine-grained, Contents: read and write on this repo only); with no token, GitHub's pre-filled "new file" page opens instead.
+const GH_REPO = '23aatrain/prop-card', TOK_KEY = 'nflgrades.ghToken';
+const tokGet = () => { try { return localStorage.getItem(TOK_KEY) || ''; } catch (e) { return ''; } };
+const OV_DONE = {};   // team|player -> what you set in this visit, shown until the model has rerun
+function ovFile(team, player, what){
+  const wk = S.length ? S[0].week : (String(meta.label || '').match(/Week (\d+)/) || [])[1], d = S.length ? new Date(S[0].date + 'T12:00:00') : new Date();
+  const season = d.getMonth() >= 7 ? d.getFullYear() : d.getFullYear() - 1, name = String(player).trim().replace(/\s+/g, ' ').replace(/[",]/g, '');
+  if (!wk || !team || !name) return null;
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return { path: `nfl-data/madden/overrides/${season}-wk${wk}-${team}-${slug}-${Math.floor(Date.now() / 1000)}.csv`, name, wk,
+    text: `season,week,team,player,chance_to_play,note\n${season},${wk},${team},${name},${what},set from the Injuries tab\n` };
+}
+const OV_WORD = { '1': 'playing', '0': 'out', clear: 'back to the injury report' };
+async function ovSave(team, player, what){
+  const f = ovFile(team, player, what), msg = $('#oMsg');
+  if (!f){ msg.textContent = 'Pick a team and type the player’s full name.'; return; }
+  const tok = tokGet();
+  if (!tok){
+    window.open(`https://github.com/${GH_REPO}/new/main?filename=${encodeURIComponent(f.path)}&value=${encodeURIComponent(f.text)}`, '_blank', 'noopener');
+    msg.textContent = 'No access token saved on this device, so GitHub opened in a new tab: tap Commit changes there. To save with one tap from here, do the one-time setup below.'; $('#oSetup').open = true; return;
+  }
+  msg.textContent = `Saving ${f.name}…`;
+  try{
+    const r = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${f.path}`, { method: 'PUT',
+      headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: `NFL status set by hand: ${f.name} (${team}) ${OV_WORD[what]}, week ${f.wk}`, content: btoa(unescape(encodeURIComponent(f.text))), branch: 'main' }) });
+    if (!r.ok){
+      msg.textContent = r.status === 401 ? 'GitHub did not accept the saved token (wrong or expired). Save a new one in the setup below; nothing was changed.'
+        : r.status === 403 || r.status === 404 ? 'The saved token can’t write to this repo. It needs access to prop-card with Contents: Read and write. Nothing was changed.'
+        : `GitHub refused the save (error ${r.status}). Nothing was changed.`;
+      if (r.status === 401 || r.status === 403 || r.status === 404) $('#oSetup').open = true; return;
+    }
+    OV_DONE[team + '|' + f.name.toLowerCase()] = what;
+    msg.textContent = `Saved: ${f.name} (${team}) set to ${OV_WORD[what]} at ${new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}. The model is rerunning; reload this page in about five minutes to see the new numbers.`;
+    drawInj();
+  }catch(e){ msg.textContent = 'Could not reach GitHub, so nothing was saved. Check your connection and try again.'; }
+}
+const ovLinks = r => { const done = OV_DONE[r.team + '|' + String(r.player).toLowerCase()];
+  if (done) return `<span class="hint">Saved: ${OV_WORD[done]}. Updating…</span>`;
+  return [['1', 'Playing'], ['0', 'Out'], ['clear', 'Use report']].filter(([v]) => !(v === '1' && r.status === 'confirmed') && !(v === '0' && r.status === 'ruled_out') && !(v === 'clear' && !/^(confirmed|ruled_out)$/.test(r.status)))
+    .map(([v, t]) => `<button type="button" class="ov" data-team="${esc(r.team)}" data-player="${esc(r.player)}" data-what="${v}">${t}</button>`).join(' '); };
+function drawInj(){
+  const sel = $('#iPick');
+  if (!sel.options.length){
+    const tsel = $('#oTeam'); tsel.innerHTML = [...G].map(t => t.team).sort().map(t => `<option>${esc(t)}</option>`).join('');
+    const fill = () => { $('#oPlayers').innerHTML = INJ.filter(r => r.team === tsel.value).map(r => `<option value="${esc(r.player)}">`).join(''); };
+    tsel.addEventListener('change', fill); fill();
+    $('#oGo').addEventListener('click', () => ovSave(tsel.value, $('#oPlayer').value, $('#oWhat').value));
+    $('#iTable').addEventListener('click', e => { const b = e.target.closest('button.ov'); if (b) ovSave(b.dataset.team, b.dataset.player, b.dataset.what); });
+    const tokState = () => { $('#oTokState').textContent = tokGet() ? '(saved on this device)' : '(not set up yet)'; }; tokState();
+    $('#oTokSave').addEventListener('click', () => { const v = $('#oTok').value.trim(); if (!v) return; try { localStorage.setItem(TOK_KEY, v); $('#oTok').value = ''; $('#oMsg').textContent = 'Token saved on this device.'; } catch (e) { $('#oMsg').textContent = 'This browser would not store the token (private browsing?).'; } tokState(); });
+    $('#oTokDel').addEventListener('click', () => { try { localStorage.removeItem(TOK_KEY); } catch (e) {} $('#oMsg').textContent = 'Token removed from this device.'; tokState(); });
+    const games = [...new Set(S.map(r => r.matchup))], teams = [...new Set(INJ.map(r => r.team))].sort();
+    sel.innerHTML = '<option value="">All teams</option>' + games.map(m => `<option value="g:${esc(m)}">${esc(m)}</option>`).join('') + teams.map(t => `<option value="t:${esc(t)}">${esc(t)}</option>`).join('');
+    sel.addEventListener('change', drawInj);
+  }
+  const v = sel.value, want = !v ? null : v.startsWith('g:') ? v.slice(2).split('@').map(x => x.trim()) : [v.slice(2)];
+  const rows = INJ.filter(r => !want || want.includes(r.team));
+  if (!INJ.length){ $('#iSum').textContent = 'No injury detail yet: it is written the next time the model refreshes.'; $('#iTable').innerHTML = ''; return; }
+  $('#iSum').innerHTML = want ? want.map(t => { const g = G.find(x => x.team === t); return g ? `${esc(t)} injuries ${pm(g.injuries)}` : ''; }).join(' · ') : `${rows.length} players`;
+  table($('#iTable'), [
+    {k:'team',h:'Team',f:r=>`${logo(r.team)}<b>${esc(r.team)}</b>`}, {k:'player',h:'Player',f:r=>`<b>${esc(r.player)}</b>`}, {k:'grp',h:'Pos'},
+    {k:'points',h:'Points',n:1,f:r=>pm(r.points)}, {k:'set',h:'Set it yourself',f:r=>ovLinks(r)}, {k:'status',h:'Status',f:r=>esc(INJ_ST[r.status] || r.status)},
+    {k:'chance_to_play',h:'Chance to play',n:1,f:r=>Math.round(100 * +r.chance_to_play) + '%'}, {k:'snap_share',h:'Usual snaps',n:1,f:r=>Math.round(100 * +r.snap_share) + '%'},
+    {k:'already_in_results',h:'Already in results',n:1,f:r=>Math.round(100 * +r.already_in_results) + '%'}, {k:'madden',h:'Madden',n:1}
+  ], rows, 'points', false);
+}
+function drawModel(){
+  let w=0,l=0,p=0; M.forEach(r=>{ if(r.result==='W') w++; else if(r.result==='L') l++; else if(r.result==='P') p++; });
+  $('#mTiles').innerHTML = `<div class="tile"><b>${w}-${l}${p?'-'+p:''}</b><span>Logged model bets</span></div><div class="tile"><b>${sgn((w*100/110-l).toFixed(2))}u</b><span>Units at -110</span></div>`;
+  table($('#mTable'), [
+    {k:'week',h:'Wk',n:1}, {k:'grade',h:'Grade',f:r=>grade(r.grade)}, {k:'matchup',h:'Game',f:r=>mx(r.matchup)}, {k:'side',h:'Side',f:r=>`<b>${esc(r.side)} ${esc(sgn(num(r.line)))}</b>`},
+    {k:'gap',h:'Gap',n:1}, {k:'side_margin',h:'Margin',n:1,f:r=>pm(r.side_margin)},
+    {k:'result',h:'Result',f:r=>r.result==='W'?'<span class="up">Win</span>':r.result==='L'?'<span class="down">Loss</span>':r.result==='P'?'Push':'<span class="hint">Pending</span>'}, {k:'logged',h:'Logged'}
+  ], M, 'week', true);
+}
+function drawTotals(){
+  const [aw, hm] = [r => r.matchup.split('@')[0].trim(), r => r.matchup.split('@')[1].trim()];
+  table($('#oTable'), [
+    {k:'grade',h:'Grade',f:r=>grade(r.grade)}, {k:'date',h:'Date'}, {k:'matchup',h:'Game',f:r=>`<a href="lines.html" style="text-decoration:none;color:inherit">${mx(r.matchup)}</a>`},
+    {k:'side',h:'Model side',f:r=>r.side ? `<b>${esc(r.side)} ${esc(r.market_total)}</b>` : ''}, {k:'gap',h:'Gap',n:1},
+    {k:'model_total',h:'Model',n:1}, {k:'market_total',h:'Market',n:1},
+    {k:'proj_away',h:'Projected score',f:r=>r.proj_away === '' ? '' : `${esc(aw(r))} ${esc(r.proj_away)}, ${esc(hm(r))} ${esc(r.proj_home)}`},
+    {k:'weather',h:'Weather',f:r=>`<span class="hint">${esc(r.weather)}</span>`}
+  ], O, 'gap', true);
+  $('#oTiles').innerHTML = OSUM.games ? `<div class="tile"><b>${esc(OSUM.model_miss)}</b><span>Model miss (pts)</span></div>
+    <div class="tile"><b>${esc(OSUM.market_miss)}</b><span>Market miss (pts)</span></div>
+    <div class="tile"><b>${esc(OSUM.ab_record)}</b><span>A+B since ${esc(OSUM.first_season)}</span></div>
+    <div class="tile"><b>${esc(OSUM.ab_cover)}%</b><span>A+B hit rate</span></div>` : '';
+  table($('#otTable'), [
+    {k:'grade',h:'Grade',f:r=>grade(r.grade)}, {k:'gap',h:'Gap'}, {k:'record',h:'Record'}, {k:'cover',h:'Hit %',n:1,f:r=>`<span class="${+r.cover>=52.4?'up':'down'}">${esc(r.cover)}</span>`},
+    {k:'roi',h:'ROI %',n:1,f:r=>pm(r.roi)}, {k:'recent_record',h:'Since 2024'}, {k:'recent_cover',h:'Since 2024 %',n:1}, {k:'over_record',h:'Overs'}, {k:'under_record',h:'Unders'}
+  ], OT, 'grade', false);
+}
+function drawHfa(){
+  const cur = HS[HS.length - 1] || {}, he = SUM.home_edge;
+  $('#hTiles').innerHTML = `<div class="tile"><b>${esc(he)}</b><span>League home edge (pts)</span></div>
+    <div class="tile"><b>${esc(cur.home_edge ?? '')}</b><span>${esc(cur.season ?? '')} so far</span></div>
+    <div class="tile"><b>${esc(cur.home_win_pct ?? '')}%</b><span>${esc(cur.season ?? '')} home win rate</span></div>`;
+  const vs = H.map(r=>+r.home_edge), mn = Math.min(...vs), mxv = Math.max(...vs);
+  const raws = H.map(r=>+r.raw - +he), ests = H.map(r=>+r.home_edge - +he); const sr = raws.reduce((a,b)=>a+b*b,0), se = raws.reduce((a,b,i)=>a+b*ests[i],0);
+  if (sr > 0) $('#hShare').textContent = Math.round(100*se/sr) + '%';
+  table($('#hTable'), [
+    {k:'team',h:'Team',f:r=>`${logo(r.team)}<b>${esc(r.team)}</b>`},
+    {k:'home_edge',h:'Home edge',n:1,f:r=>`<div style="display:flex;align-items:center;gap:8px;justify-content:flex-end"><div class="bar" style="width:${Math.round(8+52*(+r.home_edge-mn)/Math.max(mxv-mn,.1))}px"></div><b>${esc(r.home_edge)}</b></div>`},
+    {k:'raw',h:'Raw',n:1}, {k:'home_record',h:'Home record (10 yrs)'}, {k:'home_games',h:'Home games',n:1},
+    {k:'this_week',h:'This week',n:1,f:r=>r.this_week === '' ? '<span class="hint">away or bye</span>' : esc(r.this_week)}
+  ], H, 'home_edge', true);
+  table($('#hsTable'), [
+    {k:'season',h:'Season',n:1}, {k:'games',h:'Games',n:1}, {k:'home_edge',h:'Home edge',n:1,f:r=>pm(r.home_edge)}, {k:'home_margin',h:'Avg home margin',n:1,f:r=>pm(r.home_margin)}, {k:'home_win_pct',h:'Home win %',n:1}
+  ], HS, 'season', true);
+}
+function drawTiers(){
+  table($('#tTable'), [
+    {k:'grade',h:'Grade',f:r=>grade(r.grade)}, {k:'gap',h:'Gap'}, {k:'record',h:'Record'}, {k:'cover',h:'Cover %',n:1,f:r=>`<span class="${+r.cover>=52.4?'up':'down'}">${esc(r.cover)}</span>`},
+    {k:'roi',h:'ROI %',n:1,f:r=>pm(r.roi)}, {k:'recent_record',h:'Recent'}, {k:'recent_cover',h:'Recent %',n:1}, {k:'no_injury_record',h:'Without injuries'}
+  ], T, 'grade', false);
+}
+function drawSeasons(){
+  table($('#ssTable'), [
+    {k:'season',h:'Season',n:1}, {k:'games',h:'Games',n:1}, {k:'model_miss',h:'Model miss',n:1,f:r=>`<span class="${+r.model_miss<=+r.market_miss?'up':''}">${esc(r.model_miss)}</span>`},
+    {k:'no_injury_miss',h:'No-injury miss',n:1}, {k:'market_miss',h:'Market miss',n:1}, {k:'ab_record',h:'A+B record'}, {k:'ab_cover',h:'A+B cover %',n:1,f:r=>`<span class="${+r.ab_cover>=52.4?'up':'down'}">${esc(r.ab_cover)}</span>`}
+  ], SS, 'season', true);
+}
+function drawCalc(){
+  const a = G.find(t=>t.team===$('#cAway').value), h = G.find(t=>t.team===$('#cHome').value);
+  if (!a || !h || a === h){ $('#cOut').textContent = 'Pick two different teams.'; return; }
+  const pts = t => +t.team_rating + +t.qb_adj + +t.injuries;
+  const he = $('#cNeutral').checked ? 0 : +(SUM.home_edge || 1.63);
+  const m = 1.048 * (pts(h) - pts(a)) + he;      // > 0: home team by m
+  const f = m >= 0 ? h : a, v = Math.abs(m);
+  $('#cOut').innerHTML = v < 0.25 ? '<b>Pick\u2019em</b>' : `<b>${esc(f.team)} -${v.toFixed(1)}</b> <span class="hint">· ${esc(a.team)} ${pts(a).toFixed(1)} pts (${esc(a.qb)}), ${esc(h.team)} ${pts(h).toFixed(1)} pts (${esc(h.qb)})${he ? ', home edge ' + he : ', neutral site'}</span>`;
+}
+async function init(){
+  try{
+    [G, S, M, T, SS] = await Promise.all(['grades.csv','bets.csv','bet_log.csv','tiers.csv','seasons.csv'].map(load));
+    SUM = (await load('summary.csv'))[0] || {};
+    try{ [O, OT, H, HS] = await Promise.all(['totals.csv','total_tiers.csv','hfa.csv','hfa_seasons.csv'].map(load)); OSUM = (await load('total_summary.csv'))[0] || {}; }catch(e){}
+    try{ INJ = await load('injury_detail.csv'); }catch(e){ INJ = []; }
+    try{ MU = await (await fetch('nfl_matchups.json?t=' + Math.floor(Date.now()/60000))).json(); }catch(e){ MU = null; }
+    meta = await (await fetch('nfl-data/meta.json?t=' + Date.now())).json();
+  }catch(e){ $('#foot').textContent = 'Could not load the model data: ' + e.message; return; }
+  $('#eyebrow').textContent = `NFL · ${meta.label}`;
+  $('#sumTiles').innerHTML = `<div class="tile"><b>${esc(SUM.ab_record)}</b><span>A+B bets since 2016</span></div>
+    <div class="tile"><b>${esc(SUM.ab_cover)}%</b><span>A+B cover rate</span></div>
+    <div class="tile"><b>${esc(SUM.model_miss)}</b><span>Model miss (pts)</span></div>
+    <div class="tile"><b>${esc(SUM.market_miss)}</b><span>Market miss (pts)</span></div>`;
+  $('#foot').innerHTML = `Data from your weekly NFL model run (${esc(meta.run)}; backtest through ${esc(SUM.through)}). The Claude version of this page: <a href="https://claude.ai/artifact/RMBwXsbT7c4vxRpopsyJJy">NFL Team Grades</a>.`;
+  const opts = [...G].sort((a,b)=>a.team.localeCompare(b.team)).map(t=>`<option>${esc(t.team)}</option>`).join('');
+  $('#cAway').innerHTML = opts; $('#cHome').innerHTML = opts; $('#cAway').value = 'JAX'; $('#cHome').value = 'NYG';
+  ['#cAway','#cHome','#cNeutral'].forEach(s => $(s).addEventListener('change', drawCalc));
+  $('#q').addEventListener('input', drawGrades);
+  $('#gTable').addEventListener('click', e => { const tr = e.target.closest('tr.tr-team'); if (tr && !e.target.closest('th')) openTeam(tr.dataset.key); });
+  $('#gTable').addEventListener('keydown', e => { const tr = e.target.closest('tr.tr-team'); if (tr && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openTeam(tr.dataset.key); } });
+  drawCalc(); drawGrades(); drawSpreads(); drawInj(); drawTotals(); drawHfa(); drawModel(); drawTiers(); drawSeasons();
+}
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+  ['grades','spreads','inj','totals','hfa','model','tiers','seasons'].forEach(t => $('#p-' + t).hidden = t !== b.dataset.t);
+}));
+init();
+</script>
+<script src="units.js" data-unit="100"></script>
+</body>
+</html>

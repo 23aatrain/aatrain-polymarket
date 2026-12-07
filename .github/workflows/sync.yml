@@ -1,0 +1,37 @@
+name: Sync from prop-card (Polymarket edition)
+# Aidan, Dec 7 2026: a copy of AAtrain Sports (23aatrain/prop-card) that uses only Polymarket (like aatrain-novig). Data loads live from the main site;
+# this run copies the main site's pages every 3 hours and re-applies the Polymarket changes (tools/build_book.py).
+# No alerts or model runs here: those stay on prop-card.
+on:
+  schedule:
+    - cron: '7 */3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/build_book.py', 'polymarket-only.js', 'book.json', '.github/workflows/sync.yml']
+permissions:
+  contents: write
+concurrency:
+  group: sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: 23aatrain/prop-card
+          path: _src
+          lfs: false
+      - name: Rebuild the Polymarket pages
+        run: |
+          mv _src /tmp/prop-card
+          python3 tools/build_book.py /tmp/prop-card .
+      - name: Commit if anything changed
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git -c user.name="polymarket-sync-bot" -c user.email="actions@users.noreply.github.com" commit -qm "Sync from prop-card $(date -u +%FT%TZ)"
+          git push

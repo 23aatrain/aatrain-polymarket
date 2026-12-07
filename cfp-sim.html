@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>window.BOOK_ONLY={"id": 69, "name": "Polymarket"}</script><script src="polymarket-only.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 CFP Simulator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/* Layout: a broadcast-graphics bracket board on turf-dark green, then three data tables */
+:root{--bg:#f3f5f1;--panel:#ffffff;--ink:#17211b;--mute:#5c6b61;--line:#d6ddd5;--turf:#1f5a3a;--gold:#c8962b;--win:#e7f2ea;
+--disp:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--body:"Barlow",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1511;--panel:#16201a;--ink:#e6ece7;--mute:#93a399;--line:#2a372f;--turf:#5fbf86;--gold:#e0b24f;--win:#1c3326;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1511;--panel:#16201a;--ink:#e6ece7;--mute:#93a399;--line:#2a372f;--turf:#5fbf86;--gold:#e0b24f;--win:#1c3326;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--disp);letter-spacing:.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5vw,46px);line-height:1}
+h2{font-size:24px;text-transform:uppercase;color:var(--turf)}
+.eyebrow{font:600 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.lede{color:var(--mute);max-width:70ch;margin:6px 0 0}
+section{display:flex;flex-direction:column;gap:10px}
+.bkwrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.bk{display:grid;grid-template-columns:repeat(4,minmax(190px,1fr));gap:18px;min-width:820px}
+.col{display:flex;flex-direction:column;justify-content:space-around;gap:12px}
+.gm{display:flex;flex-direction:column;gap:3px}
+.gl{font:600 11px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.tm{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;font-variant-numeric:tabular-nums}
+.tm.w{background:var(--win);border-color:var(--turf);font-weight:600}
+.sd{font:700 15px var(--disp);color:var(--gold);text-align:center}
+.pc{color:var(--mute);font-size:13px}
+.fin .tm.w{border-width:2px}
+.champ{margin-top:8px;padding:10px;border-top:3px solid var(--gold);font-size:13px;color:var(--mute)}
+.champ b{font:700 26px var(--disp);color:var(--ink)}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th{font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:6px 10px;border-top:1px solid var(--line);white-space:nowrap}
+td.n,th.n{text-align:right}
+td.b{font-weight:600;color:var(--turf)}
+.bar{display:inline-block;width:46px;height:6px;margin-right:6px;vertical-align:middle;border-radius:3px;background:linear-gradient(90deg,var(--turf) calc(var(--v)*1%),var(--line) 0)}
+.two{display:grid;grid-template-columns:1fr;gap:20px}
+.two>section{min-width:0}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.note{color:var(--mute);font-size:13px;max-width:80ch}
+.ln{font-size:12px;color:var(--mute);padding:2px 2px 0;font-variant-numeric:tabular-nums}
+.mu{color:var(--mute)}
+.back{font:600 13px var(--body);color:var(--turf);text-decoration:none}
+.back:hover{text-decoration:underline}
+
+/* SITE LOOK (Dec 7 2026 site audit): same "night court" colors, type and page width as every other prop-card page,
+   so clicking between tabs no longer flips from navy to green. Dark by default, light when the device is in light mode. */
+:root:root:root{--bg:#0c0d1c;--panel:#1a1b33;--ink:#f4f6fb;--mute:#9aa3b8;--line:#2c2e52;--turf:#ff8a3d;--gold:#ffc24b;--win:rgba(255,138,61,.13);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:root:root:not([data-theme="dark"]){--bg:#f1f2f8;--panel:#ffffff;--ink:#12132a;--mute:#565d74;--line:#d9dcea;--turf:#c2410c;--gold:#8a5a00;--win:#fdeee4;color-scheme:light}}
+:root:root:root[data-theme="light"]{--bg:#f1f2f8;--panel:#ffffff;--ink:#12132a;--mute:#565d74;--line:#d9dcea;--turf:#c2410c;--gold:#8a5a00;--win:#fdeee4;color-scheme:light}
+html{background:var(--bg)}
+body{font-size:16px;background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--turf) 16%,var(--bg)) 0%,var(--bg) 55%) fixed,var(--bg);padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-top:20px}
+.wrap{max-width:1072px}
+h1{font-family:"Bebas Neue","Barlow Condensed","Arial Narrow",Impact,sans-serif;font-weight:400;font-size:clamp(44px,13.4vw,64px);line-height:.9;letter-spacing:.02em}
+.eyebrow{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:14px;font-weight:700;letter-spacing:.14em;color:var(--turf)}
+.back{color:var(--turf)}
+</style>
+</head>
+<body><script src="site-nav.js"></script>
+<div class="wrap">
+<a class="back" href="cfb-grades.html">← CFB Team Grades</a>
+<header>
+<div class="eyebrow">College Football Playoff · official bracket (Dec. 6) · updated Dec. 6</div>
+<h1>2026 CFP Simulator</h1>
+<p class="lede">The committee's official 12-team bracket, played out with your CFB model. Highlighted teams are the side the model favors in each game; the table gives every team's odds to reach each round when every game is left to chance.</p>
+</header>
+<section>
+<h2>Official bracket</h2>
+<div class="bkwrap"><div class="bk"><div class="col"><div class="gm"><div class="gl">First round · at BYU · Fri, Dec. 18 · 8 p.m. · ESPN</div><div class="tm"><span class="sd">8</span><span class="nm">BYU</span><span class="pc">44%</span></div><div class="tm w"><span class="sd">9</span><span class="nm">Indiana</span><span class="pc">56%</span></div><div class="ln">Model Indiana -2.2 · O/U 46</div></div><div class="gm"><div class="gl">First round · at Texas · Sat, Dec. 19 · 3:30 p.m. · TNT</div><div class="tm w"><span class="sd">5</span><span class="nm">Texas</span><span class="pc">92%</span></div><div class="tm"><span class="sd">12</span><span class="nm">Boise State</span><span class="pc">8%</span></div><div class="ln">Model Texas -21.1 · O/U 55.1</div></div><div class="gm"><div class="gl">First round · at Tennessee · Sat, Dec. 19 · noon · ABC/ESPN</div><div class="tm w"><span class="sd">6</span><span class="nm">Tennessee</span><span class="pc">65%</span></div><div class="tm"><span class="sd">11</span><span class="nm">Iowa</span><span class="pc">35%</span></div><div class="ln">Model Tennessee -6 · O/U 41.8</div></div><div class="gm"><div class="gl">First round · at Miami · Sat, Dec. 19 · 7:30 p.m. · TNT</div><div class="tm w"><span class="sd">7</span><span class="nm">Miami</span><span class="pc">71%</span></div><div class="tm"><span class="sd">10</span><span class="nm">Texas Tech</span><span class="pc">29%</span></div><div class="ln">Model Miami -8.7 · O/U 60.5</div></div></div><div class="col"><div class="gm"><div class="gl">Peach Bowl · Jan. 1 · 4 p.m.</div><div class="tm w"><span class="sd">1</span><span class="nm">Georgia</span><span class="pc">82%</span></div><div class="tm"><span class="sd">9</span><span class="nm">Indiana</span><span class="pc">18%</span></div><div class="ln">Model Georgia -12.9 · O/U 47</div></div><div class="gm"><div class="gl">Rose Bowl · Jan. 1 · 8 p.m.</div><div class="tm"><span class="sd">4</span><span class="nm">Wake Forest</span><span class="pc">35%</span></div><div class="tm w"><span class="sd">5</span><span class="nm">Texas</span><span class="pc">65%</span></div><div class="ln">Model Texas -6.1 · O/U 49.6</div></div><div class="gm"><div class="gl">Cotton Bowl · Jan. 1 · noon</div><div class="tm w"><span class="sd">3</span><span class="nm">Notre Dame</span><span class="pc">74%</span></div><div class="tm"><span class="sd">6</span><span class="nm">Tennessee</span><span class="pc">26%</span></div><div class="ln">Model Notre Dame -9.9 · O/U 49</div></div><div class="gm"><div class="gl">Fiesta Bowl · Dec. 30 · 7:30 p.m.</div><div class="tm"><span class="sd">2</span><span class="nm">Utah</span><span class="pc">41%</span></div><div class="tm w"><span class="sd">7</span><span class="nm">Miami</span><span class="pc">59%</span></div><div class="ln">Model Miami -3.7 · O/U 60</div></div></div><div class="col"><div class="gm"><div class="gl">Semifinal · Orange Bowl (Jan. 14) or Sugar Bowl (Jan. 15)</div><div class="tm w"><span class="sd">1</span><span class="nm">Georgia</span><span class="pc">71%</span></div><div class="tm"><span class="sd">5</span><span class="nm">Texas</span><span class="pc">29%</span></div><div class="ln">Model Georgia -7.8 · O/U 45.9</div></div><div class="gm"><div class="gl">Semifinal · Orange Bowl (Jan. 14) or Sugar Bowl (Jan. 15)</div><div class="tm w"><span class="sd">3</span><span class="nm">Notre Dame</span><span class="pc">68%</span></div><div class="tm"><span class="sd">7</span><span class="nm">Miami</span><span class="pc">32%</span></div><div class="ln">Model Notre Dame -7.2 · O/U 56.9</div></div></div><div class="col"><div class="gm fin"><div class="gl">Title game · Jan. 25 · Allegiant Stadium, Las Vegas · 7:30 p.m. · ABC</div><div class="tm w"><span class="sd">1</span><span class="nm">Georgia</span><span class="pc">63%</span></div><div class="tm"><span class="sd">3</span><span class="nm">Notre Dame</span><span class="pc">37%</span></div><div class="ln">Model Georgia -4.6 · O/U 51.2</div><div class="champ">Projected champion<br><b>Georgia</b> · wins it all 45.7%</div></div></div></div></div>
+<p class="note">Percentages are each team's chance to win that game, from the model's grade gap (plus home field for first-round campus games), with results spread the way the model's misses land (about 15.5 points). Highlighted teams are the favorites. Lines and totals are your betting model's own numbers for each matchup from the Dec. 3 run: campus first-round games include the host's home edge; the quarterfinals, semifinals and title game are neutral. Win chances come from the grade gap, so they can differ slightly from the line.</p>
+</section>
+<section>
+<h2>Round-by-round odds</h2>
+<div class="tw"><table><thead><tr><th class="n">Seed</th><th>Team</th><th class="n">Grade</th><th class="n">Quarterfinal</th><th class="n">Semifinal</th><th class="n">Title game</th><th class="n">Champion</th></tr></thead><tbody><tr><td class="n">1</td><td>Georgia</td><td class="n">85.0</td><td class="n"><span class="bar" style="--v:100.0"></span>bye</td><td class="n"><span class="bar" style="--v:84.8"></span>84.8%</td><td class="n"><span class="bar" style="--v:64.1"></span>64.1%</td><td class="n"><span class="bar" style="--v:45.7"></span>45.7%</td></tr><tr><td class="n">2</td><td>Utah</td><td class="n">69.5</td><td class="n"><span class="bar" style="--v:100.0"></span>bye</td><td class="n"><span class="bar" style="--v:45.9"></span>45.9%</td><td class="n"><span class="bar" style="--v:14.4"></span>14.4%</td><td class="n"><span class="bar" style="--v:3.6"></span>3.6%</td></tr><tr><td class="n">3</td><td>Notre Dame</td><td class="n">80.0</td><td class="n"><span class="bar" style="--v:100.0"></span>bye</td><td class="n"><span class="bar" style="--v:75.9"></span>75.9%</td><td class="n"><span class="bar" style="--v:55.0"></span>55.0%</td><td class="n"><span class="bar" style="--v:26.0"></span>26.0%</td></tr><tr><td class="n">4</td><td>Wake Forest</td><td class="n">70.5</td><td class="n"><span class="bar" style="--v:100.0"></span>bye</td><td class="n"><span class="bar" style="--v:38.5"></span>38.5%</td><td class="n"><span class="bar" style="--v:8.8"></span>8.8%</td><td class="n"><span class="bar" style="--v:3.3"></span>3.3%</td></tr><tr><td class="n">5</td><td>Texas</td><td class="n">76.5</td><td class="n"><span class="bar" style="--v:91.7"></span>91.7%</td><td class="n"><span class="bar" style="--v:59.8"></span>59.8%</td><td class="n"><span class="bar" style="--v:21.0"></span>21.0%</td><td class="n"><span class="bar" style="--v:10.9"></span>10.9%</td></tr><tr><td class="n">6</td><td>Tennessee</td><td class="n">70.1</td><td class="n"><span class="bar" style="--v:64.9"></span>64.9%</td><td class="n"><span class="bar" style="--v:17.1"></span>17.1%</td><td class="n"><span class="bar" style="--v:8.2"></span>8.2%</td><td class="n"><span class="bar" style="--v:2.1"></span>2.1%</td></tr><tr><td class="n">7</td><td>Miami</td><td class="n">72.9</td><td class="n"><span class="bar" style="--v:71.4"></span>71.4%</td><td class="n"><span class="bar" style="--v:41.9"></span>41.9%</td><td class="n"><span class="bar" style="--v:16.4"></span>16.4%</td><td class="n"><span class="bar" style="--v:5.0"></span>5.0%</td></tr><tr><td class="n">8</td><td>BYU</td><td class="n">66.0</td><td class="n"><span class="bar" style="--v:43.6"></span>43.6%</td><td class="n"><span class="bar" style="--v:4.8"></span>4.8%</td><td class="n"><span class="bar" style="--v:1.5"></span>1.5%</td><td class="n"><span class="bar" style="--v:0.4"></span>0.4%</td></tr><tr><td class="n">9</td><td>Indiana</td><td class="n">71.1</td><td class="n"><span class="bar" style="--v:56.4"></span>56.4%</td><td class="n"><span class="bar" style="--v:10.4"></span>10.4%</td><td class="n"><span class="bar" style="--v:4.5"></span>4.5%</td><td class="n"><span class="bar" style="--v:1.7"></span>1.7%</td></tr><tr><td class="n">10</td><td>Texas Tech</td><td class="n">66.7</td><td class="n"><span class="bar" style="--v:28.6"></span>28.6%</td><td class="n"><span class="bar" style="--v:12.2"></span>12.2%</td><td class="n"><span class="bar" style="--v:3.1"></span>3.1%</td><td class="n"><span class="bar" style="--v:0.6"></span>0.6%</td></tr><tr><td class="n">11</td><td>Iowa</td><td class="n">67.1</td><td class="n"><span class="bar" style="--v:35.1"></span>35.1%</td><td class="n"><span class="bar" style="--v:7.1"></span>7.1%</td><td class="n"><span class="bar" style="--v:2.9"></span>2.9%</td><td class="n"><span class="bar" style="--v:0.6"></span>0.6%</td></tr><tr><td class="n">12</td><td>Boise State</td><td class="n">57.8</td><td class="n"><span class="bar" style="--v:8.3"></span>8.3%</td><td class="n"><span class="bar" style="--v:1.7"></span>1.7%</td><td class="n"><span class="bar" style="--v:0.1"></span>0.1%</td><td class="n"><span class="bar" style="--v:0.0"></span>0.0%</td></tr></tbody></table></div>
+<p class="note">200,000 runs of the official bracket above.</p>
+</section>
+
+<section>
+<h2>Players out, round by round</h2>
+<p class="note">No CFP absences logged yet. Opt-outs, portal entries and injuries go in cfb-data/cfb_absences.json; give an injured player a back_for round and he counts only in the rounds before it.</p>
+<p class="note">Players who miss CFP games, from the opt-out news check (cfb-data/cfb_absences.json). Opt-outs and portal entries miss every round; an injured player with a return round counts only before it. Each round's grade points come from what the players are worth in your opt-out model (rushing and receiving share, tackle share and the main QB, sized by how far 2024–25 bowl and CFP lines moved for absences), and only that round's games use them.</p>
+</section>
+<section>
+<h2>How it works</h2>
+<p class="note">Seeds and matchups are the committee's official bracket from Dec. 6: first-round games are on the higher seed's campus (with that team's home edge), and every later round is neutral. Each game's win chance comes from your model's grade gap, minus any players out for that round, with results spread the way the model's misses land (about 15.5 points). The bracket is fixed, so winners advance with no reseeding. Your model has not beaten closing lines in its backtest, and CFP games are information only, so read these as the model's view, not betting odds.</p>
+</section>
+</div>
+</body>
+</html>

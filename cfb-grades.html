@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en" data-sport="cfbgrades">
+<head>
+<script>window.BOOK_ONLY={"id": 69, "name": "Polymarket"}</script><script src="polymarket-only.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CFB Team Grades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/* CFB Team Grades on the prop-card site: same "night court" look. Data lives in cfb-data/ (copied from the weekly model run). */
+:root{
+  --bg:#0c0d1c; --bg2:#14152b; --surface:#1a1b33; --surface2:#222440; --fg:#f4f6fb; --muted:#9aa3b8; --line:#2c2e52;
+  --accent:#ff8a3d; --good:#3ddc84; --bad:#ff6b72; --warn:#ffc24b; --chip:#262848;
+  --display:"Bebas Neue","Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root{
+  --bg:#f1f2f8; --bg2:#e7e9f4; --surface:#ffffff; --surface2:#f6f7fb; --fg:#12132a; --muted:#565d74; --line:#d9dcea;
+  --accent:#c2410c; --good:#15803d; --bad:#c0262f; --warn:#8a5a00; --chip:#eef0f8; color-scheme:light}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;
+  background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--accent) 18%,var(--bg2)) 0%,var(--bg) 55%) fixed,var(--bg)}
+.wrap{max-width:1100px;margin:0 auto;padding:20px max(14px,env(safe-area-inset-left,0px)) 56px;display:flex;flex-direction:column;gap:16px}
+.switch{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:22px}
+.switch a{font-family:var(--cond);font-size:15px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:999px}
+.simbtn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-family:var(--cond);font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--bg);background:var(--accent);padding:9px 16px;border-radius:999px}
+.simbtn:hover{filter:brightness(1.08)} .simbtn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.switch a:hover{color:var(--fg)} .switch a[aria-current="page"]{background:var(--accent);color:var(--bg)}
+.eyebrow{font-family:var(--cond);font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,13.4vw,64px);line-height:.9;margin:0;letter-spacing:.02em}
+h2{font-family:var(--cond);font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+p.sub,.hint{margin:0;color:var(--muted);font-size:14px}
+.card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font-family:var(--cond);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input,button{font:inherit;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+th{font-family:var(--cond);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:700;padding:6px 5px;white-space:nowrap;position:sticky;top:0;background:var(--surface)}
+th[data-k]{cursor:pointer} th[data-k]:hover{color:var(--fg)} th.sorted{color:var(--accent)}
+td{padding:6px 5px;border-top:1px solid var(--line);white-space:nowrap}
+td.w{white-space:normal;min-width:180px}
+header .sub,.hint{max-width:980px}
+/* Too wide for the screen: each row becomes a card (no side-scrolling). */
+.sortbar{display:none;margin-bottom:8px;gap:8px;align-items:center}
+.sortbar.on{display:flex}
+table.stack thead{display:none}
+table.stack,table.stack tbody{display:block}
+table.stack tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px 12px;padding:10px 4px;border-top:1px solid var(--line)}
+table.stack td{display:flex;flex-direction:column;border:0;padding:0;text-align:left;white-space:normal;min-width:0}
+table.stack td{align-items:flex-start;font-size:14px} table.stack td:empty{display:none}
+table.stack td::before{content:attr(data-l);font-family:var(--cond);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+table.stack td.t{grid-column:1/-1;font-size:17px} table.stack td.t::before{display:none}
+table.stack td.w{grid-column:1/-1}
+table.stack td.n>div{justify-content:flex-start!important}
+td.n,th.n{text-align:right}
+.up{color:var(--good)} .down{color:var(--bad)}
+.gr{display:inline-block;min-width:26px;text-align:center;font-family:var(--cond);font-weight:700;border-radius:6px;padding:0 6px;background:var(--chip)}
+.gr.A{background:var(--good);color:var(--bg)} .gr.B{background:color-mix(in srgb,var(--good) 45%,var(--chip))} .gr.C{background:color-mix(in srgb,var(--warn) 35%,var(--chip))}
+.bar{height:8px;border-radius:4px;background:var(--accent);opacity:.85}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tile b{display:block;font-family:var(--display);font-weight:400;font-size:30px;line-height:1}
+.tile span{font-family:var(--cond);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tm{display:inline-flex;align-items:center;gap:7px;vertical-align:middle}
+.lg{width:22px;height:22px;flex:none;object-fit:contain}
+.lgx{display:inline-grid;place-items:center;border-radius:50%;background:var(--chip);color:var(--muted);font-family:var(--cond);font-size:10px;font-weight:700}
+.gm{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+table.stack td.t .lg{width:26px;height:26px}
+.calc b .lg{width:30px;height:30px}
+.calc{font-size:17px} .calc b{font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:.02em}
+a{color:var(--accent)}
+[hidden]{display:none!important}
+#gTable tbody tr.tr-team{cursor:pointer} #gTable tbody tr.tr-team:hover td{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+#gTable tbody tr.tr-team.open td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+#gTable td.tp{white-space:normal;padding:12px 8px 16px;background:var(--surface)}
+table.stack tr.tr-team.open td,table.stack tr.tr-team:hover td{background:none} table.stack tr.tr-team.open,table.stack tr.tr-team:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+table.stack tr.tp-row{display:block;padding:0}
+table.stack table.ts{display:table;width:100%} table.stack table.ts thead{display:table-header-group} table.stack table.ts tbody{display:table-row-group}
+table.stack table.ts tr{display:table-row;padding:0;border-top:0} table.stack table.ts td{display:table-cell;text-align:right;white-space:nowrap;font-size:inherit;border-top:1px solid var(--line);padding:5px 4px}
+table.stack table.ts td::before{content:none} table.stack table.ts tbody th{border-top:1px solid var(--line)} table.stack td.tp{display:block} table.stack td.tp::before{display:none}
+.tp-in{position:sticky;left:8px}
+.tp-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:10px}
+.tp-head .lg{width:36px;height:36px}
+.tp-head h4{margin:0;font-family:var(--display);font-weight:400;font-size:30px;line-height:1;letter-spacing:.02em}
+.tp-tiles{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));margin:0 0 10px}
+.tp-tiles .tile b{font-size:26px}
+table.ts{max-width:560px;font-size:14px;margin-bottom:4px} table.ts th,table.ts td{position:static;background:none;padding:5px 6px}
+table.ts tbody th{font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;color:var(--fg);font-weight:500;white-space:normal}
+table.ts .rk{display:inline-block;min-width:3.1em;text-align:right}
+#gTable h3{font-family:var(--cond);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+@media (max-width:480px){table.ts{font-size:12.5px} table.ts th,table.ts td{padding:4px 3px} table.ts tbody th{font-size:12.5px;width:40%} table.ts .rk{min-width:2.5em}}
+.wbar{display:grid;grid-template-columns:minmax(150px,260px) 1fr 52px;gap:4px 10px;align-items:center;font-size:14px;max-width:720px}
+.wbar .tr{height:10px;border-radius:5px;background:var(--chip);position:relative}
+.wbar .tr i{position:absolute;top:0;bottom:0;border-radius:5px}
+.wbar .tr i.p{left:50%;background:var(--good)} .wbar .tr i.n{right:50%;background:var(--bad)}
+.wbar .tr::after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
+.wbar b{font-family:var(--cond);text-align:right}
+.diffchip{font-family:var(--cond);font-weight:700}
+#kTable tbody tr.tr-team{cursor:pointer} #kTable tbody tr.tr-team:hover td{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+#kTable tbody tr.tr-team.open td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+#kTable td.tp{white-space:normal;padding:12px 8px 16px;background:var(--surface)}
+#kTable h3{font-family:var(--cond);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+details.wk{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--surface)}
+details.wk>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:12px;padding:10px 12px;font-family:var(--cond);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+details.wk>summary::-webkit-details-marker{display:none}
+details.wk>summary::before{content:'▸';color:var(--muted);transition:transform .15s}
+details.wk[open]>summary::before{transform:rotate(90deg)}
+details.wk>summary .wkn{font-size:16px}
+details.wk>summary .wks{font-size:13px;color:var(--muted)}
+details.wk>summary .wkp{margin-left:auto;font-size:15px}
+details.wk>.wkb{padding:0 10px 10px}
+</style>
+</head>
+<body><script src="site-nav.js"></script>
+<div class="wrap">
+  <header>
+    <div class="eyebrow" id="eyebrow">College football · model</div>
+    <h1>CFB Team Grades</h1>
+    <p class="sub">Every FBS team graded 1–100: the stats model blended with Sagarin, Massey and SP+ ranks. The gap between two teams' grades, plus the home team's edge, is the model's spread. Information only: the model hasn't beaten closing lines in its backtest.</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="View">
+    <button type="button" role="tab" data-t="grades" aria-selected="true">Grades</button>
+    <button type="button" role="tab" data-t="committee" aria-selected="false">Committee view</button>
+  </div>
+  <div data-panel="grades" style="display:flex;flex-direction:column;gap:16px">
+  <section class="card" aria-label="Matchup calculator">
+    <h2>Matchup calculator</h2>
+    <div class="row">
+      <select id="cAway" aria-label="Away team"></select><span>at</span><select id="cHome" aria-label="Home team"></select>
+      <label class="row" style="gap:6px"><input type="checkbox" id="cNeutral"> Neutral site</label>
+    </div>
+    <p class="calc" id="cOut" style="margin:10px 0 0"></p>
+  </section>
+
+
+  <section class="card" id="p-grades" style="margin-top:14px">
+    <div class="row" style="margin-bottom:10px"><input id="q" placeholder="Search team or coach" aria-label="Search"><select id="conf" aria-label="Conference"><option value="">All conferences</option></select><span class="hint" id="gCount"></span></div>
+    <div class="scroll"><table id="gTable"></table></div>
+  </section>
+  </div>
+
+  <div data-panel="committee" hidden style="display:flex;flex-direction:column;gap:16px">
+  <section class="card" aria-label="Committee view">
+    <h2>Committee view</h2>
+    <p class="hint">How the CFP selection committee would rank teams from their résumés, not how good they are. The grades measure strength for betting; the committee mostly rewards wins, losses, a power-conference schedule and who you beat. Fit to the committee's final top 25 from every season 2014–2025 (2020 left out). Information only: not used by the betting model.</p>
+    <div class="tiles" id="kTiles" style="margin-top:12px"></div>
+  </section>
+  <section class="card" aria-label="What the committee values">
+    <h2>What the committee values</h2>
+    <p class="hint" style="margin-bottom:10px">How much each item moves a team, per typical difference between contenders (one standard deviation). Green pushes a team up, red pulls it down.</p>
+    <div class="wbar" id="kWeights"></div>
+  </section>
+  <section class="card" aria-label="Committee ranking">
+    <div class="row" style="margin-bottom:10px"><span class="hint" id="kCount"></span></div>
+    <div class="scroll"><table id="kTable"></table></div>
+    <p class="hint" id="kNote" style="margin-top:8px"></p>
+  </section>
+  </div>
+  <p class="hint" id="foot"></p>
+</div>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parseCSV(t){ const rows=[]; let r=[], f='', q=false; for (let i=0;i<t.length;i++){ const c=t[i];
+  if (q){ if (c==='"'){ if (t[i+1]==='"'){ f+='"'; i++; } else q=false; } else f+=c; }
+  else if (c==='"') q=true; else if (c===','){ r.push(f); f=''; } else if (c==='\n'||c==='\r'){ if (c==='\r'&&t[i+1]==='\n') i++; r.push(f); rows.push(r); r=[]; f=''; } else f+=c; }
+  if (f!==''||r.length){ r.push(f); rows.push(r); }
+  const hd = rows.shift(); return rows.filter(x=>x.length>1).map(x=>Object.fromEntries(hd.map((k,i)=>[k,x[i]??''])));
+}
+const load = async f => parseCSV(await (await fetch('cfb-data/' + f + '?t=' + Math.floor(Date.now()/60000))).text());
+const num = v => v === '' || v == null || isNaN(+v) ? null : +v;
+const sgn = v => v > 0 ? '+' + v : String(v);
+let G = [], S = [], T = [], M = [], Y = [], meta = {}, LOGO = {};
+// team logo (or initials when there is no file), then the name
+const logo = n => LOGO[n] ? `<img class="lg" src="logos/${LOGO[n]}" alt="" loading="lazy" width="22" height="22">`
+  : `<span class="lg lgx" aria-hidden="true">${esc(String(n||'').split(/\s+/).map(w=>w[0]).join('').slice(0,2))}</span>`;
+const tm = n => `<span class="tm">${logo(n)}<span>${esc(n)}</span></span>`;
+const game = m => { const x = String(m||'').split(/ (at|vs\.?) /); return x.length === 3 ? `${tm(x[0])} <span class="hint">${esc(x[1])}</span> ${tm(x[2])}` : esc(m); };
+
+// ---------- sortable table ----------
+function table(el, cols, rows, sortKey, desc, rowKey, onDraw){
+  let key = sortKey, d = desc;
+  const box = el.parentElement;
+  let bar = box.previousElementSibling && box.previousElementSibling.classList.contains('sortbar') ? box.previousElementSibling : null;
+  if (!bar) { bar = document.createElement('div'); bar.className = 'sortbar'; box.before(bar); }
+  bar.innerHTML = `<span class="hint">Sort by</span><select aria-label="Sort by">${cols.map(c=>`<option value="${c.k}">${esc(c.h)}</option>`).join('')}</select><button type="button" aria-label="Reverse order"></button>`;
+  const sel = bar.querySelector('select'), rev = bar.querySelector('button');
+  sel.onchange = () => { key = sel.value; d = !!cols.find(c=>c.k===key).n; draw(); };
+  rev.onclick = () => { d = !d; draw(); };
+  const draw = () => {
+    const sorted = [...rows].sort((a,b) => { const x = a[key], y = b[key]; const nx = num(x), ny = num(y);
+      const c = (nx != null && ny != null) ? nx - ny : String(x).localeCompare(String(y)); return d ? -c : c; });
+    el.innerHTML = `<thead><tr>${cols.map(c=>`<th data-k="${c.k}" class="${c.n?'n':''} ${c.k===key?'sorted':''}">${esc(c.h)}${c.k===key?(d?' ▾':' ▴'):''}</th>`).join('')}</tr></thead>
+      <tbody>${sorted.map(r=>`<tr${rowKey ? ` class="tr-team" tabindex="0" aria-expanded="false" data-key="${esc(r[rowKey])}"` : ''}>${cols.map(c=>`<td class="${c.n?'n':''}${c.t?' t':''}${c.w?' w':''}" data-l="${esc(c.h)}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    el.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => { const k = th.dataset.k; if (k === key) d = !d; else { key = k; d = cols.find(c=>c.k===k).n ? true : false; } draw(); });
+    sel.value = key; rev.textContent = d ? '▾ High first' : '▴ Low first';
+    fit(el);
+    if (onDraw) onDraw();
+  };
+  el._fit = () => fit(el);
+  draw();
+}
+// Show a table as cards when its columns don't fit the screen.
+function fit(el){
+  if (!el.offsetParent) return;
+  el.classList.remove('stack');
+  const stack = el.scrollWidth > el.parentElement.clientWidth + 1;
+  el.classList.toggle('stack', stack);
+  el.parentElement.previousElementSibling.classList.toggle('on', stack);
+}
+let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(() => document.querySelectorAll('table').forEach(t => t._fit && t._fit()), 120); });
+const chg = v => { const n = num(v); return n == null ? '' : `<span class="${n>0?'up':n<0?'down':''}">${sgn(n.toFixed(1))}</span>`; };
+const grade = g => g ? `<span class="gr ${esc(g)}">${esc(g)}</span>` : '';
+
+function drawGrades(){
+  if (!$('#gTable')) return;
+  const q = $('#q').value.trim().toLowerCase(), cf = $('#conf').value;
+  const rows = G.filter(r => (!cf || r.conference === cf) && (!q || (r.team + ' ' + r.coach).toLowerCase().includes(q)));
+  $('#gCount').textContent = `${rows.length} of ${G.length} teams · tap a team for its stats and rankings`;
+  const max = Math.max(...G.map(r=>+r.grade));
+  table($('#gTable'), [
+    {k:'rank',h:'#',n:1}, {k:'team',h:'Team',t:1,f:r=>`<b>${tm(r.team)}</b>`}, {k:'conference',h:'Conf'}, {k:'record',h:'Rec'},
+    {k:'grade',h:'Grade',n:1,f:r=>`<div style="display:flex;align-items:center;gap:8px;justify-content:flex-end"><div class="bar" style="width:${Math.round(60*(+r.grade)/max)}px"></div><b>${esc(r.grade)}</b></div>`},
+    {k:'change',h:'Wk chg',n:1,f:r=>chg(r.change)}
+  ], rows, 'rank', false, 'team', () => { if (OPEN_TEAM) openTeam(OPEN_TEAM, true); });
+}
+// ---------- Team panel (Aidan, Dec 5 2026: tap a team to expand it, like the NFL grades page; the main table keeps only
+// #, Team, Conf, Rec, Grade and Wk chg). Season stats and ranks come from cfb-data/team_stats.json (tools/cfb_profiles.py, built
+// daily by the "CFB team profiles" workflow from cfbfastR play-by-play): the same stats as the NFL panel, each ranked among FBS
+// teams with 1 = best, plus the opponent-adjusted rank; the rankings and model tiles come from grades.csv.
+let OPEN_TEAM = null, TS = null;
+const ordn = n => { n = +n; return n + (['th','st','nd','rd'][(n%100>10&&n%100<14)?0:n%10]||'th'); };
+const rkc = r => { const n = num(r); return n == null ? '' : n <= 25 ? 'up' : n >= 110 ? 'down' : ''; };
+const tile = (v, lbl, c) => v === '' || v == null ? '' : `<div class="tile"><b class="${c||''}">${v}</b><span>${lbl}</span></div>`;
+const rkTile = (v, lbl) => num(v) == null ? '' : tile(ordn(v), lbl, rkc(v));
+const pm3 = v => (v>0?'+':'') + v.toFixed(3), pc1 = v => (100*v).toFixed(1) + '%';
+const TS_ROWS = [
+  ['ppg', 'Points per game', v => v.toFixed(1)], ['ypp', 'Yards per play', v => v.toFixed(2)], ['epa', 'EPA per play', pm3],
+  ['rush_epa', 'Rushing EPA per play', pm3], ['pass_epa', 'Passing EPA per dropback', pm3], ['sr', 'Success rate', pc1],
+  ['third', '3rd-down conversions', pc1], ['expl', 'Explosive plays', pc1], ['stuff', 'Runs stuffed', pc1], ['sack_rate', 'Sack rate', pc1],
+  ['to_pg', 'Turnovers per game', v => v.toFixed(2)], ['pen_ypg', 'Penalty yards per game', v => v.toFixed(1)],
+  ['plays', 'Plays per game', v => v.toFixed(1)], ['pass_rate', 'Pass rate', pc1]
+];
+const tsCell = (u, f) => { if (!u) return '<td class="n"></td>';
+  if (u.rank == null) return `<td class="n">${f(u.v)}</td>`;
+  return `<td class="n">${f(u.v)} <b class="rk ${rkc(u.rank)}">${ordn(u.rank)}</b>${u.adj_rank != null && u.adj_rank !== u.rank ? `<br><span class="hint">adj ${ordn(u.adj_rank)}</span>` : ''}</td>`; };
+function stTable(st){
+  if (!st) return '';
+  const yd = v => v.toFixed(1) + ' yds';
+  const R = [['fg_pct', 'Field goals', v => pc1(v) + (st.fga != null ? ` <span class="hint">(${st.fga} att${st.fg40 ? ', 40+: ' + esc(st.fg40) : ''})</span>` : '')],
+    ['xp_pct', 'Extra points', pc1], ['punt_net', 'Net punt', yd], ['kr_avg', 'Kick return avg', yd], ['pr_avg', 'Punt return avg', yd],
+    ['kr_allowed', 'Kick return avg allowed', yd], ['pr_allowed', 'Punt return avg allowed', yd]];
+  return `<h3>Special teams</h3><div class="scroll"><table class="ts"><tbody>${R.filter(([k]) => st[k]).map(([k, lbl, f]) => `<tr><th>${lbl}</th>${tsCell(st[k], f)}</tr>`).join('')}</tbody></table></div>`;
+}
+function teamPanel(team){
+  const g = G.find(r => r.team === team); if (!g) return '';
+  const pct = v => num(v) == null ? '' : (+v).toFixed(1) + '%';
+  const ts = TS && TS.teams && TS.teams[team], N = (TS && TS.fbs_teams) || G.length;
+  let h = `<div class="tp-head">${logo(team)}<h4>${esc(team)}</h4><span>Grade <b>${esc(g.grade)}</b> (#${esc(g.rank)}) · ${esc(g.record)} · ${esc(g.conference)}</span>
+    <span class="hint">Coach ${esc(g.coach)}${g.coach_year ? `, year ${esc(g.coach_year)}` : ''}</span></div>`;
+  if (ts && ts.overall) h += `<div class="tiles tp-tiles">${rkTile(ts.overall.off,'Overall offense')}${rkTile(ts.overall.def,'Overall defense')}</div>`;
+  h += `<h3>Rankings</h3><div class="tiles tp-tiles">${rkTile(g.consensus_rank,'Consensus')}${rkTile(g.sp_rank,'SP+')}${rkTile(g.sagarin_rank,'Sagarin')}${rkTile(g.massey_rank,'Massey')}${rkTile(g.flu_rank,'FLU')}${rkTile(g.talent_rank,'Talent')}</div>`;
+  const toN = num(g.to_margin_per_game), wk = num(g.change);
+  h += `<h3>Model</h3><div class="tiles tp-tiles">${tile(esc(g.stats_model),'Stats model')}${tile(num(g.fpi)==null?'':(+g.fpi>0?'+':'')+(+g.fpi).toFixed(1),'FPI')}${tile(num(g.home_edge)==null?'':'+'+(+g.home_edge).toFixed(1),'Home edge (pts)')}${tile(wk==null?'':sgn(wk.toFixed(1)),'Week change',wk>0?'up':wk<0?'down':'')}${tile(toN==null?'':sgn(toN.toFixed(2)),'Turnover margin / game',toN>0?'up':toN<0?'down':'')}${tile(pct(g.returning_pct),'Returning production')}</div>`;
+  if (!ts) return h + '<p class="hint">No season stats for this team yet.</p>';
+  const rows = TS_ROWS.map(([k, lbl, f]) => `<tr><th>${lbl}</th>${tsCell(ts.off && ts.off[k], f)}${tsCell(ts.def && ts.def[k], f)}</tr>`).join('');
+  return h + `<h3>Season stats</h3><div class="scroll"><table class="ts"><thead><tr><th></th><th class="n">Offense · rank</th><th class="n">Defense · rank</th></tr></thead><tbody>${rows}</tbody></table></div>${stTable(ts.st)}
+    <p class="hint" style="margin:6px 0 0">${esc(TS.season)} season through week ${esc(TS.through_week)}, ${esc(ts.gp)} games (FCS opponents included). Defense = what it allowed. Ranks are out of ${esc(N)} FBS teams, 1st = best (for defense, 1st = allows the least, or forces the most stuffs, sacks, turnovers and penalty yards); <i>adj</i> is the rank after adjusting for the opponents faced. Overall = EPA per play adjusted for the opponents faced. Explosive = runs of 10+ and passes of 20+; passing counts sacks; turnovers = interceptions + lost fumbles; net punt counts a touchback as 20 yards. Ranking tiles: 1st = best. Information only: these stats are not used by the spread model.</p>`;
+}
+function openTeam(team, keep){
+  const tb = $('#gTable tbody'); if (!tb) return;
+  tb.querySelectorAll('tr.tp-row').forEach(r => r.remove()); tb.querySelectorAll('tr.tr-team.open').forEach(r => { r.classList.remove('open'); r.setAttribute('aria-expanded', 'false'); });
+  if (!keep && OPEN_TEAM === team){ OPEN_TEAM = null; return; }
+  const tr = [...tb.querySelectorAll('tr.tr-team')].find(r => r.dataset.key === team); if (!tr){ OPEN_TEAM = null; return; }
+  OPEN_TEAM = team; tr.classList.add('open'); tr.setAttribute('aria-expanded', 'true');
+  const row = document.createElement('tr'); row.className = 'tp-row';
+  const vis = $('#gTable').parentElement.clientWidth - 16;   // keep the panel inside the visible part of the table on phones
+  row.innerHTML = `<td class="tp" colspan="${tr.children.length}"><div class="tp-in" style="max-width:${vis}px">${teamPanel(team)}</div></td>`; tr.after(row);
+}
+// ---------- live lines (Nov 27 2026, Aidan): the This week and Over/unders tabs use the live market line, like the Line Shop ----------
+// Action Network's public odds; the market line is the most common one at Polymarket (as in the Line Shop).
+// Gap and grade are worked out again from it with the model's own cutoffs (spreads A 7+, B 5+, C 3+; totals A 10+, B 7+, C 4+).
+// A game that has started keeps the last line seen before kickoff (saved in this browser, else the gameday job's), else the model run's.
+const AN_BOOKS = [69, 75, 49, 2988];
+const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const nn = s => norm(String(s||'').replace(/['’.]/g,''));
+const ALIAS = {'app state':'appalachian state','ul monroe':'louisiana monroe','florida international':'fiu','uconn':'connecticut','umass':'massachusetts','sam houston':'sam houston state'};
+function nameMatch(t, name){
+  const n = nn(name), a = ALIAS[n];
+  const cands = [t.display_name, t.location, t.full_name, t.short_name, t.abbr].filter(Boolean).map(nn);
+  return cands.some(x => x === n || (a && x === a) || ALIAS[x] === n) || nn(t.full_name).startsWith(n + ' ') || (a && nn(t.full_name).startsWith(a + ' '));
+}
+const etDate = off => { const p = new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(Date.now() + off*86400000)); const g = t => p.find(x=>x.type===t).value; return g('year')+g('month')+g('day'); };
+const modeOf = arr => { const c = new Map(); arr.forEach(v => c.set(v, (c.get(v)||0)+1)); return [...c.entries()].sort((a,b)=>b[1]-a[1] || a[0]-b[0])[0]?.[0]; };
+const capGrade = (gr, m) => m && m.cap && gr && 'ABCD'.indexOf(gr) < 'ABCD'.indexOf(m.cap) ? m.cap : gr;   // Dec 4 2026: bowl games / weeks 1-7 are information only (tools/cfb_post.py)
+const SPR = g => g >= 7 ? 'A' : g >= 5 ? 'B' : g >= 3 ? 'C' : 'D', TOT = g => g >= 10 ? 'A' : g >= 7 ? 'B' : g >= 4 ? 'C' : 'D';
+const PHI = x => { const t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989423 * Math.exp(-x * x / 2),
+  q = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x >= 0 ? 1 - q : q; };
+const SD_MARGIN = 15.2;   // spread of CFB final margins around the projection (cfb_matchups.json sd.margin)
+const KEEP = 'cfbgrades.pregame';
+const kept = () => { try { return JSON.parse(localStorage.getItem(KEEP) || '{}'); } catch (e) { return {}; } };
+let MODEL = { games: [] }, AN = [], linesAt = null, linesErr = '';
+async function loadLines(){
+  const res = await Promise.allSettled([0,1,2,3,4,5].map(d => fetch(`https://api.actionnetwork.com/web/v2/scoreboard/ncaaf?bookIds=${AN_BOOKS.join(',')}&date=${etDate(d)}`).then(r => r.ok ? r.json() : Promise.reject(r.status))));
+  const games = new Map(); let ok = 0;
+  for (const r of res){ if (r.status !== 'fulfilled') continue; ok++; for (const g of (r.value.games || [])) games.set(g.id, g); }
+  if (!ok){ linesErr = 'Live lines could not be loaded, so these use the lines from the model run.'; return; }
+  AN = [...games.values()]; linesAt = new Date(); linesErr = '';
+}
+function liveFor(m){   // m: a model game
+  const g = AN.find(x => { const a = x.teams.find(t=>t.id===x.away_team_id), h = x.teams.find(t=>t.id===x.home_team_id); return a && h && nameMatch(a, m.away) && nameMatch(h, m.home); });
+  if (!g) return null;
+  const started = Date.now() >= Date.parse(g.start_time) || /complete|in_progress|live/.test(String(g.status || g.real_status));
+  const hs = [], ts = [];
+  for (const bid of AN_BOOKS){ const ev = g.markets && g.markets[bid] && g.markets[bid].event; if (!ev) continue;
+    const h = (ev.spread||[]).find(x => !x.is_live && x.team_id === g.home_team_id); if (h) hs.push(h.value);
+    const o = (ev.total||[]).find(x => !x.is_live && x.side === 'over'); if (o) ts.push(o.value); }
+  let home = modeOf(hs), total = modeOf(ts);
+  const k = kept(), key = String(g.id);
+  if (!started && (home != null || total != null)){ k[key] = { home, total, t: Date.now(), start: g.start_time }; }
+  else if (started){ const gd = gdFor(m); home = k[key] ? k[key].home : gd && gd.close_home != null ? gd.close_home : null; total = k[key] ? k[key].total : gd && gd.close_total != null ? gd.close_total : null; }   // the feed's numbers are in-game by now
+  for (const id of Object.keys(k)) if (Date.parse(k[id].start) < Date.now() - 4*86400000) delete k[id];   // drop old games
+  try { localStorage.setItem(KEEP, JSON.stringify(k)); } catch (e) {}
+  return { start: g.start_time, started, home: home ?? null, total: total ?? null };
+}
+const when = iso => iso ? new Date(iso).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit'}) : '';
+const spr = (team, v) => v == null ? '' : v === 0 ? `${team} PK` : `${team} ${v > 0 ? '+' + v : v}`;
+const favTxt = (m, home) => home == null ? '' : home === 0 ? 'Pick’em' : home < 0 ? spr(m.home, home) : spr(m.away, -home);   // home spread -> "Fav -N"
+const r1 = v => Math.round(v * 10) / 10;
+let W = [], TT = [];
+function buildRows(){
+  const byMu = new Map(S.map(r => [r.away + '|' + r.home, r])), byT = new Map(T.map(r => [r.matchup, r]));
+  W = []; TT = [];
+  for (const m of MODEL.games){
+    const lv = liveFor(m), mu = `${m.away} at ${m.home}`, b = byMu.get(m.away + '|' + m.home) || {};
+    if (lv && Date.parse(lv.start) < Date.now() - 5*3600000) continue;   // game is over: off the board (graded bets are logged in model_log.csv)
+    if (m.model_home != null){
+      const mk = lv && lv.home != null ? lv.home : m.tue_home;
+      if (mk != null){
+        const gap = r1(Math.abs(m.model_home - mk)), homeSide = m.model_home < mk;   // home spread: lower = home better
+        const team = homeSide ? m.home : m.away, line = homeSide ? mk : -mk;
+        const slSame = m.sl_home != null && gap > 0 && m.sl_home !== mk && (m.sl_home < mk) === homeSide;
+        const ph = PHI(-m.model_home / SD_MARGIN);
+        W.push({ homeSide, matchup: mu, m, date: lv ? lv.start : '', started: lv && lv.started, live: !!(lv && lv.home != null), grade: gap > 0 ? capGrade(SPR(gap), m) : 'D', tue_grade: m.grade || '',
+          bet: gap > 0 ? spr(team, line) : '', side_win: (homeSide ? ph : 1 - ph) * 100, ph, gap, mk, model: m.model_home, tue: m.tue_home,
+          moved: m.tue_home != null && mk !== m.tue_home ? r1(mk - m.tue_home) : null, sl: m.sl_home, sl_agrees: slSame ? 'Yes' : 'No', qb_note: [b.qb_note, m.rule].filter(Boolean).join('; ') });
+      }
+    }
+    if (m.model_total != null){
+      const mk = lv && lv.total != null ? lv.total : m.tue_total;
+      if (mk != null){
+        const gap = r1(Math.abs(m.model_total - mk)), over = m.model_total > mk, t = byT.get(mu) || {};
+        TT.push({ matchup: mu, m, date: lv ? lv.start : '', started: lv && lv.started, live: !!(lv && lv.total != null), grade: gap > 0 ? TOT(gap) : 'D', tue_grade: m.total_grade || '',
+          side: gap > 0 ? (over ? 'Over ' : 'Under ') + mk : '', gap, mk, model: m.model_total, tue: m.tue_total, sl: m.sl_total,
+          moved: m.tue_total != null && mk !== m.tue_total ? r1(mk - m.tue_total) : null, proj: m.proj_away != null ? `${m.away} ${m.proj_away}, ${m.home} ${m.proj_home}` : '', weather: m.weather || t.weather || '' });
+      }
+    }
+  }
+  const nLive = W.filter(r => r.live).length;
+  const note = linesErr || (linesAt ? `Live lines as of ${linesAt.toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'})} ET for ${nLive} of ${W.length} games (the rest use the line from the model run). Updates every 3 minutes while this page is open.` : 'Loading live lines…');
+  if ($('#liveNote')) $('#liveNote').textContent = note; if ($('#liveNoteT')) $('#liveNoteT').textContent = note;
+}
+const gradeCell = r => grade(r.grade);
+const dateCell = r => r.date ? `${esc(when(r.date))}${r.started ? ' <span class="hint">started</span>' : ''}` : '<span class="hint">—</span>';
+// Nov 27 2026 (Aidan: "organize the lines better", no links): every line is shown from the bet's side, as a plain number
+const sv = v => v == null ? '' : v === 0 ? 'PK' : (v > 0 ? '+' : '') + v;
+const sideV = (r, home) => home == null ? null : (r.homeSide ? home : -home);   // a home spread from the bet team's side
+function drawSpreads(){
+  if (!$('#sTable')) return;
+  W.forEach(r => { r.model_s = sideV(r, r.model); r.sl_s = sideV(r, r.sl); });   // sort by the numbers shown
+  table($('#sTable'), [
+    {k:'matchup',h:'Game',t:1,f:r=>`<span class="gm">${game(r.matchup)}</span>`}, {k:'grade',h:'Grade',f:gradeCell},
+    {k:'bet',h:'Bet (market)',f:r=>r.bet ? `<b>${esc(r.bet)}</b>` : '<span class="hint">no edge</span>'},
+    {k:'gap',h:'Gap',n:1,f:r=>`<b>${r.gap}</b>`},
+    {k:'model_s',h:'Model',n:1,f:r=>esc(sv(r1(r.model_s)))},
+    {k:'sl_s',h:'SportsLine',n:1,f:r=>r.sl == null ? '' : `<span class="${r.sl_agrees==='Yes'?'up':''}" title="${r.sl_agrees==='Yes'?'SportsLine agrees':'SportsLine doesn’t agree'}">${esc(sv(r.sl_s))}</span>`},
+    {k:'side_win',h:'Win %',n:1,f:r=>Math.round(r.side_win) + '%'}, {k:'date',h:'Kickoff',f:dateCell},
+    {k:'qb_note',h:'QB note',w:1,f:r=>r.qb_note ? `<span class="hint">${esc(r.qb_note)}</span>` : ''}
+  ], W, 'gap', true);
+}
+function drawTotals(){
+  if (!$('#tTable')) return;
+  table($('#tTable'), [
+    {k:'matchup',h:'Game',t:1,f:r=>`<span class="gm">${game(r.matchup)}</span>`}, {k:'grade',h:'Grade',f:gradeCell},
+    {k:'side',h:'Bet (market)',f:r=>r.side ? `<b>${esc(r.side)}</b>` : '<span class="hint">no edge</span>'},
+    {k:'gap',h:'Gap',n:1,f:r=>`<b>${r.gap}</b>`}, {k:'model',h:'Model',n:1},
+    {k:'sl',h:'SportsLine',n:1,f:r=>r.sl == null ? '' : `<span class="${r.sl != r.mk && (r.sl > r.mk) === (r.model > r.mk) ? 'up' : ''}">${esc(r.sl)}</span>`},
+    {k:'date',h:'Kickoff',f:dateCell}, {k:'proj',h:'Projected score',f:r=>r.proj ? `<span class="hint">${esc(r.proj)}</span>` : ''}, {k:'weather',h:'Weather',w:1,f:r=>r.weather ? `<span class="hint">${esc(r.weather)}</span>` : ''}
+  ], TT, 'gap', true);
+}
+async function liveRefresh(){ if (!$('#sTable')) return; await loadLines(); buildRows(); drawSpreads(); drawTotals(); }
+function record(rows, res, pl){ let w=0,l=0,p=0; rows.forEach(r=>{ const x=(r[res]||'').toUpperCase(); if (x==='W'||x==='WIN') w++; else if (x==='L'||x==='LOSS') l++; else if (x==='P'||x==='PUSH') p++; }); return {w,l,p}; }
+// ---------- Model bets (Nov 27 2026, Aidan): a Tuesday grade and a gameday grade for every model bet ----------
+// gameday.json (cfb-gameday-data branch) is written every 15 minutes by tools/cfb_gameday.py: each model game's line until
+// kickoff, the model's numbers then, Tuesday's line, numbers and grade, and the final score.
+const GD_URL = 'https://raw.githubusercontent.com/23aatrain/prop-card/cfb-gameday-data/gameday.json';
+let GD = { games: [] };
+const gdFor = m => GD.games.find(e => e.week == MODEL.week && e.away === m.away && e.home === m.home);
+const AB = g => g === 'A' || g === 'B';
+function gradeOne(type, e, which){
+  const tue = which === 'tue';
+  const mdl = type === 'Spread' ? (tue ? e.tue_model_home : e.model_home) : (tue ? e.tue_model_total : e.model_total);
+  const mk = type === 'Spread' ? (tue ? e.tue_home : e.close_home) : (tue ? e.tue_total : e.close_total);
+  if (mdl == null || mk == null) return null;
+  const gap = r1(Math.abs(mdl - mk)), fin = e.final_home != null;
+  let bet = '', res = '', g = 'D';
+  if (gap > 0){
+    if (type === 'Spread'){ const home = mdl < mk; g = SPR(gap); bet = home ? spr(e.home, mk) : spr(e.away, -mk);
+      if (fin){ const c = (e.final_home - e.final_away + mk) * (home ? 1 : -1); res = c > 0 ? 'W' : c < 0 ? 'L' : 'P'; } }
+    else { const over = mdl > mk; g = TOT(gap); bet = (over ? 'Over ' : 'Under ') + mk;
+      if (fin){ const c = (e.final_home + e.final_away - mk) * (over ? 1 : -1); res = c > 0 ? 'W' : c < 0 ? 'L' : 'P'; } }
+  }
+  if (tue){ const official = type === 'Spread' ? e.tue_grade : e.tue_total_grade; if (official) g = official; }   // the model run's own grade
+  return { grade: g, gap, bet, res, mk };
+}
+const resTxt = x => !x || !x.bet ? '' : x.res === 'W' ? '<span class="up">Win</span>' : x.res === 'L' ? '<span class="down">Loss</span>' : x.res === 'P' ? 'Push' : '<span class="hint">Pending</span>';
+const gradeBet = x => !x ? '<span class="hint">—</span>' : `${grade(x.grade)} ${x.bet && AB(x.grade) ? `<b>${esc(x.bet)}</b>` : `<span class="hint">${x.bet ? esc(x.bet) : 'no edge'}</span>`} <span class="hint">gap ${x.gap}</span>`;
+function tally(xs){ let w = 0, l = 0, p = 0; xs.forEach(x => { if (x.res === 'W') w++; else if (x.res === 'L') l++; else if (x.res === 'P') p++; }); return { w, l, p, u: w * (100/110) - l }; }
+function drawModel(){
+  if (!$('#mTiles')) return;
+  const rows = [];
+  for (const e of GD.games) for (const type of ['Spread', 'Total']){
+    const t = gradeOne(type, e, 'tue'), d = gradeOne(type, e, 'gd');
+    if (!(t && AB(t.grade)) && !(d && AB(d.grade))) continue;
+    rows.push({ week: e.week, type, matchup: `${e.away} at ${e.home}`, start: e.start || '', t, d, same: !t || !d || t.grade === d.grade,
+      score: e.final_home != null ? `${e.away} ${e.final_away}, ${e.home} ${e.final_home}` : '', tg: t ? t.grade : '', dg: d ? d.grade : '' });
+  }
+  const gdWeeks = new Set(GD.games.map(e => +e.week));
+  const old = M.filter(r => !gdWeeks.has(+r.week)).map(r => ({ week: +r.week, type: 'Spread', matchup: r.matchup, tg: r.grade,
+    t: { grade: r.grade, gap: r.gap, bet: `${r.side} ${sgn(+r.line)}`, res: r.result }, score: '' }));
+  const tueBets = rows.filter(r => r.t && AB(r.t.grade)).map(r => r.t).concat(old.map(r => r.t)), dayBets = rows.filter(r => r.d && AB(r.d.grade)).map(r => r.d);
+  const T1 = tally(tueBets), T2 = tally(dayBets), rec = x => `${x.w}-${x.l}${x.p ? '-' + x.p : ''}`;
+  $('#mTiles').innerHTML = `<div class="tile"><b>${rec(T1)}</b><span>Tuesday grade A/B</span></div>
+    <div class="tile"><b>${sgn(T1.u.toFixed(2))}u</b><span>Tuesday units</span></div>
+    <div class="tile"><b>${rec(T2)}</b><span>Gameday grade A/B</span></div>
+    <div class="tile"><b>${sgn(T2.u.toFixed(2))}u</b><span>Gameday units</span></div>`;
+  const cols = both => [
+    {k:'week',h:'Wk',n:1}, {k:'matchup',h:'Game',t:1,f:r=>`<span class="gm">${game(r.matchup)}</span>`}, {k:'type',h:'Type'},
+    ...(both ? [{k:'tg',h:'Tuesday',f:r=>gradeBet(r.t)}, {k:'tres',h:'Result',f:r=>resTxt(r.t)}, {k:'dg',h:'Gameday',f:r=>gradeBet(r.d)}, {k:'dres',h:'Result',f:r=>resTxt(r.d)}]
+      : [{k:'tg',h:'Grade and bet',f:r=>gradeBet(r.d || r.t)}, {k:'tres',h:'Result',f:r=>resTxt(r.d || r.t)}]),
+    {k:'score',h:'Final',f:r=>r.score ? `<span class="hint">${esc(r.score)}</span>` : ''}];
+  const same = rows.filter(r => r.same), diff = rows.filter(r => !r.same);
+  table($('#mSame'), cols(false), same, 'week', true);
+  table($('#mDiff'), cols(true), diff, 'week', true);
+  $('#mOldWrap').hidden = !old.length; if (old.length) table($('#mOld'), cols(false), old, 'week', true);
+  $('#mNote').textContent = GD.updated ? `Gameday lines saved through ${new Date(GD.updated).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit'})} ET.` + (GD.games.some(e => e.close_src) ? ' Games that kicked off before the job started (early Week 13) use the books’ pre-game lines left in the final feed.' : '') : 'Gameday lines aren’t saved yet.';
+}
+function drawMine(){
+  if (!$('#yWeeks')) return;
+  const g = Y.filter(r=>/win|loss|push/i.test(r.result)), rec = record(g,'result');
+  const pl = Y.reduce((s,r)=>s+(num(r.pl)||0),0), staked = g.reduce((s,r)=>s+(num(r.stake)||0),0);
+  $('#yTiles').innerHTML = `<div class="tile"><b>${rec.w}-${rec.l}${rec.p?'-'+rec.p:''}</b><span>Record</span></div>
+    <div class="tile"><b>${sgn((pl/50).toFixed(2))}u</b><span>Units</span></div>
+    <div class="tile"><b>${staked?sgn((100*pl/staked).toFixed(1)):0}%</b><span>ROI on graded bets</span></div>`;
+  const cols = [
+    {k:'when',h:'When',n:1,f:r=>esc(r.date)}, {k:'bet',h:'Bet',t:1,f:r=>`<b>${esc(r.bet)}</b>`}, {k:'type',h:'Type'},
+    {k:'stake',h:'Risk',n:1,f:r=>num(r.stake)!=null?(r.stake/50).toFixed(2)+'u':''}, {k:'to_win',h:'To win',n:1,f:r=>num(r.to_win)!=null?(r.to_win/50).toFixed(2)+'u':''},
+    {k:'result',h:'Result',f:r=>/win/i.test(r.result)?'<span class="up">Win</span>':/loss/i.test(r.result)?'<span class="down">Loss</span>':esc(r.result)},
+    {k:'pl',h:'P/L',n:1,f:r=>{ const v=num(r.pl); return v==null?'':`<span class="${v>0?'up':v<0?'down':''}">${sgn((v/50).toFixed(2))}u</span>`; }}
+  ];
+  // Dec 2 2026 (Aidan): one collapsible section per week, newest week open.
+  Y.forEach((r,i) => { const t = Date.parse('2026 ' + r.date); r.when = isNaN(t) ? -i : t; });
+  const weeks = [...new Set(Y.map(r => +r.week))].sort((a,b) => b - a), box = $('#yWeeks');
+  box.innerHTML = weeks.map((w,i) => `<details class="wk" data-w="${w}"${i===0?' open':''}><summary></summary><div class="wkb"><div class="scroll"><table></table></div></div></details>`).join('');
+  box.querySelectorAll('details.wk').forEach(det => {
+    const w = +det.dataset.w, rows = Y.filter(r => +r.week === w), gr = rows.filter(r=>/win|loss|push/i.test(r.result));
+    const rc = record(gr,'result'), u = rows.reduce((s,r)=>s+(num(r.pl)||0),0)/50;
+    det.querySelector('summary').innerHTML = `<span class="wkn">Week ${w}</span><span class="wks">${rc.w}-${rc.l}${rc.p?'-'+rc.p:''} · ${rows.length} bet${rows.length===1?'':'s'}</span><span class="wkp ${u>0?'up':u<0?'down':''}">${sgn(u.toFixed(2))}u</span>`;
+    const tb = det.querySelector('table');
+    table(tb, cols, rows, 'when', true);
+    det.addEventListener('toggle', () => { if (det.open) tb._fit(); });
+  });
+}
+
+// ---------- Committee view (Aidan, Dec 5 2026): what the CFP committee rewards, from tools/cfb_committee.py ----------
+let K = null, OPEN_K = null;
+function wbar(label, v, max, fmt){ const w = Math.min(50, 50 * Math.abs(v) / max);
+  return `<span>${esc(label)}</span><div class="tr"><i class="${v >= 0 ? 'p' : 'n'}" style="width:${w}%"></i></div><b class="${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${fmt(v)}</b>`; }
+const ttTxt = c => { if (!c) return ''; const a = [];
+  if (c.win != null) a.push(`win → <b>${c.win}</b>`); if (c.lose != null) a.push(`lose → <b>${c.lose}</b>`);
+  return `<span class="hint">vs ${esc(c.opp)}:</span> ${a.join(' · ')}`; };
+function kPanel(t){
+  const x = K.teams.find(r => r.team === t); if (!x) return '';
+  const parts = K.weights.map(w => [w.label, x.parts[w.k]]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+  const mx = Math.max(...K.teams.slice(0, 25).flatMap(r => Object.values(r.parts).map(Math.abs)), 1);
+  const gap = x.grade_rank != null ? x.grade_rank - x.rank : null;
+  let why = '';
+  if (gap != null && Math.abs(gap) >= 4){
+    const top = parts.filter(p => gap > 0 ? p[1] > 0 : p[1] < 0).slice(0, 2).map(p => p[0].toLowerCase());
+    why = `<p style="margin:0 0 8px">${gap > 0 ? `The committee should like ${esc(t)} more than your grades do (#${x.rank} vs #${x.grade_rank} by grade)` : `Your grades like ${esc(t)} more than the committee should (#${x.grade_rank} by grade vs #${x.rank} here)`}${top.length ? `, mostly from ${esc(top.join(' and '))}` : ''}.</p>`;
+  }
+  return `<div class="tp-head">${logo(t)}<h4>${esc(t)}</h4><span>Committee #${x.rank} · ${x.W}-${x.L} · ${esc(x.conf)}</span>${x.cfp ? `<span class="hint">CFP ${esc(K.cfp_date)}: #${x.cfp}</span>` : ''}</div>
+    ${why}
+    <div class="tiles tp-tiles">${rkTile(x.str_rank,'Team strength')}${rkTile(x.sos_rank,'Schedule strength')}${tile(x.q10,'Wins over top 10')}${tile(x.q25,'Wins over 11-25')}${tile(x.q50,'Wins over 26-50')}${tile(x.bad,'Bad losses',x.bad?'down':'')}${x.grade_rank!=null?rkTile(x.grade_rank,'Your grade rank'):''}</div>
+    <h3>What builds the score</h3><div class="wbar">${parts.map(([l, v]) => wbar(l, v, mx, v => (v > 0 ? '+' : '') + v.toFixed(1))).join('')}</div>
+    ${x.ccg ? `<h3>${esc(x.ccg.game)}</h3><p style="margin:0">${ttTxt(x.ccg)} <span class="hint">(projected committee rank, other title games not counted)</span></p>` : ''}`;
+}
+function openK(team, keep){
+  const tb = $('#kTable tbody'); if (!tb) return;
+  tb.querySelectorAll('tr.tp-row').forEach(r => r.remove()); tb.querySelectorAll('tr.tr-team.open').forEach(r => { r.classList.remove('open'); r.setAttribute('aria-expanded', 'false'); });
+  if (!keep && OPEN_K === team){ OPEN_K = null; return; }
+  const tr = [...tb.querySelectorAll('tr.tr-team')].find(r => r.dataset.key === team); if (!tr){ OPEN_K = null; return; }
+  OPEN_K = team; tr.classList.add('open'); tr.setAttribute('aria-expanded', 'true');
+  const row = document.createElement('tr'); row.className = 'tp-row';
+  row.innerHTML = `<td class="tp" colspan="${tr.children.length}"><div class="tp-in" style="max-width:${$('#kTable').parentElement.clientWidth - 16}px">${kPanel(team)}</div></td>`; tr.after(row);
+}
+function drawCommittee(){
+  if (!K || !$('#kTable')) return;
+  const b = K.fit.backtest;
+  $('#kTiles').innerHTML = tile(`${b.top12}/12`, 'Top-12 teams matched per season') + tile(`${b.miss}`, 'Avg spots off (top 25)') + (b.r_miss != null ? tile(`${b.r_miss}`, 'Spots off without its last ranking') : '') + tile(`${b.s_miss}`, 'Spots off using strength only') + tile(K.fit.seasons.length, 'Seasons in the backtest');
+  const mw = Math.max(...K.weights.map(w => Math.abs(w.w)));
+  $('#kWeights').innerHTML = [...K.weights].sort((a, b) => Math.abs(b.w) - Math.abs(a.w)).map(w => wbar(w.label, w.w, mw, v => (v > 0 ? '+' : '') + v.toFixed(2))).join('');
+  const rows = K.teams.filter(r => r.rank <= 30 || r.cfp || r.ccg).map(r => ({...r, rec: `${r.W}-${r.L}`, diff: r.grade_rank != null ? (K.cfp_final && r.cfp ? r.grade_rank - r.cfp : r.grade_rank - r.rank) : null, tt: r.ccg ? (r.ccg.win ?? 99) : 999, cfps: r.cfp ?? 99}));
+  $('#kCount').textContent = `${rows.length} teams · results through ${K.through} · tap a team to see why`;
+  table($('#kTable'), [
+    ...(K.cfp_final ? [{k:'cfps',h:'Final CFP',n:1,f:r=>r.cfp ? `<b>${r.cfp}</b>` : '<span class="hint">—</span>'}] : []),
+    {k:'rank',h:K.cfp_final ? 'Model #' : '#',n:1}, {k:'team',h:'Team',t:1,f:r=>`<b>${tm(r.team)}</b>`}, {k:'rec',h:'Rec'},
+    {k:'score',h:'Résumé',n:1,f:r=>`<b>${r.score.toFixed(1)}</b>`},
+    ...(K.cfp_final ? [] : [{k:'cfp',h:`CFP ${K.cfp_date}`,n:1,f:r=>r.cfp ?? '<span class="hint">—</span>'}]),
+    {k:'grade_rank',h:'Grade #',n:1,f:r=>r.grade_rank ?? ''},
+    {k:'diff',h:'Committee vs grade',n:1,f:r=>r.diff == null || r.diff === 0 ? '' : `<span class="diffchip ${r.diff>0?'up':'down'}">${r.diff>0?'▲ '+r.diff:'▼ '+(-r.diff)}</span>`},
+    {k:'tt',h:'Title game',w:1,f:r=>ttTxt(r.ccg)}
+  ], rows, K.cfp_final ? 'cfps' : 'rank', false, 'team', () => { if (OPEN_K) openK(OPEN_K, true); });
+  $('#kNote').innerHTML = (K.cfp_final ? `Listed in the committee's final order; Model # is where this model had them, and ▲/▼ compare the final ranking with your grades. ` : '') + `▲ = the committee should rank the team higher than your grades do; ▼ = lower. Résumé = 50 + the team's score (higher is better). Team strength here is the committee model's own margin-based rating, not your grade, so it is the same in every season of the backtest. Quality wins and bad losses use that strength rank. Title game: where the team would land if it wins or loses (by a touchdown) with the other title games still unplayed. The committee's previous ranking counts too, because it rarely reorders teams it already has ranked: the one before the title games (${esc(K.prev_date || 'latest')}). Backtest: fit on all seasons but one, then rank the one left out, 2014–2025; ${b.top12} of the committee's top 12 matched on average and ${b.top25} of its top 25, vs ${b.s_top12} and ${b.s_top25} ranking by strength alone${b.r_miss != null ? `; without the previous ranking it was ${b.r_top25} of 25 and ${b.r_miss} spots off on average` : ''}. Updated ${new Date(K.updated).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})} ET.`;
+}
+
+// ---------- matchup calculator ----------
+function drawCalc(){
+  if (!$('#cOut')) return;
+  const a = G.find(t=>t.team===$('#cAway').value), h = G.find(t=>t.team===$('#cHome').value);
+  if (!a || !h || a === h){ $('#cOut').textContent = 'Pick two different teams.'; return; }
+  const neutral = $('#cNeutral').checked, he = neutral ? 0 : +h.home_edge;
+  const m = +h.grade + he - +a.grade;                    // > 0: home team favored by m
+  const fav = m >= 0 ? h : a, pts = Math.abs(m);
+  $('#cOut').innerHTML = pts < 0.25 ? `<b>Pick'em</b>` :
+    `<b>${tm(fav.team)} -${pts.toFixed(1)}</b> <span class="hint">· grades ${esc(a.team)} ${a.grade}, ${esc(h.team)} ${h.grade}${neutral ? ', neutral site' : `, ${esc(h.team)} home edge ${h.home_edge}`}</span>`;
+}
+
+async function init(){
+  try{
+    [G, S, T, M, Y] = await Promise.all(['grades.csv','bets.csv','totals.csv','model_log.csv','my_bets.csv'].map(load));
+    MODEL = await (await fetch('cfb_model.json?t=' + Math.floor(Date.now()/60000))).json();
+    try{ GD = await (await fetch(GD_URL + '?t=' + Math.floor(Date.now()/60000))).json(); }catch(e){ GD = { games: [] }; }
+    meta = await (await fetch('cfb-data/meta.json?t=' + Date.now())).json();
+    try{ LOGO = await (await fetch('cfb-data/logos.json')).json(); }catch(e){}
+    try{ TS = await (await fetch('cfb-data/team_stats.json?t=' + Math.floor(Date.now()/60000))).json(); }catch(e){ TS = null; }
+    try{ K = await (await fetch('cfb-data/committee.json?t=' + Math.floor(Date.now()/60000))).json(); }catch(e){ K = null; }
+  }catch(e){ $('#foot').textContent = 'Could not load the model data: ' + e.message; return; }
+  $('#eyebrow').textContent = `College football · Week ${meta.week} model`;
+  $('#foot').innerHTML = `Data from your weekly CFB model run (${esc(meta.run)}). The Claude version of this page: <a href="https://claude.ai/artifact/SzBTNvffYWB7d22EaNiCXX">CFB Team Grades</a>.`;
+  if ($('#conf')) {
+  [...new Set(G.map(r=>r.conference))].sort().forEach(c => $('#conf').insertAdjacentHTML('beforeend', `<option>${esc(c)}</option>`));
+  const opts = [...G].sort((a,b)=>a.team.localeCompare(b.team)).map(t=>`<option>${esc(t.team)}</option>`).join('');
+  $('#cAway').innerHTML = opts; $('#cHome').innerHTML = opts; $('#cAway').value = 'Clemson'; $('#cHome').value = 'Duke';
+  ['#cAway','#cHome','#cNeutral'].forEach(s => $(s).addEventListener('change', drawCalc));
+  $('#q').addEventListener('input', drawGrades); $('#conf').addEventListener('change', drawGrades);
+  $('#gTable').addEventListener('click', e => { const tr = e.target.closest('tr.tr-team'); if (tr && !e.target.closest('th')) openTeam(tr.dataset.key); });
+  $('#gTable').addEventListener('keydown', e => { const tr = e.target.closest('tr.tr-team'); if (tr && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openTeam(tr.dataset.key); } });
+  }
+  if ($('#kTable')){
+    $('#kTable').addEventListener('click', e => { const tr = e.target.closest('tr.tr-team'); if (tr && !e.target.closest('th')) openK(tr.dataset.key); });
+    $('#kTable').addEventListener('keydown', e => { const tr = e.target.closest('tr.tr-team'); if (tr && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openK(tr.dataset.key); } });
+  }
+  buildRows(); drawCalc(); drawGrades(); drawCommittee(); drawSpreads(); drawTotals(); drawModel(); drawMine();
+  liveRefresh();
+  setInterval(() => { if (document.visibilityState === 'visible') liveRefresh(); }, 180000);
+}
+// Dec 5 2026: Grades / Committee view tabs (#committee opens the second one)
+function showTab(t){
+  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x.dataset.t === t));
+  document.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== t);
+  document.querySelectorAll(`[data-panel="${t}"] table`).forEach(x => x._fit && x._fit());
+}
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { showTab(b.dataset.t); history.replaceState(null, '', b.dataset.t === 'grades' ? location.pathname : '#' + b.dataset.t); }));
+if (location.hash === '#committee') showTab('committee');
+init();
+</script>
+<script src="units.js" data-unit="50"></script>
+</body>
+</html>
