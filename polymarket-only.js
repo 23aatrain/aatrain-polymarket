@@ -252,7 +252,7 @@
     if (document.getElementById('bkBar')) return;
     var b = document.createElement('div'); b.id = 'bkBar';
     b.setAttribute('style', 'background:#0a1a3a;color:#cfe0ff;border-bottom:1px solid #1d4ed8;font:600 13px/1.35 "Barlow",system-ui,sans-serif;padding:6px 12px;text-align:center');
-    b.textContent = 'Polymarket edition: every price, edge and bet on this site is Polymarket only (prices include its taker fee). Notes that mention other books come from the main site.';
+    b.textContent = 'Polymarket edition: every price, edge and bet on this site is Polymarket only (prices include its taker fee).';
     var nav = document.querySelector('.sn'); if (nav && nav.parentNode) nav.parentNode.insertBefore(b, nav.nextSibling); else document.body.insertBefore(b, document.body.firstChild);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
