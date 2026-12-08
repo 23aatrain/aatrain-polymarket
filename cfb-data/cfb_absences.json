@@ -16,20 +16,6 @@
    "first_seen": "2026-12-07T16:34:00Z"
   },
   {
-   "team": "Tennessee",
-   "player": "Faizon Brandon",
-   "reason": "injury",
-   "source": "https://www.wsmv.com/2026/11/30/tennessee-quarterback-faizon-brandon-out-remainder-season-after-vanderbilt-game-knee-injury/",
-   "first_seen": "2026-11-30T00:00:00Z"
-  },
-  {
-   "team": "Tennessee",
-   "player": "Edrees Farooq",
-   "reason": "injury",
-   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-   "first_seen": "2026-12-06T23:00:00Z"
-  },
-  {
    "team": "Oregon",
    "player": "Dante Moore",
    "reason": "injury",
@@ -72,13 +58,6 @@
    "first_seen": "2026-12-06T23:00:00Z"
   },
   {
-   "team": "Tennessee",
-   "player": "Tyree Weathersby",
-   "reason": "injury",
-   "source": "https://www.footballscoop.com/2026/12/06/the-college-football-playoff-field-their-issues-and-reasons-why-each-team-could-win-it-all-georgia-utah-notre-dame-wake-forest-texas-tennessee-miami-byu-indiana-texas-tech-iowa-boise-state",
-   "first_seen": "2026-12-06T17:48:16Z"
-  },
-  {
    "team": "Louisville",
    "player": "Tre Richardson",
    "reason": "draft opt-out",
@@ -93,11 +72,95 @@
    "first_seen": "2026-12-07T00:00:00Z"
   },
   {
-   "team": "Iowa",
-   "player": "Kamari Moulton",
+   "team": "Louisville",
+   "player": "Jaleel Skinner",
+   "reason": "opt-out (reason not given)",
+   "source": "https://www.rotowire.com/cfootball/headlines/jaleel-skinner-injury-wont-play-in-bowl-game-242768",
+   "first_seen": "2026-12-07T00:00:00Z"
+  },
+  {
+   "team": "South Carolina",
+   "player": "Nyck Harbor",
    "reason": "injury",
-   "source": "https://www.espn.com/college-football/story/_/id/50697026/college-football-playoff-2026-first-round-first-look",
-   "first_seen": "2026-12-06T18:16:00Z"
+   "source": "https://www.rotowire.com/cfootball/headlines/nyck-harbor-injury-sitting-out-bowl-game-future-plans-unclear-242761",
+   "first_seen": "2026-12-07T00:00:00Z"
+  },
+  {
+   "team": "Illinois",
+   "player": "Kaden Feagin",
+   "reason": "injury",
+   "source": "https://www.rotowire.com/cfootball/headlines/kaden-feagin-injury-undergoes-surgery-242744",
+   "first_seen": "2026-12-06T00:00:00Z"
+  },
+  {
+   "team": "Oregon",
+   "player": "Trent Ferguson",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "Oregon",
+   "player": "Teitum Tuioti",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "Alabama",
+   "player": "Josh Ford",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "Louisville",
+   "player": "Isaac Brown",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "Washington",
+   "player": "Julian McMahan",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "Nebraska",
+   "player": "Andrew Marshall",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "Nebraska",
+   "player": "Jahsear Whittington",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "Clemson",
+   "player": "Corian Gipson",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "Clemson",
+   "player": "Tait Reynolds",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "Minnesota",
+   "player": "Drake Lindsey",
+   "reason": "transfer portal",
+   "source": "https://www.mprnews.org/story/2026/12/01/minnesota-quarterback-drake-lindsey-enters-the-transfer-portal-after-disappointing-season",
+   "first_seen": "2026-12-01T15:35:00Z"
   }
  ]
 }

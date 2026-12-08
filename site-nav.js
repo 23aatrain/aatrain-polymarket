@@ -34,7 +34,7 @@
     { id: 'tools', label: 'Tools', icon: '\ud83d\udee0\ufe0f', pages: [
       { href: 'lines.html', label: 'Line shop', desc: 'Polymarket lines, model edges and analyst picks' } ] },
     { id: 'games', label: 'Games', icon: '\ud83c\udfae', pages: [
-      { href: 'https://23aatrain.github.io/atrains-games/', label: "Atrain's Games", desc: "You're the Ref and Call the Play", ext: true } ] }
+      { href: 'games.html', label: "Atrain's Games", desc: "You're the Ref and Call the Play" } ] }
   ];
   window.PROP_SITE = SITE;
   // Inside a frame (the Edge Sheet shown in ufc.html's Edge sheet tab): the parent page already has the menu.

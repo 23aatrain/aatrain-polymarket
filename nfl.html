@@ -1335,13 +1335,20 @@ start();
     if (!ex || (bk && E(bk) >= E(ex[0]))) return bkTxt;
     return px(ex[0], 'Best', ex[1]) + (bk ? bkTxt : '<span>Sportsbook: <span class="tm">no profitable price at -150 or better</span></span>');
   }
+  // Dec 7 2026 (Aidan): "list the experts on it and any reasoning behind it, similar to what's in line shop". Every pick shows who
+  // made it without tapping; tapping opens each expert's line and write-up (Action Network analysts often post none).
+  const SRC = s => s === 'Action Network' ? 'AN' : s === 'SportsLine' ? 'SportsLine' : s;
+  const exRow = list => { const seen = new Set(), L = list.filter(([n, s]) => { const k = n + '|' + s; if (seen.has(k)) return false; seen.add(k); return true; });
+    return L.length ? `<div class="row exl"><span>Expert${L.length > 1 ? 's' : ''}: ${L.map(([n, s]) => `<b>${esc(n)}</b>${s ? ` <span class="tm">(${esc(SRC(s))})</span>` : ''}`).join(', ')}</span></div>` : ''; };
+  const splitEx = x => { const m = String(x).match(/^(.*?)\s*\((Action Network|SportsLine)\)\s*$/); return m ? [m[1], m[2]] : [String(x), '']; };
   function prop(p, g, gi, pi) {
     const b = p.best || {}, cls = p.status.replace(/ /g, ''), [cc, lbl] = ST[p.status] || ['', p.status];
     const edge = b.edge != null ? `<span class="edge ${b.edge > 0 ? 'pos' : 'neg'}">${pts(b.edge)}</span>` : '';
     return `<details class="prop ${cls}"><summary><div class="row" style="justify-content:space-between;margin:0"><span>${headshotHtml(p.player, p.team)}<span class="pl">${esc(p.player)}</span><span class="tm">${esc(p.team)}</span> ${esc(p.side)} ${esc(b.line != null ? b.line : p.expert_line)} ${esc(p.stat)}${b.line != null && +b.line !== +p.expert_line ? ` <span class="tm">(experts ${esc(p.expert_line)})</span>` : ''}</span><span>${edge} <span class="chip ${cc}">${esc(lbl)}</span></span></div>` +
-      `<div class="row venues">${venueRow(p)}<span>${p.n_experts} expert${p.n_experts > 1 ? 's' : ''}</span>${p.injury ? `<span style="color:var(--warn)">${esc(p.injury)}</span>` : ''}${addBtn(g, p, gi, pi)}</div></summary>` +
-      `<div class="row">${p.model_proj != null ? `<span>Model ${esc(p.model_proj)}</span>` : ''}${p.tkl_note ? `<span class="tm">(${esc(p.tkl_note)})</span>` : ''}${b.p != null ? `<span>Win chance ${(b.p * 100).toFixed(1)}%</span>` : ''}${p.proj_note ? `<span class="tm">${esc(p.proj_note)}</span>` : ''}<span>Experts: ${esc(p.experts.join(', '))}</span></div>` +
-      (p.why || []).map(w => `<div class="why">${esc(w)}</div>`).join('') + `</details>`;
+      `<div class="row venues">${venueRow(p)}${p.injury ? `<span style="color:var(--warn)">${esc(p.injury)}</span>` : ''}${addBtn(g, p, gi, pi)}</div>${exRow((p.experts || []).map(splitEx))}</summary>` +
+      `<div class="row">${p.model_proj != null ? `<span>Model ${esc(p.model_proj)}</span>` : ''}${p.tkl_note ? `<span class="tm">(${esc(p.tkl_note)})</span>` : ''}${b.p != null ? `<span>Win chance ${(b.p * 100).toFixed(1)}%</span>` : ''}${p.proj_note ? `<span class="tm">${esc(p.proj_note)}</span>` : ''}</div>` +
+      `<ul>${(p.experts || []).map(splitEx).map(([n, s]) => { const w = (p.why || []).find(x => String(x).split(':')[0].trim() === n);
+        return `<li><b>${esc(n)}</b> <span class="tm">(${esc(s || 'expert')})</span>${w ? `<div class="why"><b>${esc(n.split(' ')[0])}'s analysis:</b> ${esc(String(w).slice(String(w).indexOf(':') + 1).trim())}</div>` : ' <span class="tm">· no write-up</span>'}</li>`; }).join('')}</ul></details>`;
   }
   function lines(arr, G, gi) {
     const by = new Map();
@@ -1354,8 +1361,8 @@ start();
       const l0 = g[0], side = l0.market === 'total' ? (l0.side === 'over' ? 'Over' : 'Under') : l0.side.replace(/ (over|under)$/, m => m === ' over' ? ' Over' : ' Under');
       const one = l0.market === 'spread' && G ? asBetL(G, g) : null;
       const nums = l0.market === 'moneyline' ? '' : one ? ` ${one.line > 0 ? '+' : ''}${one.line} ${am(one.odds)}${one.book ? ' (' + one.book + ')' : ''}` : ' ' + range(g.map(x => x.value), l0.market === 'spread');
-      return `<details class="grp${gCls(g)}"><summary><b>${esc(MK[l0.market])}: ${esc(side)}${esc(nums)}</b> <span class="chip">${g.length} pick${g.length > 1 ? 's' : ''}</span> ${gSum(g)}${liveTxt(l0.live, l0.market === 'moneyline' ? 'ml' : l0.market)}${G && (bestOf(g) || {}).edge > 0 ? `<div class="row">${addBtnK('l', gi, G.lines.indexOf(l0), asBetL(G, g))}</div>` : ''}</summary>${gNote(g)}${l0.market === 'spread' || l0.market === 'moneyline' ? injNote(G) : ''}<ul>` +
-        g.map(x => `<li><b>${esc(x.expert)}</b> <span class="tm">(${esc(x.src)}${x.record ? ', ' + esc(x.record) : ''})</span>: ${esc(x.play)} ${am(x.odds)}${x.units ? ' · ' + esc(x.units) + 'u' : ''} ${gEdge(x.grade)}${x.note ? `<div class="why">${esc(x.note)}</div>` : ''}</li>`).join('') + `</ul></details>`;
+      return `<details class="grp${gCls(g)}"><summary><b>${esc(MK[l0.market])}: ${esc(side)}${esc(nums)}</b> <span class="chip">${g.length} pick${g.length > 1 ? 's' : ''}</span> ${gSum(g)}${exRow(g.map(x => [x.expert, x.src]))}${liveTxt(l0.live, l0.market === 'moneyline' ? 'ml' : l0.market)}${G && (bestOf(g) || {}).edge > 0 ? `<div class="row">${addBtnK('l', gi, G.lines.indexOf(l0), asBetL(G, g))}</div>` : ''}</summary>${gNote(g)}${l0.market === 'spread' || l0.market === 'moneyline' ? injNote(G) : ''}<ul>` +
+        g.map(x => `<li><b>${esc(x.expert)}</b> <span class="tm">(${esc(x.src)}${x.record ? ', ' + esc(x.record) : ''})</span>: ${esc(x.play)} ${am(x.odds)}${x.units ? ' · ' + esc(x.units) + 'u' : ''} ${gEdge(x.grade)}${x.note ? `<div class="why"><b>${esc(String(x.expert).split(' ')[0])}'s analysis:</b> ${esc(x.note)}</div>` : ' <span class="tm">· no write-up</span>'}</li>`).join('') + `</ul></details>`;
     }).join('');
   }
   // Grades on game lines and other props (Nov 23 2026, tools/nfl_grade_all.py): model win chance and edge at each pick's price.
@@ -1374,7 +1381,7 @@ start();
   const othersParts = (arr, G, gi) => { const by = new Map(); for (const o of arr) { if (!by.has(o.play)) by.set(o.play, []); by.get(o.play).push(o); } return [...by.values()].map(g => [(bestOf(g) || {}).edge ?? -9, others(g, G, gi)]); };
   function others(arr, G, gi) {
     const by = new Map(); for (const o of arr) { const k = o.play; if (!by.has(k)) by.set(k, []); by.get(k).push(o); }
-    return [...by.entries()].sort((a, b) => ((bestOf(b[1]) || {}).edge ?? -9) - ((bestOf(a[1]) || {}).edge ?? -9) || b[1].length - a[1].length).map(([k, g]) => `<details class="grp prop-o${gCls(g)}"><summary>${g[0].bet && g[0].bet.name ? headshotHtml(g[0].bet.name, g[0].bet.team) : ''}${esc(g[0].bet && g[0].bet.name ? g[0].bet.name + ' (' + g[0].bet.team + ')' : k)} ${esc(g[0].bet && g[0].bet.name ? (g[0].bet.stat === 'Anytime TD' ? 'Anytime TD' : g[0].bet.stat === 'Touchdowns' ? '2+ TDs' : g[0].bet.side + ' ' + g[0].bet.line + ' ' + g[0].bet.stat) : '')} <span class="chip">${g.length}</span> ${gSum(g)}${isTD(g[0]) ? (g[0].live ? `<div class="row live">Best now: <b>${esc(g[0].live.book)} ${am(g[0].live.odds)}</b></div>` : '') : liveTxt(g[0].live, 'prop')}${G && (bestOf(g) || {}).edge > 0 && g[0].bet ? `<div class="row">${addBtnK('o', gi, G.other_props.indexOf(g[0]), asBetO(G, g))}</div>` : ''}</summary>${gNote(g)}<ul>${g.map(o => `<li><b>${esc(o.expert)}</b> <span class="tm">(${esc(o.src)})</span> ${am(o.odds)} ${isTD(o) ? (o.grade && o.grade.p != null ? `<span class="tm">model ${(o.grade.p * 100).toFixed(1)}%</span>` : '') : gEdge(o.grade)}${o.note ? `<div class="why">${esc(o.note)}</div>` : ''}</li>`).join('')}</ul></details>`).join('');
+    return [...by.entries()].sort((a, b) => ((bestOf(b[1]) || {}).edge ?? -9) - ((bestOf(a[1]) || {}).edge ?? -9) || b[1].length - a[1].length).map(([k, g]) => `<details class="grp prop-o${gCls(g)}"><summary>${g[0].bet && g[0].bet.name ? headshotHtml(g[0].bet.name, g[0].bet.team) : ''}${esc(g[0].bet && g[0].bet.name ? g[0].bet.name + ' (' + g[0].bet.team + ')' : k)} ${esc(g[0].bet && g[0].bet.name ? (g[0].bet.stat === 'Anytime TD' ? 'Anytime TD' : g[0].bet.stat === 'Touchdowns' ? '2+ TDs' : g[0].bet.side + ' ' + g[0].bet.line + ' ' + g[0].bet.stat) : '')} <span class="chip">${g.length}</span> ${gSum(g)}${exRow(g.map(o => [o.expert, o.src]))}${isTD(g[0]) ? (g[0].live ? `<div class="row live">Best now: <b>${esc(g[0].live.book)} ${am(g[0].live.odds)}</b></div>` : '') : liveTxt(g[0].live, 'prop')}${G && (bestOf(g) || {}).edge > 0 && g[0].bet ? `<div class="row">${addBtnK('o', gi, G.other_props.indexOf(g[0]), asBetO(G, g))}</div>` : ''}</summary>${gNote(g)}<ul>${g.map(o => `<li><b>${esc(o.expert)}</b> <span class="tm">(${esc(o.src)})</span> ${am(o.odds)} ${isTD(o) ? (o.grade && o.grade.p != null ? `<span class="tm">model ${(o.grade.p * 100).toFixed(1)}%</span>` : '') : gEdge(o.grade)}${o.note ? `<div class="why"><b>${esc(String(o.expert).split(' ')[0])}'s analysis:</b> ${esc(o.note)}</div>` : ' <span class="tm">· no write-up</span>'}</li>`).join('')}</ul></details>`).join('');
   }
   async function load() {
     let d; try { d = await (await fetch('nfl-data/pregame.json?t=' + Date.now(), { cache: 'no-store' })).json(); } catch (e) { return; }
@@ -1401,32 +1408,36 @@ start();
     const legs = t.legs.map(l => `<li><b>${esc(l.team)} ${esc((l.line > 0 ? '+' : '') + l.line)} → ${esc((l.teased > 0 ? '+' : '') + l.teased)}</b>${l.profitable ? ' <span class="chip good">teaser leg</span>' : ''} <span class="sub">${esc(l.note)}</span></li>`).join('');
     return `<h3>Teaser check${t.teaserable ? ' <span class="chip good">teaserable</span>' : ' · not teaserable'}</h3><p class="sub">${esc(t.note)}</p><ul class="tz">${legs}</ul>`;
   }
+  const allG = new Set();
   function draw() {
     const d = D; if (!d) return;
     const open = new Set([...box.querySelectorAll('details[open]')].map(x => x.dataset.k).filter(Boolean));
     const first = !box.dataset.done;
     // Nov 23 2026 (Aidan): "for Pre-game board only include profitable plays". The rest stay in the data; "Show all picks" brings them back.
-    const all = box.dataset.all === '1', good = goodX, goodP = p => p.status === 'bet' || p.status === 'profitable';
+    const allTop = box.dataset.all === '1', good = goodX, goodP = p => p.status === 'bet' || p.status === 'profitable';
     // Nov 24 2026 (Aidan): "remove the pregame board after the game is played". A game drops off once ESPN has it final
     // (or 5 hours after kickoff if ESPN can't be reached); with every game played the board is hidden.
     const gameDone = g => { const e = (typeof NFL !== 'undefined' && NFL.byTeam) ? NFL.byTeam[g.home] : null;
       if (e && e.state === 'post' && Math.abs(new Date(e.date) - new Date(g.start)) < 864e5) return true;
       return Date.now() - new Date(g.start) > 5 * 36e5; };
     if (d.games.every(gameDone)) { box.innerHTML = ''; box.hidden = true; box.dataset.done = 1; return; }
-    box.innerHTML = `<h2>Pre-game board <button class="xall" data-x="1">Expand all</button><button class="xall" data-x="0">Collapse all</button><button class="xall" data-all="1">${all ? 'Profitable only' : 'Show all picks'}</button></h2><p class="sub">From the NFL props pre-game check, updated ${esc(d.updated_et)}. ${all ? 'Showing every expert pick.' : 'Showing only the profitable plays (positive model edge at the price).'} Gold = the old one-bet rule's pick, green = profitable. ${esc(d.note || '')} ${esc(d.grades_note || '')} ${esc(d.teaser_note || '')}</p>` +
+    box.innerHTML = `<h2>Pre-game board <button class="xall" data-x="1">Expand all</button><button class="xall" data-x="0">Collapse all</button><button class="xall" data-all="1">${allTop ? 'Profitable only' : 'Show all picks'}</button></h2><p class="sub">From the NFL props pre-game check, updated ${esc(d.updated_et)}. ${allTop ? 'Showing every expert pick.' : 'Showing only the profitable plays (positive model edge at the price).'} Gold = the old one-bet rule's pick, green = profitable. ${esc(d.note || '')} ${esc(d.grades_note || '')} ${esc(d.teaser_note || '')}</p>` +
       d.games.map((g, gi) => {
         if (gameDone(g)) return '';
+        // Dec 7 2026 (Aidan): "put the show picks inside the individual games" - each card has its own Show all / Profitable only toggle.
+        const all = allTop || allG.has(String(g.id));
         const P = g.props.map((p, pi) => [p, pi]).filter(([p]) => all || goodP(p)), O = g.other_props.filter(x => all || good(x)), L = g.lines.filter(x => all || good(x));
         const nb = g.props.filter(goodP).length, live = new Date(g.start) < Date.now();
         // Nov 26 2026 (Aidan): the chip counts bets, not expert picks: same-line picks are one bet, and all spread picks are one spread bet
         const gk = [...new Set(g.lines.filter(good).map(l => l.market === 'spread' ? 'spread' : lineKey(l)))], ok = new Set(g.other_props.filter(good).map(o => o.play));
         const ng = gk.length + ok.size, tot = g.props.length + g.other_props.length + g.lines.length;
-        return `<details data-k="g${g.id}" ${first ? (live ? '' : 'open') : open.has('g' + g.id) ? 'open' : ''}><summary><span class="gname">${String(g.game).split(/(\b[A-Z]{2,3}\b)/).map(t => (t === g.away || t === g.home) ? logoHtml(t) + esc(t) : esc(t)).join('')}</span><span class="kick">${esc(g.kick_et)}${live ? ' · started' : ''}</span>${nb + ng ? `<span class="chip good">${nb + ng} profitable</span>` : '<span class="chip">no profitable plays</span>'}<span class="chip">${tot} expert picks</span>${g.teaser && g.teaser.teaserable ? '<span class="chip good">teaser leg</span>' : ''}</summary><div class="inner">` +
+        const shown = P.length + O.length + L.length, nGood = g.props.filter(goodP).length + g.other_props.filter(good).length + g.lines.filter(good).length, gBtn = allTop || nGood === tot ? '' : `<div class="row"><button type="button" class="xall" data-gall="${esc(g.id)}">${all ? 'Profitable only' : `Show all ${tot} picks`}</button></div>`;
+        return `<details data-k="g${g.id}" ${first ? (live ? '' : 'open') : open.has('g' + g.id) ? 'open' : ''}><summary><span class="gname">${String(g.game).split(/(\b[A-Z]{2,3}\b)/).map(t => (t === g.away || t === g.home) ? logoHtml(t) + esc(t) : esc(t)).join('')}</span><span class="kick">${esc(g.kick_et)}${live ? ' · started' : ''}</span>${nb + ng ? `<span class="chip good">${nb + ng} profitable</span>` : '<span class="chip">no profitable plays</span>'}<span class="chip">${tot} expert picks</span>${g.teaser && g.teaser.teaserable ? '<span class="chip good">teaser leg</span>' : ''}</summary><div class="inner">` + gBtn +
           // Nov 23 2026 (Aidan): one "Player props" list (yardage props and TD / milestone / other props together), best edge first.
           (P.length + O.length ? `<h3>Player props (${P.length + O.length})</h3>` + P.map(([p, pi]) => [(p.best || {}).edge ?? -9, prop(p, g, gi, pi)]).concat(othersParts(O, g, gi)).sort((x, y) => y[0] - x[0]).map(x => x[1]).join('') : '') +
           (L.length ? `<h3>Game lines (${L.length})${g.model_home != null ? ` · your team model: ${esc(+g.model_home >= 0 ? g.home : g.away)} by ${esc(Math.abs(+g.model_home).toFixed(1))}` : ''}</h3>${lines(L, g, gi)}` : '') +
           teaserHtml(g) +
-          (P.length + O.length + L.length ? '' : `<p class="sub">No expert pick in this game has a positive model edge at its price. Tap "Show all picks" to see all ${tot}.</p>`) + `</div></details>`;
+          (shown ? '' : `<p class="sub">None of the ${tot} expert picks in this game grades as profitable. Tap "Show all ${tot} picks" above to see them.</p>`) + `</div></details>`;
       }).join('');
     const on = window.nflConnected && window.nflConnected();
     box.insertAdjacentHTML('beforeend', `<details class="conn"><summary>Sheet connection: ${on ? 'connected, bets you add are logged automatically' : 'not connected, bets you add stay on this device'}</summary><div class="inner">` +
@@ -1530,6 +1541,7 @@ start();
     try { localStorage.setItem('lineshop.cfbUrl', JSON.stringify(u)); localStorage.setItem('lineshop.cfbKey', JSON.stringify(k)); } catch (x) {}
     draw();
   });
+  box.addEventListener('click', e => { const t = e.target.closest('[data-gall]'); if (!t) return; const k = t.dataset.gall; allG.has(k) ? allG.delete(k) : allG.add(k); draw(); });
   box.addEventListener('click', e => { const t = e.target.closest('[data-all]'); if (!t) return; box.dataset.all = box.dataset.all === '1' ? '' : '1'; draw(); });
   box.addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (b) box.querySelectorAll('details').forEach(d => d.open = b.dataset.x === '1'); });
   load(); setInterval(() => { if (document.visibilityState === 'visible') load(); }, 300000);
