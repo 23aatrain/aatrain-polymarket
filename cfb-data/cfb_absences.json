@@ -161,6 +161,34 @@
    "reason": "transfer portal",
    "source": "https://www.mprnews.org/story/2026/12/01/minnesota-quarterback-drake-lindsey-enters-the-transfer-portal-after-disappointing-season",
    "first_seen": "2026-12-01T15:35:00Z"
+  },
+  {
+   "team": "Penn State",
+   "player": "Andrew Rappleyea",
+   "reason": "draft opt-out",
+   "source": "https://sports.yahoo.com/college-football/articles/penn-state-football-opt-tracker-224434334.html",
+   "first_seen": "2026-12-07T22:44:00Z"
+  },
+  {
+   "team": "Missouri",
+   "player": "Austin Simmons",
+   "reason": "draft opt-out",
+   "source": "https://www.foxsports.com/stories/nfl/2027-nfl-draft-declarations-tracker-missouri-qb-austin-simmons-declares",
+   "first_seen": "2026-12-07T22:57:00Z"
+  },
+  {
+   "team": "Louisville",
+   "player": "Lincoln Kienholz",
+   "reason": "injury",
+   "source": "https://www.rotowire.com/cfootball/headlines/lincoln-kienholz-injury-will-miss-gator-bowl-242765",
+   "first_seen": "2026-12-08T02:20:00Z"
+  },
+  {
+   "team": "South Carolina",
+   "player": "Matt Fuller",
+   "reason": "not expected to play (coach)",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-07T22:54:00Z"
   }
  ]
 }
