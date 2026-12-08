@@ -196,6 +196,20 @@
    "reason": "out (coach, reason not given)",
    "source": "https://arizonasports.com/ncaa/arizona-state/asu-football/omarion-miller-independence-bowl-washington",
    "first_seen": "2026-12-07T23:11:06Z"
+  },
+  {
+   "team": "LSU",
+   "player": "Whit Weeks",
+   "reason": "draft opt-out",
+   "source": "https://www.tigerrag.com/lsu-favorite-son-whit-weeks-will-enter-2027-nfl-draft-but-plans-to-bleed-purple-and-gold-forever/",
+   "first_seen": "2026-12-06T20:51:23Z"
+  },
+  {
+   "team": "Wyoming",
+   "player": "Esaia Bogar",
+   "reason": "transfer portal",
+   "source": "https://kgab.com/ixp/1004/p/esaia-bogar-wyoming-football-transfer-portal/",
+   "first_seen": "2026-12-03T00:00:00Z"
   }
  ]
 }
