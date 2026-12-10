@@ -552,6 +552,22 @@
    "source": "https://krdo.com/news/sports-news/2026/10/18/air-force-soars-behind-sophomore-signal-caller-evan-medders/",
    "first_seen": "2026-10-04T12:00:00Z",
    "note": "hurt in Week 4; KRDO Oct 18: ruled out for the remainder of the season two weeks ago (first_seen approximate, about Oct 4); listed out for the Armed Forces Bowl on Yahoo tracker Dec 9"
+  },
+  {
+   "team": "UCLA",
+   "player": "LaRue Zamorano III",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/pair-ucla-bruins-hit-transfer-223213027.html",
+   "first_seen": "2026-12-09T22:32:00Z",
+   "note": "entered the portal Wed Dec 9; LA Sports Report: will not play in the Sun Bowl vs SMU"
+  },
+  {
+   "team": "UCLA",
+   "player": "Malaki Soliai-Tui",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/pair-ucla-bruins-hit-transfer-223213027.html",
+   "first_seen": "2026-12-09T22:32:00Z",
+   "note": "entered the portal Wed Dec 9; LA Sports Report: will not play in the Sun Bowl vs SMU"
   }
  ]
 }
