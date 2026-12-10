@@ -592,6 +592,22 @@
    "source": "https://www.beloud.com/news/151796322",
    "first_seen": "2026-12-10T18:04:29Z",
    "note": "edge; declared Dec 10 (earliest timed: On3 https://www.on3.com/teams/south-carolina-gamecocks/news/south-carolina-edge-dylan-stewart-declares-for-nfl-draft/); Post and Courier via Beloud: will sit out the Birmingham Bowl (told ESPN's Thamel); did not play the regular-season finale at Clemson Nov 28"
+  },
+  {
+   "team": "Illinois",
+   "player": "Collin Dixon",
+   "reason": "draft opt-out",
+   "source": "https://www.profootballrumors.com/2026/12/illinois-wr-collin-dixon-declares-for-2027-nfl-draft",
+   "first_seen": "2026-12-10T15:42:00Z",
+   "note": "declared for 2027 NFL Draft Dec 10 (X post); PFR 10:42 am byline, timezone not stated, ET assumed; will not play in Duke's Mayo Bowl"
+  },
+  {
+   "team": "Clemson",
+   "player": "Christopher Vizzina",
+   "reason": "transfer portal",
+   "source": "https://www.yardbarker.com/college_football/articles/dabo_swinney_clemson_dealt_major_qb_blow_before_pop_tarts_bowl/s1_17615_44693140",
+   "first_seen": "2026-12-10T16:50:54Z",
+   "note": "Portal plan first reported Dec 10 (CBS Sports/TigerNet); Athlon says walk-on Trent Pearman starts the bowl. Out since Nov 14 concussion, missed last 2 regular-season games."
   }
  ]
 }
