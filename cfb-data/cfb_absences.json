@@ -691,6 +691,23 @@
    "source": "https://sports.yahoo.com/college-football/articles/louisville-football-down-8-starters-183311863.html",
    "first_seen": "2026-12-10T18:33:00Z",
    "note": "Courier Journal Dec 10 listed him among 8 Louisville starters out of the Gator Bowl; Brohm confirmed he opted out (WLKY, https://www.wlky.com/article/brohm-updates-roster-heading-into-taxslayer-gator-bowl/74670630, Dec 10 10:13 PM ET); no earlier dated report found (SBD tracker listed him undated); Courier Journal: reportedly plans to enter the transfer portal"
+  },
+  {
+   "team": "North Texas",
+   "player": "Chris Jimerson Jr.",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/inside-north-texas-improbable-quarterback-120000035.html",
+   "first_seen": "2026-11-21T12:00:00Z",
+   "out_since": "2026-11-21",
+   "note": "season-ending knee injury vs Tulane Nov 21 (per Dallas Morning News Dec 3); old news, before last regular-season game"
+  },
+  {
+   "team": "LSU",
+   "player": "Trey'Dez Green",
+   "reason": "draft opt-out",
+   "source": "https://www.wafb.com/2026/12/11/lsu-star-te-officially-declares-2027-nfl-draft/",
+   "first_seen": "2026-12-11T19:37:40Z",
+   "note": "declared for the 2027 NFL Draft Dec 11 (Tiger Rag 19:37 UTC); WAFB says he will forgo the bowl, LSU Reveille says expected to opt out of the Liberty Bowl"
   }
  ]
 }
