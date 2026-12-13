@@ -1,7 +1,7 @@
 {
  "date": "20261212",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 12 11:29:23 PM ET",
+ "updated": "Dec 12 11:58:21 PM ET",
  "fights": {
   "Nilson Rojas": {
    "1": {
@@ -696,6 +696,32 @@
      "tdatt": 1.0,
      "sub": 0,
      "ctrl": 1.05
+    }
+   }
+  },
+  "Charles Oliveira": {
+   "1": {
+    "a": {
+     "sig": 7.0,
+     "sigatt": 13.0,
+     "tot": 7.0,
+     "head": 2.0,
+     "kd": 0,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 0,
+     "ctrl": 0
+    },
+    "b": {
+     "sig": 7.0,
+     "sigatt": 10.0,
+     "tot": 7.0,
+     "head": 5.0,
+     "kd": 1.0,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 0,
+     "ctrl": 0.02
     }
    }
   }
@@ -1505,6 +1531,32 @@
    },
    "_final_at": 1797136163.0512106
   },
-  "Charles Oliveira": {}
+  "Charles Oliveira": {
+   "1": {
+    "a": {
+     "sig": 7.0,
+     "sigatt": 13.0,
+     "tot": 7.0,
+     "head": 2.0,
+     "kd": 0,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 0,
+     "ctrl": 0.0
+    },
+    "b": {
+     "sig": 7.0,
+     "sigatt": 10.0,
+     "tot": 7.0,
+     "head": 5.0,
+     "kd": 1.0,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 0,
+     "ctrl": 0.02
+    }
+   },
+   "_final_at": 1797137901.030579
+  }
  }
 }
