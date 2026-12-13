@@ -765,6 +765,48 @@
    "first_seen": "2026-12-09T23:54:50Z",
    "out_since": "2026-12-11",
    "note": "suspended indefinitely Dec 11 (WOWT, per SportsBettingDime tracker); first_seen = first report of his Dec 6 arrest (WOWT, Dec 9)"
+  },
+  {
+   "team": "LSU",
+   "player": "Dashawn Spears",
+   "reason": "injury",
+   "source": "https://www.saturdaydownsouth.com/news/college-football/lsu-loses-key-defensive-player-to-season-ending-injury-per-report/",
+   "first_seen": "2026-09-20T22:29:23Z",
+   "out_since": "2026-09-19",
+   "note": "Torn ACL at Ole Miss; out for the 2026 season"
+  },
+  {
+   "team": "Alabama",
+   "player": "Dre Kirkpatrick Jr.",
+   "reason": "dismissed from team",
+   "source": "https://www.fox10tv.com/2026/10/27/kirkpatrick-jr-dismissed-alabama-football-team/",
+   "first_seen": "2026-10-27T21:52:34Z",
+   "out_since": "2026-10-24",
+   "note": "Suspended for the Texas A&M game, dismissed Oct 27; entered the transfer portal Dec 2"
+  },
+  {
+   "team": "Middle Tennessee",
+   "player": "Roman Gagliano",
+   "reason": "transfer portal",
+   "source": "https://goblueraiders.com/news/2026/12/12/football-gagliano-to-enter-transfer-portal-will-not-play-in-myrtle-beach-bowl",
+   "first_seen": "2026-12-10T12:00:00Z",
+   "note": "Portal plan first reported Dec 10 (MTSU Sidelines/On3); school confirmed Dec 12 he will not play in the Myrtle Beach Bowl"
+  },
+  {
+   "team": "Illinois",
+   "player": "Christian Martin",
+   "reason": "transfer portal",
+   "source": "https://news-usa.today/two-illinois-offensive-linemen-enter-transfer-portal-before-mayo-bowl/",
+   "first_seen": "2026-12-11T22:48:00Z",
+   "note": "Portal plan first reported Dec 11 (WCIA); Dec 12 report says he will not play in the Duke's Mayo Bowl"
+  },
+  {
+   "team": "Illinois",
+   "player": "Brandon Hansen",
+   "reason": "transfer portal",
+   "source": "https://news-usa.today/two-illinois-offensive-linemen-enter-transfer-portal-before-mayo-bowl/",
+   "first_seen": "2026-12-11T22:48:00Z",
+   "note": "Portal plan first reported Dec 11 (WCIA); Dec 12 report says he will not play in the Duke's Mayo Bowl"
   }
  ]
 }

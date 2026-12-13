@@ -1,6 +1,6 @@
 {
   "date": "20261212",
-  "updated": "Dec 13 01:12 UTC",
+  "updated": "Dec 13 03:26 UTC",
   "clips": [
     {
       "fight": "Nilson Rojas vs Roque Conceicao",
@@ -161,6 +161,108 @@
       "by": "@UFCNews",
       "kind": "moment",
       "note": "Tafa recaps his first-round win"
+    },
+    {
+      "fight": "Chase Hooper vs Chris Padilla",
+      "url": "https://x.com/UFCNews/status/2131925683152851242",
+      "by": "@UFCNews",
+      "kind": "result",
+      "note": "No contest: accidental low blow · R2 1:28",
+      "method": "No Contest"
+    },
+    {
+      "fight": "Chase Hooper vs Chris Padilla",
+      "url": "https://x.com/UFConParamount/status/2131924755728986151",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Fight waved off: no contest"
+    },
+    {
+      "fight": "Chase Hooper vs Chris Padilla",
+      "url": "https://x.com/UFConParamount/status/2131925351378923532",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Padilla helped to the locker room after the low blow"
+    },
+    {
+      "fight": "Ethyn Ewing vs Kyler Phillips",
+      "url": "https://x.com/UFCNews/status/2131932149054120417",
+      "by": "@UFCNews",
+      "kind": "result",
+      "note": "Ewing by unanimous decision (29-28, 29-28, 30-27)",
+      "method": "Decision (unanimous)"
+    },
+    {
+      "fight": "Ethyn Ewing vs Kyler Phillips",
+      "url": "https://x.com/UFConParamount/status/2131931831758954575",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Ewing goes all out at the end"
+    },
+    {
+      "fight": "Ethyn Ewing vs Kyler Phillips",
+      "url": "https://x.com/UFConParamount/status/2131932435667427552",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Ewing gets his hand raised"
+    },
+    {
+      "fight": "Chris Ewert vs Damian Pinas",
+      "url": "https://x.com/UFCNews/status/2131940452735868995",
+      "by": "@UFCNews",
+      "kind": "result",
+      "note": "Pinas by KO (punch) · R1 2:31",
+      "method": "KO/TKO (punch)"
+    },
+    {
+      "fight": "Chris Ewert vs Damian Pinas",
+      "url": "https://x.com/UFConParamount/status/2131940011478044973",
+      "by": "@UFConParamount",
+      "kind": "finish",
+      "note": "Pinas KO (punch) · R1 2:31"
+    },
+    {
+      "fight": "Chris Ewert vs Damian Pinas",
+      "url": "https://x.com/UFConParamount/status/2131940475883913648",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Pinas's knockout, replayed"
+    },
+    {
+      "fight": "Chris Ewert vs Damian Pinas",
+      "url": "https://x.com/UFCNews/status/2131941206372581439",
+      "by": "@UFCNews",
+      "kind": "moment",
+      "note": "Pinas: four straight first-round knockouts"
+    },
+    {
+      "fight": "Chris Ewert vs Damian Pinas",
+      "url": "https://x.com/UFConParamount/status/2131942369373085954",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Pinas with Dana White"
+    },
+    {
+      "fight": "King Green vs Jared Gordon",
+      "url": "https://x.com/UFCNews/status/2131952102327111770",
+      "by": "@UFCNews",
+      "kind": "result",
+      "note": "Gordon by unanimous decision (29-27 x3; Green docked a point in R1)",
+      "method": "Decision (unanimous)"
+    },
+    {
+      "fight": "King Green vs Jared Gordon",
+      "url": "https://x.com/UFConParamount/status/2131952120001613978",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Gordon gets the decision, 29-27 across the board"
+    },
+    {
+      "fight": "Ethyn Ewing vs Kyler Phillips",
+      "url": "https://x.com/UFCNews/status/2131950698296381810",
+      "by": "@UFCNews",
+      "kind": "moment",
+      "note": "Ewing's post-fight interview"
     }
   ]
 }
