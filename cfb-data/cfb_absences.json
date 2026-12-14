@@ -807,6 +807,15 @@
    "source": "https://news-usa.today/two-illinois-offensive-linemen-enter-transfer-portal-before-mayo-bowl/",
    "first_seen": "2026-12-11T22:48:00Z",
    "note": "Portal plan first reported Dec 11 (WCIA); Dec 12 report says he will not play in the Duke's Mayo Bowl"
+  },
+  {
+   "team": "Alabama",
+   "player": "AK Dear",
+   "reason": "left team",
+   "source": "https://www.saturdaydownsouth.com/news/college-football/kalen-deboer-reveals-alabama-rb-is-no-longer-with-the-program",
+   "first_seen": "2026-11-18T18:38:32Z",
+   "out_since": "2026-11-18",
+   "note": "DeBoer said Nov 18 he is no longer with the program (preparing to enter the portal); old news, not a regular"
   }
  ]
 }
