@@ -1157,6 +1157,55 @@
    "source": "https://www.on3.com/teams/south-carolina-gamecocks/news/south-carolina-football-bowl-opt-outs-2026/",
    "first_seen": "2026-12-15T14:15:00Z",
    "note": "LB; also listed as JayR Johnson; Beamer said Dec 15 he is opting out of the Birmingham Bowl and declaring for the draft"
+  },
+  {
+   "team": "Florida Atlantic",
+   "player": "Josh Roberts",
+   "reason": "transfer portal",
+   "source": "https://www.wagertalk.com/news/college-football/uconn-vs-florida-atlantic-predictions-picks-odds-december-18-2026/",
+   "first_seen": "2026-12-09T16:24:00Z",
+   "note": "EDGE; portal plan first reported Dec 9 by 247Sports (https://x.com/ZBlostein247/status/2130700214092571033, time from the post ID); WagerTalk Dec 15 calls him FAU's only known opt-out"
+  },
+  {
+   "team": "Clemson",
+   "player": "Ashton Hampton",
+   "reason": "draft opt-out",
+   "source": "https://www.theclemsoninsider.com/2026/12/15/clemson-standout-makes-decision-on-future/",
+   "first_seen": "2026-12-15T16:08:49Z",
+   "note": "CB; declared for the 2027 NFL Draft Dec 15 (earliest timed: On3/Tiger Illustrated); Clemson Insider: Clemson will be without him in the Pop-Tarts Bowl"
+  },
+  {
+   "team": "South Alabama",
+   "player": "Ethan Hubbard",
+   "reason": "transfer portal",
+   "source": "https://superwestsports.com/2026-pac-12-bowls-previews-fresno-state-osu-and-sdsu/",
+   "first_seen": "2026-12-10T12:00:00Z",
+   "note": "RT; portal plan listed by Dec 10 (Blue Chip Analytics tracker, no time); SuperWest Sports Dec 15: out for the San Juan Bowl"
+  },
+  {
+   "team": "Jacksonville State",
+   "player": "Caden Creel",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/jacksonville-state-football-qb-caden-182004524.html",
+   "first_seen": "2026-12-10T23:34:00Z",
+   "note": "starting QB; portal plan first reported Dec 10 (ESPN's Pete Thamel); coach confirmed Dec 15 (18:20 UTC) he chose not to play in the New Orleans Bowl; Jack Moran starts"
+  },
+  {
+   "team": "Washington",
+   "player": "Quaid Carr",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/uw-football-washington-huskies-2nd-160030409.html",
+   "first_seen": "2026-09-06T12:00:00Z",
+   "out_since": "2026-09-06",
+   "note": "RB; wrist surgery after the Week 1 win over Washington State; coach said Dec 14 he is not cleared for the Independence Bowl"
+  },
+  {
+   "team": "Missouri",
+   "player": "Cayden Green",
+   "reason": "draft opt-out",
+   "source": "https://sports.yahoo.com/nfl/articles/star-mizzou-left-tackle-reportedly-182330567.html",
+   "first_seen": "2026-12-15T18:23:00Z",
+   "note": "LT, captain; Matt Zenitz (CBS/247Sports) Dec 15: expected to declare for the 2027 NFL Draft and will not play in the Texas Bowl; Jack Lange likely starts"
   }
  ]
 }
