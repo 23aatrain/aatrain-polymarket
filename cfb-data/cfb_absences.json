@@ -1336,6 +1336,83 @@
    "source": "https://clutchpoints.com/ncaa-football/florida-football-news-gators-losing-receiver-tj-abrams-transfer-portal",
    "first_seen": "2026-12-12T19:34:50Z",
    "note": "WR; portal plan first reported Dec 12 by On3 (Fawcett); ClutchPoints Dec 12: Florida moves on without him for the Dec 31 bowl vs Nebraska; no team statement found"
+  },
+  {
+   "team": "Penn State",
+   "player": "Brock Riker",
+   "reason": "injury",
+   "source": "https://onwardstate.com/2026/12/15/penn-state-football-offensive-linemen-cooper-cousins-brock-riker-undergo-surgeries-ahead-of-music-city-bowl/",
+   "first_seen": "2026-11-28T12:00:00Z",
+   "out_since": "2026-11-28",
+   "note": "Missed the Nov 28 finale at Maryland; surgery and bowl absence confirmed by Campbell Dec 15"
+  },
+  {
+   "team": "Penn State",
+   "player": "Cooper Cousins",
+   "reason": "injury",
+   "source": "https://onwardstate.com/2026/12/15/penn-state-football-offensive-linemen-cooper-cousins-brock-riker-undergo-surgeries-ahead-of-music-city-bowl/",
+   "first_seen": "2026-12-15T17:59:00Z",
+   "note": "Started all 12 games; surgery after the finale, Campbell says he will likely be out for the bowl"
+  },
+  {
+   "team": "Penn State",
+   "player": "Koby Howard",
+   "reason": "injury",
+   "source": "https://onwardstate.com/2026/12/15/news-notes-from-penn-state-footballs-music-city-bowl-media-availability/",
+   "first_seen": "2026-09-23T12:00:00Z",
+   "out_since": "2026-09-19",
+   "note": "Out since Week 3; bowl absence confirmed Dec 15"
+  },
+  {
+   "team": "Central Michigan",
+   "player": "Nasir Williams",
+   "reason": "transfer portal",
+   "source": "https://thegamehaus.com/college-football/2026-68-ventures-bowl-preview/2026/12/15/",
+   "first_seen": "2026-12-13T12:00:00Z",
+   "note": "WR; announced on X he will enter the portal (RotoWire Dec 13, no time); The Game Haus Dec 15: not expected to play in the 68 Ventures Bowl; no team statement found"
+  },
+  {
+   "team": "Central Michigan",
+   "player": "Vaughn Blue",
+   "reason": "transfer portal",
+   "source": "https://thegamehaus.com/college-football/2026-68-ventures-bowl-preview/2026/12/15/",
+   "first_seen": "2026-12-10T12:00:00Z",
+   "note": "RB; portal plan reported Dec 10 (247Sports via RotoWire, no time); The Game Haus Dec 15: not expected to play in the 68 Ventures Bowl; no team statement found"
+  },
+  {
+   "team": "North Texas",
+   "player": "Justin Stevenson",
+   "reason": "opt-out (reason not given)",
+   "source": "https://www.rotowire.com/cfootball/headlines/justin-stevenson-injury-opts-out-of-bowl-game-243039",
+   "first_seen": "2026-12-15T12:00:00Z",
+   "note": "Report dated Dec 15 with no time; first reported by the North Texas Daily"
+  },
+  {
+   "team": "Cincinnati",
+   "player": "Giyahni Kontosis",
+   "reason": "injury",
+   "source": "https://bamahammer.com/alabama-vs-cincinnati-how-to-watch-odds-injuries-more-for-gasparilla-bowl",
+   "first_seen": "2026-10-24T12:00:00Z",
+   "out_since": "2026-10-24",
+   "note": "Lower leg, out for the season; listed out for the bowl Dec 15"
+  },
+  {
+   "team": "Alabama",
+   "player": "Cayden Jones",
+   "reason": "injury",
+   "source": "https://bamahammer.com/alabama-vs-cincinnati-how-to-watch-odds-injuries-more-for-gasparilla-bowl",
+   "first_seen": "2026-09-21T12:00:00Z",
+   "out_since": "2026-09-21",
+   "note": "Out for the season (announced Sept 21); listed out for the bowl Dec 15"
+  },
+  {
+   "team": "Alabama",
+   "player": "Jeremiah Beaman",
+   "reason": "injury",
+   "source": "https://bamahammer.com/alabama-vs-cincinnati-how-to-watch-odds-injuries-more-for-gasparilla-bowl",
+   "first_seen": "2026-08-26T12:00:00Z",
+   "out_since": "2026-08-26",
+   "note": "Torn ACL in preseason practice; listed out for the bowl Dec 15"
   }
  ]
 }
