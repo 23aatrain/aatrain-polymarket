@@ -1581,6 +1581,38 @@
    "source": "https://miamiredhawks.com/news/2026/12/16/football-bowl-preview-miami-vs-delaware",
    "first_seen": "2026-12-07T00:50:55Z",
    "note": "First-team All-MAC LB; the school's Dec 16 bowl preview lists him as not at the bowl game; first_seen = time of On3's first portal post (from the post ID)"
+  },
+  {
+   "team": "SMU",
+   "player": "Theo Melin Öhrström",
+   "reason": "draft opt-out",
+   "source": "https://sports.yahoo.com/college-football/articles/injuries-pending-staff-changes-smu-201628064.html",
+   "first_seen": "2026-12-16T20:16:00Z",
+   "note": "TE; coach Rhett Lashlee said he decided to opt out of the Sun Bowl to prepare for the Senior Bowl and NFL draft (Dallas Morning News, Dec 16)"
+  },
+  {
+   "team": "Wyoming",
+   "player": "David Leonard",
+   "reason": "transfer portal",
+   "source": "https://www.wyomingnewsnow.tv/sports/wyoming-football-2026-transfer-portal-tracker/article_879ec212-7d23-4f73-813c-cc2d2b33efeb.html",
+   "first_seen": "2026-12-15T21:56:56Z",
+   "note": "DB, not a regular; first_seen = time of his own announcement post (from the post ID); Wyoming News Now Dec 16: players who announced they are leaving will not be available for the New Mexico Bowl, per Wyoming Athletics"
+  },
+  {
+   "team": "Wyoming",
+   "player": "Pierre \"PJ\" Jackson",
+   "reason": "transfer portal",
+   "source": "https://www.wyomingnewsnow.tv/sports/wyoming-football-2026-transfer-portal-tracker/article_879ec212-7d23-4f73-813c-cc2d2b33efeb.html",
+   "first_seen": "2026-12-16T22:54:41Z",
+   "note": "WR, not a regular; first_seen = time of his own announcement post (from the post ID); Wyoming News Now Dec 16: players who announced they are leaving will not be available for the New Mexico Bowl, per Wyoming Athletics"
+  },
+  {
+   "team": "Auburn",
+   "player": "Connor Gibbs",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/handle-kickoffs-auburn-gator-bowl-110151581.html",
+   "first_seen": "2026-12-12T22:43:00Z",
+   "note": "kickoff specialist; first reported Dec 12 (al.com); Auburn Undercover Dec 12: sitting out the bowl; Golesh Dec 15: McPherson handles kickoffs in the Gator Bowl"
   }
  ]
 }
