@@ -1,5 +1,5 @@
 {
-"rule": "Totals model v2 (no player-absence inputs): pace, efficiency, 3-point rate and shooting, free-throw rate, recent results vs the close, rest and schedule, predicting where the opening total is off. Pick = 3+ points off the opener, December on, both teams 8+ games. Tested blind on 2024-25 and 2025-26: 57.7% at the opener, 52.7% against the close, line moved its way 2.0 pts on average. Paper only, not a bet.",
+"rule": "Totals model v2 (no player-absence inputs): pace, efficiency, 3-point rate and shooting, free-throw rate, recent results vs the close, rest and schedule, predicting where the opening total is off. Pick = 3+ points off the opener, December on, both teams 8+ games. Tested blind on 2024-25 and 2025-26: 57.7% at the opener, 52.7% against the close, line moved its way 2.0 pts on average. Tracked only when one of your books had the opener's number or better at a price better than -115 (the Discord alert), at that number and price. Paper only, not a bet.",
 "record": {
 "at_open": {
 "w": 15,
@@ -648,5 +648,5 @@
 "clv_pts": null
 }
 ],
-"updated": "2026-12-18T09:07:49.312187+00:00"
+"updated": "2026-12-18T18:45:15.864887+00:00"
 }
