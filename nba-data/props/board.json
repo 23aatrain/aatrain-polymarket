@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 21, 7:57 PM ET",
+"updated": "Mon Dec 21, 10:50 PM ET",
 "date": "2026-12-21",
 "games": [
 {
@@ -588,7 +588,7 @@
 "home": "Minnesota Timberwolves",
 "start": "2026-12-22T01:00:00.000Z",
 "tip_et": "Mon Dec 21, 8:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Dejounte Murray",
@@ -767,7 +767,7 @@
 "home": "San Antonio Spurs",
 "start": "2026-12-22T01:00:00.000Z",
 "tip_et": "Mon Dec 21, 8:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Ousmane Dieng",
@@ -834,7 +834,7 @@
 "home": "New Orleans Pelicans",
 "start": "2026-12-22T01:00:00.000Z",
 "tip_et": "Mon Dec 21, 8:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Saddiq Bey",
@@ -1069,7 +1069,7 @@
 "home": "Los Angeles Lakers",
 "start": "2026-12-22T03:00:00.000Z",
 "tip_et": "Mon Dec 21, 10:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Luka Doncic",
@@ -1212,7 +1212,7 @@
 }
 }
 ],
-"other_picks": 2
+"other_picks": 5
 },
 {
 "game": "Denver Nuggets @ LA Clippers",
@@ -1220,7 +1220,7 @@
 "home": "LA Clippers",
 "start": "2026-12-22T03:30:00.000Z",
 "tip_et": "Mon Dec 21, 10:30 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Keaton Wagler",
@@ -1279,6 +1279,34 @@
 }
 },
 {
+"player": "Aaron Gordon",
+"team": "Denver Nuggets",
+"stat": "Assists",
+"side": "Over",
+"experts": [
+{
+"name": "Prop Bomb \ud83c\udfdd",
+"rec": "210-145-3",
+"units": 32.0,
+"line": 2.5,
+"odds": -115.0,
+"posted": "8:31 PM"
+}
+],
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s chance is below the price\u2019s break-even.",
+"line": 2.5,
+"odds": -115.0,
+"model": {
+"proj": 2.3,
+"min": 24.6,
+"p": 0.395,
+"push": 0.0,
+"ev": -0.261
+}
+},
+{
 "player": "Derrick Jones Jr.",
 "team": "Denver Nuggets",
 "stat": "Points",
@@ -1307,7 +1335,7 @@
 }
 }
 ],
-"other_picks": 3
+"other_picks": 6
 }
 ]
 }
