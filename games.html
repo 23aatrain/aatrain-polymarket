@@ -25,8 +25,8 @@ noscript a{color:#f4c430}
 (function () {
   var BASE = 'https://23aatrain.github.io/atrains-games/';
   var f = document.getElementById('game');
-  // Only paths inside the games site (letters, digits, - _ / . ? = &), never another address.
-  function clean(p) { p = (p || '').replace(/^#/, ''); return /^[\w\-\/\.\?=&]*$/.test(p) && p.indexOf('..') < 0 ? p : ''; }
+  // Only paths inside the games site (letters, digits, - _ / . ? = & #), never another address.
+  function clean(p) { p = (p || '').replace(/^#/, ''); return /^[\w\-\/\.\?=&#]*$/.test(p) && p.indexOf('..') < 0 ? p : ''; }
   f.src = BASE + clean(location.hash);
   // The nav hides itself on scroll; this page doesn't scroll, so pin it and size the game to the space left.
   function fit() {

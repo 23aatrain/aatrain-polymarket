@@ -126,6 +126,15 @@
       "source": "https://www.on3.com/sites/gophers-nation/news/greg-johnson-declares-2027-nfl-draft/",
       "first_seen": "2026-12-12T19:44:27Z",
       "note": "All-American IOL declared Dec 12; On3: did not announce whether he plays the Cactus Bowl; one tracker (Top Tier) says Dec 19 announcement but no dated source found"
+    },
+    {
+      "team": "Nebraska",
+      "player": "Riley Van Poppel",
+      "pos": "DL",
+      "reason": "plans to enter transfer portal",
+      "source": "https://heavy.com/sports/college-football/nebraska-cornhuskers/nebraska-losing-39-game-player-transfer-portal/",
+      "first_seen": "2026-12-21T12:00:00Z",
+      "note": "On3 (citing his agents) reported Monday Dec 21 he will enter the portal and 'likely won't be playing' the ReliaQuest Bowl; no confirmation from Nebraska"
     }
   ],
   "absences": [
@@ -2001,6 +2010,23 @@
       "source": "https://arizonasports.com/ncaa/arizona-state/asu-football/adrian-boogie-wilson-transfer-portal",
       "first_seen": "2026-12-10T20:35:48Z",
       "note": "starting S 'Boogie' Wilson's portal plan reported Dec 10 (Arizona Sports); listed as Independence Bowl headline absence by SportsBookReview tracker"
+    },
+    {
+      "team": "Washington",
+      "player": "Jacob Manu",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/huskies-lose-jacob-manu-independence-190426573.html",
+      "first_seen": "2026-12-21T19:04:00Z",
+      "note": "LB, team captain; Fisch Dec 21: hurt in practice about a week earlier, out of the Independence Bowl"
+    },
+    {
+      "team": "New Mexico",
+      "player": "Jaxton Eck",
+      "reason": "injury",
+      "source": "https://www.abqjournal.com/sports/unm-linebacker-jaxton-eck-to-miss-frisco-bowl/3185163",
+      "first_seen": "2026-10-15T18:01:00Z",
+      "out_since": "2026-10-15",
+      "note": "LB, broken shoulder bone reported Oct 15 (ABQ Journal); ABQ Journal Dec 21 headline: will miss the Frisco Bowl"
     }
   ]
 }
