@@ -278,7 +278,7 @@
       "reason": "expected NFL draft opt-out",
       "source": "https://sports.yahoo.com/college-football/articles/gophers-football-ucf-speed-test-161500401.html",
       "first_seen": "2026-12-23T15:01:00Z",
-      "note": "On3 Dec 23: Fleck named him among potential opt-outs; Pioneer Press Dec 25: Gophers 'likely won't have' him, preparing for the NFL; not confirmed; Daytona Beach News-Journal Dec 26: roster 'potentially depleted by NFL draft opt-outs — including ... defensive lineman Anthony Smith'"
+      "note": "On3 Dec 23: Fleck named him among potential opt-outs; Pioneer Press Dec 25: Gophers 'likely won't have' him, preparing for the NFL; not confirmed; Daytona Beach News-Journal Dec 26: roster 'potentially depleted by NFL draft opt-outs — including ... defensive lineman Anthony Smith'; Field Level Media Dec 24: Gophers 'likely will be without' him, still not confirmed"
     },
     {
       "team": "Virginia",
@@ -459,6 +459,249 @@
       "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
       "first_seen": "2026-12-25T14:08:00Z",
       "note": "listed 'Transfer portal' only on the Covers tracker (updated Dec 25 9:08 AM ET; no row date or source, so first_seen is an upper bound); Boston Globe Dec 24: anyone in the portal 'will not suit up' for JMU; played_last False (missed JMU's last game)"
+    },
+    {
+      "team": "Central Michigan",
+      "player": "Xavier White",
+      "pos": "LB",
+      "reason": "injury",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "Covers tracker (updated Dec 25) lists 'Injured' with no date or source; missed CMU's last game (old news); first_seen approximate"
+    },
+    {
+      "team": "Central Michigan",
+      "player": "Dontae Robinson",
+      "pos": "WR",
+      "reason": "transfer portal reported",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-12-25T14:08:00Z",
+      "note": "Covers tracker only (updated Dec 25 9:08 AM ET, no row date or source; first_seen is an upper bound); not a box-score regular"
+    },
+    {
+      "team": "Marshall",
+      "player": "Parker Brault",
+      "pos": "IOL",
+      "reason": "transfer portal reported",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-12-25T14:08:00Z",
+      "note": "interior offensive lineman, starter status unknown; Covers tracker only (updated Dec 25, no row date or source; first_seen is an upper bound)"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Theorin Randle",
+      "pos": "IOL",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/ucf-football-meets-minnesota-cactus-100248012.html",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "interior lineman; Daytona Beach News-Journal Dec 26: 'sidelined for the stretch run' (old news), no Cactus Bowl ruling; played_last False"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Riley Sunram",
+      "pos": "IOL",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/ucf-football-meets-minnesota-cactus-100248012.html",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "interior lineman; Daytona Beach News-Journal Dec 26: 'sidelined for the stretch run' (old news), no Cactus Bowl ruling"
+    },
+    {
+      "team": "Arizona",
+      "player": "Rodney Gallagher III",
+      "pos": "WR",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-13T12:00:00Z",
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Arizona",
+      "player": "Jordan McCord III",
+      "pos": "WR",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-13T12:00:00Z",
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Arizona",
+      "player": "Tyler Powell",
+      "pos": "TE",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-15T12:00:00Z",
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "East Carolina",
+      "player": "Cayman Reynolds",
+      "pos": "OT",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-13T12:00:00Z",
+      "note": "offensive tackle, starter status unknown; listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Oklahoma State",
+      "player": "Caleb Hawkins",
+      "pos": "RB",
+      "reason": "hand injury, status uncertain",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "SBD tracker (updated Dec 26): status uncertain; first_seen approximate (before bowl line); coach said Dec 2 he expected him to be OK"
+    },
+    {
+      "team": "Clemson",
+      "player": "Tyler Brown",
+      "pos": "WR",
+      "reason": "ankle, status uncertain",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "SBD tracker (updated Dec 26): status uncertain; first_seen approximate (before bowl line); left early in the South Carolina finale"
+    },
+    {
+      "team": "Clemson",
+      "player": "Donovan Starr",
+      "pos": "CB",
+      "reason": "ankle, status uncertain",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "SBD tracker (updated Dec 26): status uncertain; first_seen approximate (before bowl line); missed the finale (old news)"
+    },
+    {
+      "team": "Clemson",
+      "player": "T.J. Moore",
+      "pos": "WR",
+      "reason": "concussion, status uncertain",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "SBD tracker (updated Dec 26): status uncertain; first_seen approximate (before bowl line); missed the South Carolina finale (old news)"
+    },
+    {
+      "team": "Clemson",
+      "player": "Christopher Vizzina",
+      "pos": "QB",
+      "reason": "concussion; transfer portal reported",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "SBD tracker (updated Dec 26): status uncertain; first_seen approximate (before bowl line); BCA lists portal reported Dec 11; has not opted out"
+    },
+    {
+      "team": "Houston",
+      "player": "Kenzy West",
+      "pos": "CB",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-13T12:00:00Z",
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Oregon",
+      "player": "A.J. Pugliano",
+      "pos": "TE",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-13T12:00:00Z",
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Louisville",
+      "player": "Naeer Jackson",
+      "pos": "OT",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-13T12:00:00Z",
+      "note": "offensive tackle, starter status unknown; listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Louisville",
+      "player": "Chris Jones Jr.",
+      "pos": "DL",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-13T12:00:00Z",
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Louisville",
+      "player": "Ellis McAdoo",
+      "pos": "OL",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-13T12:00:00Z",
+      "note": "offensive lineman, starter status unknown; listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Louisville",
+      "player": "Micah Rice",
+      "pos": "S",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-13T12:00:00Z",
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Auburn",
+      "player": "Fred Gaskin III",
+      "pos": "S",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-13T12:00:00Z",
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Auburn",
+      "player": "Locklan Hewlett",
+      "pos": "QB",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-13T12:00:00Z",
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Auburn",
+      "player": "Jacoby Mathews",
+      "pos": "S",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-13T12:00:00Z",
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Auburn",
+      "player": "Cole Skinner",
+      "pos": "OG",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-13T12:00:00Z",
+      "note": "guard, starter status unknown; listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Auburn",
+      "player": "Bryce Deas",
+      "pos": "LB",
+      "reason": "wrist surgery, needs clearance",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "SBD tracker (updated Dec 26): status uncertain; first_seen approximate (before bowl line)"
+    },
+    {
+      "team": "Penn State",
+      "player": "James Peoples",
+      "pos": "RB",
+      "reason": "injury, questionable",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "SBD tracker (updated Dec 26): status uncertain; first_seen approximate (before bowl line)"
+    },
+    {
+      "team": "Penn State",
+      "player": "Cam Wallace",
+      "pos": "RB",
+      "reason": "injury, status uncertain",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "SBD tracker (updated Dec 26): status uncertain; first_seen approximate (before bowl line); not at full strength as of Dec 15"
     }
   ],
   "absences": [
@@ -3137,6 +3380,66 @@
       "source": "https://www.on3.com/sites/gophers-nation/news/minnesota-quarterback-room-cactus-bowl-ucf/",
       "first_seen": "2026-12-23T12:00:00Z",
       "note": "LS; On3 Dec 23: announced portal plans, not on Cactus Bowl roster (first portal report may be earlier)"
+    },
+    {
+      "team": "UCF",
+      "player": "Tyler Gibson",
+      "reason": "injury",
+      "source": "https://winnersandwhiners.com/free-picks/college-football/cactus-bowl-minnesota-vs-ucf-picks-prediction-odds-and-line-movement-for-saturday-december-26-2026",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "offensive lineman (OL), starter status unknown; Winners and Whiners Dec 21: 'out for the season with an injury' (old news; injury date not found, first_seen approximate, before the bowl line)"
+    },
+    {
+      "team": "Duke",
+      "player": "Roman Fina",
+      "reason": "injury",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-08-20T12:00:00Z",
+      "note": "offensive tackle (OT), out for the season with a lower-body injury from fall camp (SBD tracker); old news, first_seen approximate"
+    },
+    {
+      "team": "Arizona",
+      "player": "Daylen Austin",
+      "reason": "injury",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "S; out for the rest of the season per Brent Brennan (SBD tracker, updated Dec 26); injury date not found, first_seen approximate, before the bowl line"
+    },
+    {
+      "team": "Louisville",
+      "player": "Antonio Watts",
+      "reason": "injury",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-09-24T12:00:00Z",
+      "out_since": "2026-09-24",
+      "note": "LB/S; knee, out for the season (Louisville announced Sept 24); old news"
+    },
+    {
+      "team": "UCF",
+      "player": "Owen Spell",
+      "reason": "injury",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-09-24T12:00:00Z",
+      "out_since": "2026-09-24",
+      "note": "offensive lineman (right guard per SBD), described as rotational, not a starter, by Roundtable Sep 24; plantar fasciitis, out since September (old news); SBD tracker (updated Dec 26): Frost ruled him out for the season"
+    },
+    {
+      "team": "Duke",
+      "player": "Elliott Schaper",
+      "reason": "injury",
+      "source": "https://www.si.com/college/duke/blue-devils-how-recent-football-key-injuries-impact-2026-season",
+      "first_seen": "2026-10-12T12:00:00Z",
+      "out_since": "2026-10-12",
+      "note": "linebacker, lower-leg injury in practice; ruled out for the rest of the season mid-October (old news); Ball Durham Dec 26: long-term injuries, 'will still be out' for the Holiday Bowl"
+    },
+    {
+      "team": "Duke",
+      "player": "Cosme Salas",
+      "reason": "injury",
+      "source": "https://www.si.com/college/duke/blue-devils-how-recent-football-key-injuries-impact-2026-season",
+      "first_seen": "2026-10-12T12:00:00Z",
+      "out_since": "2026-10-12",
+      "note": "starting kicker; ruled out for the rest of the season mid-October (old news); Ball Durham Dec 26: long-term injuries, 'will still be out' for the Holiday Bowl"
     }
   ]
 }
