@@ -414,6 +414,51 @@
       "source": "https://www.thesportsleader.com/2026/12/24/changes-abound-for-north-carolina-illinois-ahead-of-dukes-mayo-bowl/",
       "first_seen": "2026-11-28T12:00:00Z",
       "note": "Field Level Media Dec 24: 'The Tar Heels will go with freshman quarterback Travis Burgess... He took over after Billy Edwards Jr. was injured'; CBS Dec 26: Burgess expected to handle QB duties. Burgess started UNC's final weeks (old news); injury date not found, first_seen approximate; no explicit bowl ruling on Edwards"
+    },
+    {
+      "team": "Virginia",
+      "player": "Drake Metcalf",
+      "pos": "C",
+      "reason": "injury, questionable",
+      "source": "https://www.koogaprops.com/college-football/virginia-bowl-opt-outs",
+      "first_seen": "2026-12-18T12:00:00Z",
+      "note": "projected starting center (SI Dec 18); hurt late in season, no bowl status given"
+    },
+    {
+      "team": "Northwestern",
+      "player": "Josh Fussell",
+      "pos": "CB",
+      "reason": "injury, questionable",
+      "source": "https://www.koogaprops.com/college-football/northwestern-bowl-opt-outs",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "sidelined since Week 4 (old news); SBR tracker Dec 23: no bowl status"
+    },
+    {
+      "team": "Northwestern",
+      "player": "Migo Jackson",
+      "pos": "DL",
+      "reason": "injury, questionable",
+      "source": "https://www.koogaprops.com/college-football/northwestern-bowl-opt-outs",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "missed final three regular-season games (old news); no bowl status"
+    },
+    {
+      "team": "SMU",
+      "player": "Kevin Jennings",
+      "pos": "QB",
+      "reason": "ankle injuries, status uncertain",
+      "source": "https://sports.yahoo.com/college-football/articles/smu-faces-sun-bowl-roster-130004035.html",
+      "first_seen": "2026-11-22T12:00:00Z",
+      "note": "starting QB; hurt both ankles vs Notre Dame (Nov 21) but played SMU's last game; On3 Dec 10 and Yahoo/Roundtable Dec 21: back at practice, wants to play, Lashlee not guaranteeing it; Ty Hawkins starts if he sits"
+    },
+    {
+      "team": "James Madison",
+      "player": "LaRon Dues",
+      "pos": "CB",
+      "reason": "transfer portal reported",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-12-25T14:08:00Z",
+      "note": "listed 'Transfer portal' only on the Covers tracker (updated Dec 25 9:08 AM ET; no row date or source, so first_seen is an upper bound); Boston Globe Dec 24: anyone in the portal 'will not suit up' for JMU; played_last False (missed JMU's last game)"
     }
   ],
   "absences": [
@@ -2939,6 +2984,159 @@
       "source": "https://kickoffstatus.com/games/2026-12-26-minnesota-at-ucf/",
       "first_seen": "2026-12-10T18:35:01Z",
       "note": "declared Dec 10 (On3); Star Tribune Dec 24 (via Kickoff Status) reports him out for the Cactus Bowl; missed Minnesota's last game"
+    },
+    {
+      "team": "Virginia",
+      "player": "Rico Flores Jr.",
+      "reason": "injury",
+      "source": "https://www.koogaprops.com/college-football/virginia-bowl-opt-outs",
+      "first_seen": "2026-10-27T12:00:00Z",
+      "out_since": "2026-10-27",
+      "note": "knee surgery, season over per Tony Elliott (Jerry Ratcliffe Oct 27); old news"
+    },
+    {
+      "team": "Virginia",
+      "player": "Jason Hammond",
+      "reason": "injury",
+      "source": "https://www.koogaprops.com/college-football/virginia-bowl-opt-outs",
+      "first_seen": "2026-10-15T12:00:00Z",
+      "note": "DT, season-ending injury per SI Oct 15; old news"
+    },
+    {
+      "team": "Northwestern",
+      "player": "Ezomo Oratokhai",
+      "reason": "injury",
+      "source": "https://www.koogaprops.com/college-football/northwestern-bowl-opt-outs",
+      "first_seen": "2026-09-30T12:00:00Z",
+      "note": "OL (starter status not reported), out for 2026 after injury vs Colorado (Roundtable Sep 30); old news"
+    },
+    {
+      "team": "Marshall",
+      "player": "Khalil Wilkins",
+      "reason": "injury",
+      "source": "https://www.koogaprops.com/college-football/marshall-bowl-opt-outs",
+      "first_seen": "2026-11-18T12:00:00Z",
+      "note": "QB ruled out for the season on the Sun Belt availability report in November (RotoWire); old news"
+    },
+    {
+      "team": "Marshall",
+      "player": "Sam Krebs",
+      "reason": "transfer portal",
+      "source": "https://www.koogaprops.com/college-football/marshall-bowl-opt-outs",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "kickoff specialist; WV MetroNews Dec 23: announced transfer, punter handles kickoffs in bowl"
+    },
+    {
+      "team": "James Madison",
+      "player": "Arrion Concepcion",
+      "reason": "transfer portal",
+      "source": "https://www.koogaprops.com/college-football/james-madison-bowl-opt-outs",
+      "first_seen": "2026-12-19T12:00:00Z",
+      "note": "WR; Daily News-Record Dec 19: off the roster, left the team (first report may be earlier)"
+    },
+    {
+      "team": "James Madison",
+      "player": "Kylan Billiot",
+      "reason": "transfer portal",
+      "source": "https://www.koogaprops.com/college-football/james-madison-bowl-opt-outs",
+      "first_seen": "2026-12-19T12:00:00Z",
+      "note": "WR; Daily News-Record Dec 19: off the roster, left the team (first report may be earlier)"
+    },
+    {
+      "team": "James Madison",
+      "player": "JaKobe Campbell",
+      "reason": "left team",
+      "source": "https://www.koogaprops.com/college-football/james-madison-bowl-opt-outs",
+      "first_seen": "2026-12-19T12:00:00Z",
+      "note": "OL, not a starter per reports; Daily News-Record Dec 19: no longer with the program"
+    },
+    {
+      "team": "Illinois",
+      "player": "Ca'Lil Valentine",
+      "reason": "injury",
+      "source": "https://www.koogaprops.com/college-football/illinois-bowl-opt-outs",
+      "first_seen": "2026-12-24T12:00:00Z",
+      "note": "RB; RotoWire Dec 24: out for the rest of 2026, undisclosed injury (injury date unknown, likely earlier)"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Jacob Simpson",
+      "reason": "transfer portal",
+      "source": "https://www.koogaprops.com/college-football/minnesota-bowl-opt-outs",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "TE; Gophers Nation Dec 23: plans to transfer, not on bowl roster"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Zahir Rainer",
+      "reason": "transfer portal",
+      "source": "https://www.koogaprops.com/college-football/minnesota-bowl-opt-outs",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "DB; Gophers Nation Dec 23: plans to transfer, not on bowl roster"
+    },
+    {
+      "team": "Minnesota",
+      "player": "A.J. Turner",
+      "reason": "not on bowl roster",
+      "source": "https://www.koogaprops.com/college-football/minnesota-bowl-opt-outs",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "RB; Gophers Nation Dec 23: not on bowl game notes roster, no reason given"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Dylan Wittke",
+      "reason": "not on bowl roster",
+      "source": "https://www.koogaprops.com/college-football/minnesota-bowl-opt-outs",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "QB; Pioneer Press Dec 23: not on Minnesota's bowl roster"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Owen Lansu",
+      "reason": "transfer portal",
+      "source": "https://heavy.com/sports/college-football/minnesota-owen-lansu-third-quarterback-transfer-portal/",
+      "first_seen": "2026-12-15T12:00:00Z",
+      "note": "freshman QB; portal plan first reported Dec 15 (247Sports via Heavy); On3 Dec 23: not in the Cactus Bowl QB room"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Michael Merdinger",
+      "reason": "transfer portal",
+      "source": "https://heavy.com/sports/college-football/minnesota-owen-lansu-third-quarterback-transfer-portal/",
+      "first_seen": "2026-12-01T12:00:00Z",
+      "note": "QB; plans to leave per Heavy Dec 15 (reported between Nov 30 and Dec 15, exact date unknown, first_seen set early); On3 Dec 23: not in the Cactus Bowl QB room"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Grant Washington",
+      "reason": "transfer portal",
+      "source": "https://www.on3.com/sites/gophers-nation/news/minnesota-quarterback-room-cactus-bowl-ucf/",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "RB; On3 Dec 23: announced portal plans, not on Cactus Bowl roster (first portal report may be earlier)"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Samuel Madu",
+      "reason": "transfer portal",
+      "source": "https://www.on3.com/sites/gophers-nation/news/minnesota-quarterback-room-cactus-bowl-ucf/",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "DB; On3 Dec 23: announced portal plans, not on Cactus Bowl roster (first portal report may be earlier)"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Andrew Marshall",
+      "reason": "transfer portal",
+      "source": "https://www.on3.com/sites/gophers-nation/news/minnesota-quarterback-room-cactus-bowl-ucf/",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "LB; On3 Dec 23: announced portal plans, not on Cactus Bowl roster (first portal report may be earlier)"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Jakob Lutz",
+      "reason": "transfer portal",
+      "source": "https://www.on3.com/sites/gophers-nation/news/minnesota-quarterback-room-cactus-bowl-ucf/",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "LS; On3 Dec 23: announced portal plans, not on Cactus Bowl roster (first portal report may be earlier)"
     }
   ]
 }
