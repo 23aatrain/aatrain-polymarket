@@ -1,5 +1,5 @@
 {
-"updated": "Sat Dec 26, 7:48 PM ET",
+"updated": "Sat Dec 26, 10:30 PM ET",
 "date": "2026-12-26",
 "games": [
 {
@@ -277,7 +277,7 @@
 "home": "Chicago Bulls",
 "start": "2026-12-27T01:00:00.000Z",
 "tip_et": "Sat Dec 26, 8:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Josh Giddey",
@@ -317,8 +317,8 @@
 "stat": "Reb+Ast",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Mike Barner",
@@ -331,14 +331,14 @@
 }
 ],
 "line": 13.5,
-"odds": -115.0,
-"book": "FanDuel",
+"odds": -128.0,
+"book": "",
 "model": {
 "proj": 13.8,
 "min": 28.9,
 "p": 0.483,
 "push": 0.0,
-"ev": -0.096
+"ev": -0.139
 }
 },
 {
@@ -347,8 +347,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Joe Dellera",
@@ -361,14 +361,14 @@
 }
 ],
 "line": 14.5,
-"odds": -135.0,
-"book": "BetMGM",
+"odds": -101.0,
+"book": "",
 "model": {
 "proj": 13.4,
 "min": 26.8,
 "p": 0.395,
 "push": 0.0,
-"ev": -0.312
+"ev": -0.214
 }
 },
 {
@@ -410,7 +410,7 @@
 "home": "Dallas Mavericks",
 "start": "2026-12-27T01:00:00.000Z",
 "tip_et": "Sat Dec 26, 8:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Dejounte Murray",
@@ -477,13 +477,43 @@
 "src": "Action Network"
 },
 {
+"player": "Collin Gillespie",
+"team": "Phoenix Suns",
+"stat": "Pts+Reb",
+"side": "Under",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1404-1377-85",
+"units": 135.2,
+"line": 13.5,
+"odds": -100.0,
+"posted": "7:11 PM"
+}
+],
+"line": 13.5,
+"odds": -100.0,
+"book": "",
+"model": {
+"proj": 14.2,
+"min": 26.0,
+"p": 0.497,
+"push": 0.0,
+"ev": -0.006
+}
+},
+{
 "player": "Cooper Flagg",
 "team": "Dallas Mavericks",
 "stat": "Rebounds",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Mike Barner",
@@ -496,44 +526,14 @@
 }
 ],
 "line": 6.5,
-"odds": -136.0,
-"book": "FanDuel",
+"odds": -150.0,
+"book": "",
 "model": {
 "proj": 7.0,
 "min": 35.5,
 "p": 0.519,
 "push": 0.0,
-"ev": -0.099
-}
-},
-{
-"player": "Collin Gillespie",
-"team": "Phoenix Suns",
-"stat": "Pts+Reb",
-"side": "Under",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Joe Dellera",
-"src": "Action Network",
-"rec": "1404-1377-85",
-"units": 135.2,
-"line": 13.5,
-"odds": -100.0,
-"posted": "7:11 PM"
-}
-],
-"line": 12.5,
-"odds": -128.0,
-"book": "FanDuel",
-"model": {
-"proj": 14.2,
-"min": 26.0,
-"p": 0.441,
-"push": 0.0,
-"ev": -0.214
+"ev": -0.135
 }
 },
 {
@@ -542,8 +542,8 @@
 "stat": "Pts+Reb",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Prop Bet Guy",
@@ -556,14 +556,14 @@
 }
 ],
 "line": 18.5,
-"odds": -108.0,
-"book": "FanDuel",
+"odds": -127.0,
+"book": "",
 "model": {
 "proj": 17.0,
 "min": 26.8,
 "p": 0.389,
 "push": 0.0,
-"ev": -0.25
+"ev": -0.304
 }
 }
 ],
@@ -575,7 +575,7 @@
 "home": "LA Clippers",
 "start": "2026-12-27T03:30:00.000Z",
 "tip_et": "Sat Dec 26, 10:30 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Baba Miller",
@@ -583,8 +583,8 @@
 "stat": "Rebounds",
 "side": "Over",
 "n_experts": 2,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Joe Dellera",
@@ -606,14 +606,14 @@
 }
 ],
 "line": 4.5,
-"odds": -115.0,
-"book": "BetMGM",
+"odds": -105.0,
+"book": "",
 "model": {
 "proj": 4.3,
 "min": 20.3,
 "p": 0.418,
 "push": 0.0,
-"ev": -0.218
+"ev": -0.183
 }
 },
 {
@@ -622,8 +622,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Jim Turvey",
@@ -636,14 +636,14 @@
 }
 ],
 "line": 14.5,
-"odds": -140.0,
-"book": "BetMGM",
+"odds": -125.0,
+"book": "",
 "model": {
 "proj": 12.1,
 "min": 24.1,
 "p": 0.323,
 "push": 0.0,
-"ev": -0.446
+"ev": -0.418
 }
 }
 ],
