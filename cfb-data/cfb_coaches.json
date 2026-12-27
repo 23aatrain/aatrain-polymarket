@@ -129,16 +129,6 @@
       "source": "https://wset.com/sports/college-sports/after-pry-exit-scott-symons-joins-as-dc-and-midget-takes-interim-defensive-play-calls"
     },
     {
-      "team": "Ole Miss",
-      "role": "OC",
-      "out": "John David Baker",
-      "why": "left for Baylor",
-      "interim": "",
-      "first_seen": "2026-12-11",
-      "since_midseason": false,
-      "source": "https://bvmsports.com/2026/12/11/ole-miss-oc-john-david-baker-reportedly-joins-baylor/"
-    },
-    {
       "team": "Minnesota",
       "role": "OC",
       "out": "Greg Harbaugh",
@@ -205,6 +195,16 @@
       "first_seen": "2026-09-27",
       "since_midseason": true,
       "source": "https://chicago.suntimes.com/college-sports/2026/09/27/illinois-defensive-coordinator-bobby-hauck-out-after-4-games"
+    },
+    {
+      "team": "Memphis",
+      "role": "DC",
+      "out": "Lance Guidry",
+      "why": "let go after the regular season",
+      "interim": "",
+      "first_seen": "2026-12-10",
+      "since_midseason": false,
+      "source": "https://sports.yahoo.com/college-football/articles/memphis-hire-jacksonville-states-brian-171801857.html"
     }
   ],
   "hc_checked": {
