@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 27, 10:35 AM ET",
+"updated": "Sun Dec 27, 1:38 PM ET",
 "date": "2026-12-27",
 "games": [
 {
@@ -30,14 +30,14 @@
 }
 ],
 "line": 5.5,
-"odds": -125.0,
-"book": "theScore Bet",
+"odds": -132.0,
+"book": "FanDuel",
 "model": {
 "proj": 5.4,
 "min": 28.2,
 "p": 0.572,
 "push": 0.0,
-"ev": 0.03
+"ev": 0.006
 }
 }
 ],
@@ -205,14 +205,14 @@
 }
 ],
 "line": 14.5,
-"odds": -105.0,
+"odds": -115.0,
 "book": "BetMGM",
 "model": {
 "proj": 13.5,
 "min": 31.8,
 "p": 0.4,
 "push": 0.0,
-"ev": -0.218
+"ev": -0.252
 }
 }
 ],
@@ -226,7 +226,7 @@
 "tip_et": "Sun Dec 27, 6:00 PM ET",
 "started": false,
 "props": [],
-"other_picks": 0
+"other_picks": 2
 },
 {
 "game": "Atlanta Hawks @ San Antonio Spurs",
@@ -398,7 +398,7 @@
 "src": "Action Network"
 }
 ],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "Memphis Grizzlies @ Los Angeles Lakers",
@@ -438,14 +438,14 @@
 }
 ],
 "line": 5.5,
-"odds": -140.0,
-"book": "Fanatics",
+"odds": -130.0,
+"book": "FanDuel",
 "model": {
 "proj": 5.2,
 "min": 22.0,
 "p": 0.412,
 "push": 0.0,
-"ev": -0.295
+"ev": -0.272
 }
 }
 ],
