@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 29, 10:32 AM ET",
+"updated": "Tue Dec 29, 1:37 PM ET",
 "date": "2026-12-29",
 "games": [
 {
@@ -9,7 +9,38 @@
 "start": "2026-12-30T00:00:00.000Z",
 "tip_et": "Tue Dec 29, 7:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Ivica Zubac",
+"team": "Indiana Pacers",
+"stat": "Blocks",
+"side": "Under",
+"n_experts": 1,
+"status": "no price",
+"why": "Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.",
+"experts": [
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "645-600-28",
+"units": 86.6,
+"line": 0.5,
+"odds": 140.0,
+"posted": "11:56 AM"
+}
+],
+"line": 0.5,
+"odds": 140.0,
+"book": "",
+"model": {
+"proj": 0.3,
+"min": 27.8,
+"p": 0.74,
+"push": 0.0,
+"ev": 0.775
+}
+}
+],
 "other_picks": 0
 },
 {
@@ -72,14 +103,14 @@
 }
 ],
 "line": 6.5,
-"odds": -114.0,
-"book": "FanDuel",
+"odds": -120.0,
+"book": "theScore Bet",
 "model": {
 "proj": 6.8,
 "min": 23.3,
 "p": 0.492,
 "push": 0.0,
-"ev": -0.077
+"ev": -0.098
 }
 }
 ],
@@ -113,14 +144,14 @@
 }
 ],
 "line": 17.5,
-"odds": -115.0,
-"book": "BetMGM",
+"odds": -102.0,
+"book": "FanDuel",
 "model": {
 "proj": 16.6,
 "min": 29.7,
 "p": 0.416,
 "push": 0.0,
-"ev": -0.222
+"ev": -0.176
 }
 }
 ],
@@ -145,6 +176,107 @@
 "started": false,
 "props": [
 {
+"player": "Jared McCain",
+"team": "Oklahoma City Thunder",
+"stat": "Threes",
+"side": "Over",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Austin Pendergrass",
+"src": "Action Network",
+"rec": "144-140-8",
+"units": 21.1,
+"line": 2.5,
+"odds": -156.0,
+"posted": "1:31 PM"
+}
+],
+"line": 2.5,
+"odds": -150.0,
+"book": "Fanatics",
+"model": {
+"proj": 3.3,
+"min": 31.5,
+"p": 0.679,
+"push": 0.0,
+"ev": 0.132
+},
+"logged": "Dec 29 1:37 PM",
+"src": "Action Network"
+},
+{
+"player": "Ryan Rollins",
+"team": "Milwaukee Bucks",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Larry Hartstein",
+"src": "SportsLine",
+"rec": "286-243-0",
+"units": -3.4,
+"line": 13.5,
+"odds": -112.0,
+"posted": "11:32 AM"
+}
+],
+"line": 13.5,
+"odds": -110.0,
+"book": "Fanatics",
+"model": {
+"proj": 15.0,
+"min": 29.6,
+"p": 0.544,
+"push": 0.0,
+"ev": 0.039
+}
+},
+{
+"player": "Jared McCain",
+"team": "Oklahoma City Thunder",
+"stat": "Points",
+"side": "Over",
+"n_experts": 2,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Mike Barner",
+"src": "SportsLine",
+"rec": "694-596-0",
+"units": -21.9,
+"line": 17.5,
+"odds": -102.0,
+"posted": "8:30 AM"
+},
+{
+"name": "Prop Bet Guy",
+"src": "SportsLine",
+"rec": "527-481-0",
+"units": -23.1,
+"line": 17.5,
+"odds": -102.0,
+"posted": "7:37 AM"
+}
+],
+"line": 18.5,
+"odds": -106.0,
+"book": "FanDuel",
+"model": {
+"proj": 20.0,
+"min": 31.5,
+"p": 0.532,
+"push": 0.0,
+"ev": 0.034
+}
+},
+{
 "player": "Alex Caruso",
 "team": "Oklahoma City Thunder",
 "stat": "Points",
@@ -164,14 +296,14 @@
 }
 ],
 "line": 8.5,
-"odds": -110.0,
-"book": "BetMGM",
+"odds": -125.0,
+"book": "FanDuel",
 "model": {
 "proj": 9.4,
 "min": 22.9,
 "p": 0.522,
 "push": 0.0,
-"ev": -0.003
+"ev": -0.06
 }
 },
 {
@@ -205,7 +337,7 @@
 }
 }
 ],
-"other_picks": 2
+"other_picks": 4
 },
 {
 "game": "Miami Heat @ Dallas Mavericks",
@@ -214,8 +346,39 @@
 "start": "2026-12-30T01:00:00.000Z",
 "tip_et": "Tue Dec 29, 8:00 PM ET",
 "started": false,
-"props": [],
-"other_picks": 2
+"props": [
+{
+"player": "Cooper Flagg",
+"team": "Dallas Mavericks",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Larry Hartstein",
+"src": "SportsLine",
+"rec": "286-243-0",
+"units": -3.4,
+"line": 29.5,
+"odds": -120.0,
+"posted": "10:42 AM"
+}
+],
+"line": 29.5,
+"odds": -110.0,
+"book": "BetMGM",
+"model": {
+"proj": 29.7,
+"min": 36.6,
+"p": 0.467,
+"push": 0.0,
+"ev": -0.108
+}
+}
+],
+"other_picks": 3
 },
 {
 "game": "Brooklyn Nets @ Portland Trail Blazers",
@@ -245,18 +408,18 @@
 }
 ],
 "line": 20.5,
-"odds": -120.0,
+"odds": -110.0,
 "book": "FanDuel",
 "model": {
 "proj": 20.3,
 "min": 25.9,
 "p": 0.455,
 "push": 0.0,
-"ev": -0.167
+"ev": -0.132
 }
 }
 ],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "Philadelphia 76ers @ Sacramento Kings",
@@ -266,6 +429,36 @@
 "tip_et": "Tue Dec 29, 10:00 PM ET",
 "started": false,
 "props": [
+{
+"player": "Tyrese Maxey",
+"team": "Philadelphia 76ers",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Mike Barner",
+"src": "SportsLine",
+"rec": "694-596-0",
+"units": -21.9,
+"line": 23.5,
+"odds": -127.0,
+"posted": "8:37 AM"
+}
+],
+"line": 24.5,
+"odds": -145.0,
+"book": "theScore Bet",
+"model": {
+"proj": 24.4,
+"min": 34.6,
+"p": 0.454,
+"push": 0.0,
+"ev": -0.233
+}
+},
 {
 "player": "Tyrese Maxey",
 "team": "Philadelphia 76ers",
@@ -286,18 +479,18 @@
 }
 ],
 "line": 2.5,
-"odds": 100.0,
+"odds": -105.0,
 "book": "Fanatics",
 "model": {
 "proj": 2.0,
 "min": 34.6,
 "p": 0.276,
 "push": 0.0,
-"ev": -0.448
+"ev": -0.461
 }
 }
 ],
-"other_picks": 1
+"other_picks": 2
 },
 {
 "game": "Houston Rockets @ Los Angeles Lakers",
@@ -306,7 +499,38 @@
 "start": "2026-12-30T03:30:00.000Z",
 "tip_et": "Tue Dec 29, 10:30 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Walker Kessler",
+"team": "Los Angeles Lakers",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Larry Hartstein",
+"src": "SportsLine",
+"rec": "286-243-0",
+"units": -3.4,
+"line": 10.5,
+"odds": -138.0,
+"posted": "10:53 AM"
+}
+],
+"line": 10.5,
+"odds": -135.0,
+"book": "Fanatics",
+"model": {
+"proj": 10.6,
+"min": 30.4,
+"p": 0.461,
+"push": 0.0,
+"ev": -0.197
+}
+}
+],
 "other_picks": 0
 }
 ]
