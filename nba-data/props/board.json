@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 29, 4:31 PM ET",
+"updated": "Tue Dec 29, 7:46 PM ET",
 "date": "2026-12-29",
 "games": [
 {
@@ -8,7 +8,7 @@
 "home": "Indiana Pacers",
 "start": "2026-12-30T00:00:00.000Z",
 "tip_et": "Tue Dec 29, 7:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Aaron Gordon",
@@ -43,43 +43,36 @@
 "src": "Action Network"
 },
 {
-"player": "Baba Miller",
-"team": "LA Clippers",
-"stat": "Rebounds",
-"side": "Over",
-"n_experts": 2,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"player": "Aaron Nesmith",
+"team": "Indiana Pacers",
+"stat": "Points",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
 "experts": [
 {
-"name": "Jim Turvey",
+"name": "Topper",
 "src": "Action Network",
-"rec": "645-600-28",
-"units": 86.6,
-"line": 5.5,
-"odds": -112.0,
-"posted": "2:42 PM"
-},
-{
-"name": "Jim Turvey",
-"src": "Action Network",
-"rec": "645-600-28",
-"units": 86.6,
-"line": 7.5,
-"odds": 285.0,
-"posted": "2:43 PM"
+"rec": "1583-1491-74",
+"units": 89.8,
+"line": 15.5,
+"odds": -120.0,
+"posted": "5:44 PM"
 }
 ],
-"line": 5.5,
-"odds": -125.0,
-"book": "BetMGM",
+"line": 15.5,
+"odds": -110.0,
+"book": "Fanatics",
 "model": {
-"proj": 5.0,
-"min": 21.7,
-"p": 0.381,
+"proj": 14.8,
+"min": 30.4,
+"p": 0.577,
 "push": 0.0,
-"ev": -0.315
-}
+"ev": 0.101
+},
+"logged": "Dec 29 5:54 PM",
+"src": "Action Network"
 },
 {
 "player": "Ivica Zubac",
@@ -87,8 +80,8 @@
 "stat": "Blocks",
 "side": "Under",
 "n_experts": 1,
-"status": "no price",
-"why": "Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Jim Turvey",
@@ -110,9 +103,57 @@
 "push": 0.0,
 "ev": 0.775
 }
+},
+{
+"player": "Baba Miller",
+"team": "LA Clippers",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 3,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1413-1382-85",
+"units": 139.0,
+"line": 5.5,
+"odds": -108.0,
+"posted": "5:43 PM"
+},
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "645-600-28",
+"units": 86.6,
+"line": 5.5,
+"odds": -112.0,
+"posted": "2:42 PM"
+},
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "645-600-28",
+"units": 86.6,
+"line": 7.5,
+"odds": 285.0,
+"posted": "2:43 PM"
 }
 ],
-"other_picks": 1
+"line": 5.5,
+"odds": -108.0,
+"book": "",
+"model": {
+"proj": 5.0,
+"min": 21.7,
+"p": 0.381,
+"push": 0.0,
+"ev": -0.267
+}
+}
+],
+"other_picks": 3
 },
 {
 "game": "Orlando Magic @ Charlotte Hornets",
@@ -120,8 +161,40 @@
 "home": "Charlotte Hornets",
 "start": "2026-12-30T00:00:00.000Z",
 "tip_et": "Tue Dec 29, 7:00 PM ET",
-"started": false,
+"started": true,
 "props": [
+{
+"player": "Ryan Kalkbrenner",
+"team": "Charlotte Hornets",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Adam Thompson",
+"src": "SportsLine",
+"rec": "57-54-0",
+"units": -5.7,
+"line": 4.5,
+"odds": 105.0,
+"posted": "4:57 PM"
+}
+],
+"line": 4.5,
+"odds": -105.0,
+"book": "Fanatics",
+"model": {
+"proj": 6.3,
+"min": 24.5,
+"p": 0.612,
+"push": 0.0,
+"ev": 0.195
+},
+"logged": "Dec 29 5:02 PM",
+"src": "SportsLine"
+},
 {
 "player": "Tristan da Silva",
 "team": "Orlando Magic",
@@ -192,8 +265,8 @@
 "stat": "Points",
 "side": "Under",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Topper",
@@ -205,15 +278,15 @@
 "posted": "4:08 PM"
 }
 ],
-"line": 7.5,
-"odds": 105.0,
-"book": "BetMGM",
+"line": 8.5,
+"odds": -137.0,
+"book": "",
 "model": {
 "proj": 8.2,
 "min": 25.7,
-"p": 0.488,
+"p": 0.562,
 "push": 0.0,
-"ev": -0.0
+"ev": -0.028
 }
 },
 {
@@ -222,8 +295,8 @@
 "stat": "Rebounds",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Jim Turvey",
@@ -236,14 +309,44 @@
 }
 ],
 "line": 6.5,
-"odds": -125.0,
-"book": "BetMGM",
+"odds": -112.0,
+"book": "",
 "model": {
 "proj": 6.8,
 "min": 23.3,
 "p": 0.492,
 "push": 0.0,
-"ev": -0.115
+"ev": -0.069
+}
+},
+{
+"player": "Anthony Black",
+"team": "Orlando Magic",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Prop Bet Guy",
+"src": "SportsLine",
+"rec": "527-481-0",
+"units": -23.1,
+"line": 13.5,
+"odds": -119.0,
+"posted": "3:08 PM"
+}
+],
+"line": 13.5,
+"odds": -119.0,
+"book": "",
+"model": {
+"proj": 13.7,
+"min": 33.1,
+"p": 0.468,
+"push": 0.0,
+"ev": -0.139
 }
 },
 {
@@ -277,7 +380,7 @@
 }
 }
 ],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "Chicago Bulls @ Atlanta Hawks",
@@ -285,7 +388,7 @@
 "home": "Atlanta Hawks",
 "start": "2026-12-30T00:00:00.000Z",
 "tip_et": "Tue Dec 29, 7:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Kingston Flemings",
@@ -293,8 +396,8 @@
 "stat": "Pts+Ast",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "RoyalsProps",
@@ -306,19 +409,19 @@
 "posted": "9:22 AM"
 }
 ],
-"line": 17.5,
-"odds": -105.0,
-"book": "Caesars",
+"line": 18.5,
+"odds": -102.0,
+"book": "",
 "model": {
 "proj": 16.6,
 "min": 29.7,
-"p": 0.416,
+"p": 0.367,
 "push": 0.0,
-"ev": -0.187
+"ev": -0.273
 }
 }
 ],
-"other_picks": 1
+"other_picks": 2
 },
 {
 "game": "San Antonio Spurs @ Memphis Grizzlies",
@@ -328,7 +431,7 @@
 "tip_et": "Tue Dec 29, 8:00 PM ET",
 "started": false,
 "props": [],
-"other_picks": 0
+"other_picks": 3
 },
 {
 "game": "Milwaukee Bucks @ Oklahoma City Thunder",
@@ -375,10 +478,19 @@
 "team": "Oklahoma City Thunder",
 "stat": "Threes",
 "side": "Over",
-"n_experts": 1,
+"n_experts": 2,
 "status": "paper",
 "why": "",
 "experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1413-1382-85",
+"units": 139.0,
+"line": 2.5,
+"odds": -140.0,
+"posted": "6:47 PM"
+},
 {
 "name": "Austin Pendergrass",
 "src": "Action Network",
@@ -431,44 +543,14 @@
 }
 ],
 "line": 18.5,
-"odds": -104.0,
+"odds": -100.0,
 "book": "FanDuel",
 "model": {
 "proj": 20.0,
 "min": 31.5,
 "p": 0.532,
 "push": 0.0,
-"ev": 0.044
-}
-},
-{
-"player": "Ryan Rollins",
-"team": "Milwaukee Bucks",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Larry Hartstein",
-"src": "SportsLine",
-"rec": "286-243-0",
-"units": -3.4,
-"line": 13.5,
-"odds": -112.0,
-"posted": "11:32 AM"
-}
-],
-"line": 13.5,
-"odds": -110.0,
-"book": "Fanatics",
-"model": {
-"proj": 15.0,
-"min": 29.6,
-"p": 0.544,
-"push": 0.0,
-"ev": 0.039
+"ev": 0.064
 }
 },
 {
@@ -491,14 +573,14 @@
 }
 ],
 "line": 3.5,
-"odds": -125.0,
-"book": "theScore Bet",
+"odds": -122.0,
+"book": "FanDuel",
 "model": {
 "proj": 4.0,
 "min": 21.8,
 "p": 0.539,
 "push": 0.0,
-"ev": -0.03
+"ev": -0.019
 }
 },
 {
@@ -521,14 +603,14 @@
 }
 ],
 "line": 8.5,
-"odds": -122.0,
+"odds": -128.0,
 "book": "FanDuel",
 "model": {
 "proj": 9.4,
 "min": 22.9,
 "p": 0.522,
 "push": 0.0,
-"ev": -0.05
+"ev": -0.07
 }
 },
 {
@@ -562,7 +644,7 @@
 }
 }
 ],
-"other_picks": 4
+"other_picks": 6
 },
 {
 "game": "Miami Heat @ Dallas Mavericks",
@@ -572,6 +654,36 @@
 "tip_et": "Tue Dec 29, 8:00 PM ET",
 "started": false,
 "props": [
+{
+"player": "Bobby Portis",
+"team": "Miami Heat",
+"stat": "Points",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1583-1491-74",
+"units": 89.8,
+"line": 7.5,
+"odds": -140.0,
+"posted": "5:48 PM"
+}
+],
+"line": 6.5,
+"odds": 100.0,
+"book": "Caesars",
+"model": {
+"proj": 7.1,
+"min": 17.2,
+"p": 0.497,
+"push": 0.0,
+"ev": -0.005
+}
+},
 {
 "player": "Cooper Flagg",
 "team": "Dallas Mavericks",
@@ -592,18 +704,18 @@
 }
 ],
 "line": 29.5,
-"odds": -115.0,
-"book": "Fanatics",
+"odds": -120.0,
+"book": "BetMGM",
 "model": {
 "proj": 29.7,
 "min": 36.6,
 "p": 0.467,
 "push": 0.0,
-"ev": -0.127
+"ev": -0.144
 }
 }
 ],
-"other_picks": 3
+"other_picks": 4
 },
 {
 "game": "Brooklyn Nets @ Portland Trail Blazers",
@@ -646,6 +758,36 @@
 "src": "Action Network"
 },
 {
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1497-1398-63",
+"units": 113.5,
+"line": 2.5,
+"odds": 116.0,
+"posted": "5:45 PM"
+}
+],
+"line": 2.5,
+"odds": 110.0,
+"book": "BetMGM",
+"model": {
+"proj": 2.6,
+"min": 26.1,
+"p": 0.478,
+"push": 0.0,
+"ev": 0.003
+}
+},
+{
 "player": "Donovan Clingan",
 "team": "Portland Trail Blazers",
 "stat": "Pts+Reb",
@@ -665,14 +807,44 @@
 }
 ],
 "line": 20.5,
-"odds": -108.0,
-"book": "FanDuel",
+"odds": -110.0,
+"book": "BetMGM",
 "model": {
 "proj": 20.3,
 "min": 25.9,
 "p": 0.455,
 "push": 0.0,
-"ev": -0.124
+"ev": -0.132
+}
+},
+{
+"player": "Ja Morant",
+"team": "Portland Trail Blazers",
+"stat": "Assists",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Larry Hartstein",
+"src": "SportsLine",
+"rec": "286-243-0",
+"units": -3.4,
+"line": 5.5,
+"odds": -138.0,
+"posted": "3:16 PM"
+}
+],
+"line": 5.5,
+"odds": -130.0,
+"book": "FanDuel",
+"model": {
+"proj": 5.7,
+"min": 31.1,
+"p": 0.46,
+"push": 0.0,
+"ev": -0.186
 }
 },
 {
@@ -736,7 +908,7 @@
 }
 }
 ],
-"other_picks": 1
+"other_picks": 2
 },
 {
 "game": "Philadelphia 76ers @ Sacramento Kings",
@@ -796,14 +968,14 @@
 }
 ],
 "line": 31.5,
-"odds": -108.0,
-"book": "FanDuel",
+"odds": -110.0,
+"book": "Fanatics",
 "model": {
 "proj": 31.8,
 "min": 35.4,
 "p": 0.476,
 "push": 0.0,
-"ev": -0.083
+"ev": -0.091
 }
 },
 {
@@ -837,6 +1009,36 @@
 }
 },
 {
+"player": "Precious Achiuwa",
+"team": "Sacramento Kings",
+"stat": "Assists",
+"side": "Under",
+"n_experts": 1,
+"status": "no price",
+"why": "Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.",
+"experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1413-1382-85",
+"units": 139.0,
+"line": 1.5,
+"odds": -135.0,
+"posted": "5:43 PM"
+}
+],
+"line": 1.5,
+"odds": -135.0,
+"book": "",
+"model": {
+"proj": 1.4,
+"min": 29.3,
+"p": 0.579,
+"push": 0.0,
+"ev": 0.008
+}
+},
+{
 "player": "Tyrese Maxey",
 "team": "Philadelphia 76ers",
 "stat": "Points",
@@ -867,7 +1069,7 @@
 }
 }
 ],
-"other_picks": 2
+"other_picks": 3
 },
 {
 "game": "Houston Rockets @ Los Angeles Lakers",
@@ -910,6 +1112,66 @@
 "src": "Action Network"
 },
 {
+"player": "Fred VanVleet",
+"team": "Houston Rockets",
+"stat": "Assists",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Adam Thompson",
+"src": "SportsLine",
+"rec": "57-54-0",
+"units": -5.7,
+"line": 4.5,
+"odds": -147.0,
+"posted": "5:03 PM"
+}
+],
+"line": 5.5,
+"odds": 130.0,
+"book": "FanDuel",
+"model": {
+"proj": 5.5,
+"min": 29.2,
+"p": 0.43,
+"push": 0.0,
+"ev": -0.011
+}
+},
+{
+"player": "Amen Thompson",
+"team": "Houston Rockets",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Zack Cimini",
+"src": "SportsLine",
+"rec": "147-149-0",
+"units": -18.8,
+"line": 14.5,
+"odds": -111.0,
+"posted": "3:30 PM"
+}
+],
+"line": 15.5,
+"odds": -108.0,
+"book": "FanDuel",
+"model": {
+"proj": 15.8,
+"min": 31.1,
+"p": 0.472,
+"push": 0.0,
+"ev": -0.092
+}
+},
+{
 "player": "Walker Kessler",
 "team": "Los Angeles Lakers",
 "stat": "Rebounds",
@@ -940,7 +1202,7 @@
 }
 }
 ],
-"other_picks": 0
+"other_picks": 1
 }
 ]
 }

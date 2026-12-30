@@ -728,7 +728,7 @@
       "reason": "mentioned in bowl opt-out reports",
       "source": "https://roundtable.io/sports/ncaa/smu/football/smu-faces-sun-bowl-roster-shakeup-with-kevin-jennings-uncertain",
       "first_seen": "2026-12-21T13:00:00Z",
-      "note": "Roundtable Dec 21: mentioned in opt-out reports but not confirmed unavailable ; OL, starter status unknown"
+      "note": "Roundtable Dec 21: mentioned in opt-out reports but not confirmed unavailable ; OL, starter status unknown; KOOGA latest changes Dec 29 12:47 AM PT lists him 'opted out' (no underlying dated report found yet)"
     },
     {
       "team": "SMU",
@@ -1145,15 +1145,6 @@
       "note": "SBR tracker (updated Dec 23) questionable; missed final 3 regular-season games (old injury, not a regular); first_seen approximate"
     },
     {
-      "team": "Oregon",
-      "player": "Iverson Hooks",
-      "pos": "WR",
-      "reason": "plans to enter transfer portal",
-      "source": "https://heavy.com/sports/college-football/oregon-ducks/oregon-suddenly-loses-another-wr-to-transfer-portal-ahead-of-alamo-bowl/",
-      "first_seen": "2026-12-28T12:00:00Z",
-      "note": "portal plan reported Dec 28 (Heavy 15:17 UTC citing an earlier post; time unknown, so 12:00 UTC used); no word on the Alamo Bowl; not a regular"
-    },
-    {
       "team": "Oklahoma",
       "player": "Jeremiah Newcombe",
       "pos": "DB",
@@ -1179,15 +1170,6 @@
       "source": "https://roundtable.io/sports/ncaa/oklahoma/football/oklahoma-sooners-citrus-bowl-opt-outs-who-is-playing-against-wisconsin",
       "first_seen": "2026-12-16T20:10:00Z",
       "note": "Roundtable Dec 24: portal-bound players 'expected to be unavailable'; not confirmed; first portal report date unknown (SBR tracker Dec 16); missed OU's last game"
-    },
-    {
-      "team": "Oregon",
-      "player": "Tony Cumberland",
-      "pos": "DT",
-      "reason": "injury",
-      "source": "https://www.si.com/college/oregon/football/oregon-ducks-coach-updates-injury-status-defensive-lineman-tony-cumberland-car-crash",
-      "first_seen": "2026-04-04T21:30:00Z",
-      "note": "KOOGA (Dec 27) lists out (injury); only dated report is April 2026 car accident (old news); not a regular"
     },
     {
       "team": "Nebraska",
@@ -1271,24 +1253,6 @@
       "note": "KOOGA (Dec 28, citing Register-Guard Dec 26) lists questionable; SI Dec 25: played vs Washington after missing three games, trending positive"
     },
     {
-      "team": "Oregon",
-      "player": "Brayden Platt",
-      "pos": "LB",
-      "reason": "injury",
-      "source": "https://www.si.com/college/oregon/football/oregon-ducks-face-key-injury-questions-before-alamo-bowl",
-      "first_seen": "2026-11-28T12:00:00Z",
-      "note": "SI Dec 25: expected to be ruled out, based on the Nov 28 Washington injury report (old news); KOOGA lists doubtful; not a regular"
-    },
-    {
-      "team": "Oregon",
-      "player": "Matthew Johnson",
-      "pos": "DL",
-      "reason": "injury, doubtful",
-      "source": "https://www.koogaprops.com/college-football/alamo-bowl-opt-outs",
-      "first_seen": "2026-12-26T12:00:00Z",
-      "note": "KOOGA (Dec 28, citing Register-Guard Dec 26) lists doubtful; not a regular"
-    },
-    {
       "team": "LSU",
       "player": "Princewill Umanmielen",
       "pos": "EDGE",
@@ -1314,6 +1278,42 @@
       "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
       "first_seen": "2026-12-29T08:47:00Z",
       "note": "KOOGA added Dec 29 12:47 AM PT as transfer portal; bowl status not confirmed by a dated report"
+    },
+    {
+      "team": "Auburn",
+      "player": "Gavin Jenkins",
+      "pos": "CB",
+      "reason": "injury",
+      "source": "https://bytewire.news/auburn-enters-gator-bowl-injured-players-transfer-announcements-ahead/",
+      "first_seen": "2026-12-28T16:34:00Z",
+      "note": "Bytewire Dec 28: hurt near the end of the regular season, 'may not play' in the Gator Bowl; not a regular; first_seen is the earliest report found"
+    },
+    {
+      "team": "Houston",
+      "player": "Aaron Wolford",
+      "pos": "OL",
+      "reason": "injury, questionable",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-houston-oregon-alamo-bowl-will-dylan-raiola-conner-weigman-play",
+      "first_seen": "2026-12-29T21:00:00Z",
+      "note": "OL, starter status unknown; Athlon final injury report Dec 29 4 PM ET: questionable, no reason given"
+    },
+    {
+      "team": "Houston",
+      "player": "Rhett Gray",
+      "pos": "OT",
+      "reason": "transfer portal reported",
+      "source": "https://sports.yahoo.com/college-football/articles/oregon-houston-bring-mostly-full-223734907.html",
+      "first_seen": "2026-12-26T22:37:00Z",
+      "note": "offensive tackle, starter status unknown; Express-News Dec 26 lists him as a portal entrant; no word on the Alamo Bowl; not on Athlon's final injury report"
+    },
+    {
+      "team": "Houston",
+      "player": "Jacory Thurman",
+      "pos": "TE",
+      "reason": "transfer portal reported",
+      "source": "https://sports.yahoo.com/college-football/articles/oregon-houston-bring-mostly-full-223734907.html",
+      "first_seen": "2026-12-26T22:37:00Z",
+      "note": "Express-News Dec 26 lists him as a portal entrant; no word on the Alamo Bowl; not on Athlon's final injury report"
     }
   ],
   "absences": [
@@ -4668,6 +4668,87 @@
       "source": "https://bytewire.news/oregon-ducks-injury-report-whos-alamo-bowl/",
       "first_seen": "2026-10-14T12:00:00Z",
       "note": "S; out after shoulder surgery (Lanning, Oct 14; old news); KOOGA moved him to out for the Alamo Bowl Dec 29; not a regular"
+    },
+    {
+      "team": "Oregon",
+      "player": "Brayden Platt",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-houston-oregon-alamo-bowl-will-dylan-raiola-conner-weigman-play",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "LB; Athlon final Alamo Bowl injury report (Dec 29 4:00 PM ET): ruled out; SI Dec 25: expected to be ruled out, based on the Nov 28 Washington injury report (old news); KOOGA lists doubtful; not a regular"
+    },
+    {
+      "team": "Oregon",
+      "player": "Matthew Johnson",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-houston-oregon-alamo-bowl-will-dylan-raiola-conner-weigman-play",
+      "first_seen": "2026-12-26T12:00:00Z",
+      "note": "DL; Athlon final Alamo Bowl injury report (Dec 29 4:00 PM ET): ruled out; KOOGA (Dec 28, citing Register-Guard Dec 26) lists doubtful; not a regular"
+    },
+    {
+      "team": "Houston",
+      "player": "Harvey Broussard III",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-houston-oregon-alamo-bowl-will-dylan-raiola-conner-weigman-play",
+      "first_seen": "2026-12-29T21:00:00Z",
+      "note": "WR; ruled out on Athlon's final Alamo Bowl injury report (Dec 29 4:00 PM ET); not a regular (no 2026 box-score role), likely a longer-term injury, so first_seen is only the earliest report found"
+    },
+    {
+      "team": "Houston",
+      "player": "Muizz Tounkara",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-houston-oregon-alamo-bowl-will-dylan-raiola-conner-weigman-play",
+      "first_seen": "2026-12-29T21:00:00Z",
+      "note": "WR; ruled out on Athlon's final Alamo Bowl injury report (Dec 29 4:00 PM ET); not a regular (no 2026 box-score role), likely a longer-term injury, so first_seen is only the earliest report found"
+    },
+    {
+      "team": "Houston",
+      "player": "Jamaal Shaw",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-houston-oregon-alamo-bowl-will-dylan-raiola-conner-weigman-play",
+      "first_seen": "2026-12-29T21:00:00Z",
+      "note": "DB; ruled out on Athlon's final Alamo Bowl injury report (Dec 29 4:00 PM ET); not a regular (no 2026 box-score role), likely a longer-term injury, so first_seen is only the earliest report found"
+    },
+    {
+      "team": "Houston",
+      "player": "John Hebert",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-houston-oregon-alamo-bowl-will-dylan-raiola-conner-weigman-play",
+      "first_seen": "2026-12-29T21:00:00Z",
+      "note": "RB; ruled out on Athlon's final Alamo Bowl injury report (Dec 29 4:00 PM ET); not a regular (no 2026 box-score role), likely a longer-term injury, so first_seen is only the earliest report found"
+    },
+    {
+      "team": "Houston",
+      "player": "Carmello Brooks",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-houston-oregon-alamo-bowl-will-dylan-raiola-conner-weigman-play",
+      "first_seen": "2026-12-29T21:00:00Z",
+      "note": "DL; ruled out on Athlon's final Alamo Bowl injury report (Dec 29 4:00 PM ET); not a regular (no 2026 box-score role), likely a longer-term injury, so first_seen is only the earliest report found"
+    },
+    {
+      "team": "Kentucky",
+      "player": "Kenny Minchey",
+      "reason": "reported not playing (expected transfer)",
+      "source": "https://www.nationofblue.com/kentucky-starting-qb-kenny-minchey-will-not-play-in-music-city-bowl/",
+      "first_seen": "2026-12-29T12:00:00Z",
+      "note": "starting QB; Larry Vaught (Vaughts' Views, X post Dec 29, time unknown; Nation of Blue 18:29 UTC) says he confirmed Minchey will not play the Music City Bowl and expects a transfer; KSR/On3 sources Dec 29: expected to enter the portal; Will Stein Dec 29 presser: 'cleared to play, so we'll see', no starter named; Matt Ponatoski took first-team reps (On3). Recheck: remove if he plays"
+    },
+    {
+      "team": "Oregon",
+      "player": "Tony Cumberland",
+      "reason": "injury",
+      "source": "https://www.koogaprops.com/college-football/alamo-bowl-opt-outs",
+      "first_seen": "2026-04-04T21:30:00Z",
+      "out_since": "2026-04-04",
+      "note": "DT, not a regular; out since April 2026 car accident (SI); KOOGA Alamo page (updated Dec 29) lists Out (injury); old news"
+    },
+    {
+      "team": "Oregon",
+      "player": "Iverson Hooks",
+      "reason": "transfer portal",
+      "source": "https://www.centraloregondaily.com/sports/alamo-bowl-opt-outs-whos-in-whos-out-for-oregon-vs-houston/article_edd8b322-096f-5f67-9984-7f20264335f0.html",
+      "first_seen": "2026-12-28T12:00:00Z",
+      "note": "WR, not a regular; missed the final two regular-season games (reason unknown); USA Today Dec 29 16:17 UTC lists him among Oregon players not playing in the Alamo Bowl; portal plan reported Dec 28"
     }
   ]
 }
