@@ -35,8 +35,9 @@
       "role": "OC",
       "out": "Jake Spavital",
       "why": "left for Arkansas",
-      "interim": "",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html"
+      "interim": "Chase Holbrook",
+      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "since_midseason": false
     },
     {
       "team": "LSU",
@@ -218,6 +219,16 @@
       "first_seen": "2026-12-27",
       "since_midseason": false,
       "source": "https://www.si.com/college/missouri/football/mizzou-replaces-dc-corey-batoon-with-mark-stoops-per-reports"
+    },
+    {
+      "team": "Louisiana Tech",
+      "role": "DC",
+      "out": "Luke Olson",
+      "why": "promoted to head coach",
+      "interim": "Dexter McCoil Sr.",
+      "first_seen": "2026-12-29",
+      "since_midseason": false,
+      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs"
     }
   ],
   "hc_checked": {
