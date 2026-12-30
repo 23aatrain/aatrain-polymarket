@@ -633,15 +633,6 @@
     },
     {
       "team": "LSU",
-      "player": "Jhase Thomas",
-      "pos": "S",
-      "reason": "plans to enter transfer portal",
-      "source": "https://www.wafb.com/2026/12/24/lsu-safety-enters-transfer-portal/",
-      "first_seen": "2026-12-24T18:25:00Z",
-      "note": "starting S; told On3 Dec 24 he will enter the portal; no word on the Liberty Bowl; missed the finale"
-    },
-    {
-      "team": "LSU",
       "player": "Harlem Berry",
       "pos": "RB",
       "reason": "transfer portal reported",
@@ -821,15 +812,6 @@
       "note": "questionable on SBR tracker; missed final 2 regular-season games (old injury)"
     },
     {
-      "team": "Kentucky",
-      "player": "CJ Baxter",
-      "pos": "RB",
-      "reason": "injury",
-      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
-      "first_seen": "2026-12-18T12:00:00Z",
-      "note": "questionable on SBR tracker; missed regular-season finale (old injury)"
-    },
-    {
       "team": "South Carolina",
       "player": "Judge Collier",
       "pos": "CB",
@@ -846,15 +828,6 @@
       "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
       "first_seen": "2026-12-21T12:00:00Z",
       "note": "SBD lists questionable, no date"
-    },
-    {
-      "team": "Penn State",
-      "player": "Brett Eskildsen",
-      "pos": "WR",
-      "reason": "injury, status uncertain",
-      "source": "https://www.si.com/college/pennstate/football/penn-state-music-city-bowl-roster-update-opt-outs-replacements-and-changes",
-      "first_seen": "2026-11-28T12:00:00Z",
-      "note": "SI Dec 24: did not play at Maryland, 'could return'; missed Penn State's last game (old news); first_seen approximate"
     },
     {
       "team": "Penn State",
@@ -1235,15 +1208,6 @@
       "note": "KOOGA added Dec 29 12:47 AM PT as transfer portal; bowl status not confirmed by a dated report"
     },
     {
-      "team": "Auburn",
-      "player": "Gavin Jenkins",
-      "pos": "CB",
-      "reason": "injury",
-      "source": "https://bytewire.news/auburn-enters-gator-bowl-injured-players-transfer-announcements-ahead/",
-      "first_seen": "2026-12-28T16:34:00Z",
-      "note": "Bytewire Dec 28: hurt near the end of the regular season, 'may not play' in the Gator Bowl; not a regular; first_seen is the earliest report found; Auburn Observer Dec 27 had him a full practice participant (back from injury), so likely plays"
-    },
-    {
       "team": "Houston",
       "player": "Aaron Wolford",
       "pos": "OL",
@@ -1289,13 +1253,49 @@
       "note": "On3 Dec 29: plans to enter portal; bowl status unknown"
     },
     {
-      "team": "Penn State",
-      "player": "Carson Hansen",
-      "pos": "RB",
-      "reason": "injury, game-time decision",
-      "source": "https://www.on3.com/teams/kentucky-wildcats/news/penn-state-opt-out-music-city-bowl-kentucky/",
-      "first_seen": "2026-11-07T12:00:00Z",
-      "note": "On3 Dec 17: game-time decision for the bowl; Covers: hasn't played since Week 11 (missed the last game, old news); first_seen approximate"
+      "team": "Louisville",
+      "player": "Travis Egan",
+      "pos": "TE",
+      "reason": "injury, questionable",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-louisville-auburn-gator-bowl-will-lincoln-kienholz-isaac-brown-play",
+      "first_seen": "2026-12-30T12:30:00Z",
+      "note": "questionable on final Gator Bowl injury report"
+    },
+    {
+      "team": "Memphis",
+      "player": "Brady Kluse",
+      "pos": "WR",
+      "reason": "transfer portal reported",
+      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+      "first_seen": "2026-12-14T19:22:00Z",
+      "note": "Yahoo bowl tracker (Dec 14) lists him under transfer portal; no dated word on the First Responder Bowl"
+    },
+    {
+      "team": "Memphis",
+      "player": "JJ Clayton",
+      "pos": "LB",
+      "reason": "transfer portal reported",
+      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+      "first_seen": "2026-12-14T19:22:00Z",
+      "note": "Yahoo bowl tracker (Dec 14) lists him under transfer portal; no dated word on the First Responder Bowl"
+    },
+    {
+      "team": "SMU",
+      "player": "Yannick Smith",
+      "pos": "WR",
+      "reason": "transfer portal reported",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-12-29T13:11:00Z",
+      "note": "Covers tracker (updated Dec 29) lists him in transfer portal; missed SMU's last regular-season game; first report date not found"
+    },
+    {
+      "team": "Nebraska",
+      "player": "Keelan Smith",
+      "pos": "WR",
+      "reason": "transfer portal",
+      "source": "https://www.theozarkedge.com/cfb/opt-outs/",
+      "first_seen": "2026-12-29T12:00:00Z",
+      "note": "Ozark Edge tracker (updated Dec 29): entered the portal, not expected to play; no dated underlying report found; not a regular"
     }
   ],
   "absences": [
@@ -4770,6 +4770,102 @@
       "source": "https://www.on3.com/teams/penn-state-nittany-lions/news/massive-music-city-bowl-change-kentuckys-starting-qb-is-out-vs-penn-state-report-says/",
       "first_seen": "2026-11-28T12:00:00Z",
       "note": "WR1; ankle, game-time decision since mid-December (On3 Dec 17, SBR Dec 22); On3 Dec 29: 'not expected to play'; played Penn State's last game; first_seen approximate (earliest injury report)"
+    },
+    {
+      "team": "Louisville",
+      "player": "Gavin Waddell",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-louisville-auburn-gator-bowl-will-lincoln-kienholz-isaac-brown-play",
+      "first_seen": "2026-12-30T12:30:00Z",
+      "note": "WR; listed OUT on the final Gator Bowl injury report (Athlon, Dec 30); injury date not reported, likely earlier"
+    },
+    {
+      "team": "Louisville",
+      "player": "Payton Cook",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-louisville-auburn-gator-bowl-will-lincoln-kienholz-isaac-brown-play",
+      "first_seen": "2026-12-30T12:30:00Z",
+      "note": "WR; listed OUT on the final Gator Bowl injury report (Athlon, Dec 30); injury date not reported, likely earlier"
+    },
+    {
+      "team": "Louisville",
+      "player": "Kris Hughes",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-louisville-auburn-gator-bowl-will-lincoln-kienholz-isaac-brown-play",
+      "first_seen": "2026-12-30T12:30:00Z",
+      "note": "WR; listed OUT on the final Gator Bowl injury report (Athlon, Dec 30); injury date not reported, likely earlier"
+    },
+    {
+      "team": "Louisville",
+      "player": "Jacob Baker",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-louisville-auburn-gator-bowl-will-lincoln-kienholz-isaac-brown-play",
+      "first_seen": "2026-12-30T12:30:00Z",
+      "note": "P; listed OUT on the final Gator Bowl injury report (Athlon, Dec 30); injury date not reported, likely earlier"
+    },
+    {
+      "team": "Louisville",
+      "player": "Bryten Close",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-louisville-auburn-gator-bowl-will-lincoln-kienholz-isaac-brown-play",
+      "first_seen": "2026-12-30T12:30:00Z",
+      "note": "offensive lineman (OT), starter status not reported; listed OUT on the final Gator Bowl injury report (Athlon, Dec 30); injury date not reported"
+    },
+    {
+      "team": "Louisville",
+      "player": "Anwar O'Neal",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-louisville-auburn-gator-bowl-will-lincoln-kienholz-isaac-brown-play",
+      "first_seen": "2026-12-30T12:30:00Z",
+      "note": "offensive lineman (OT), starter status not reported; listed OUT on the final Gator Bowl injury report (Athlon, Dec 30); injury date not reported"
+    },
+    {
+      "team": "Louisville",
+      "player": "Hamilton Atkins",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-louisville-auburn-gator-bowl-will-lincoln-kienholz-isaac-brown-play",
+      "first_seen": "2026-12-30T12:30:00Z",
+      "note": "TE; listed OUT on the final Gator Bowl injury report (Athlon, Dec 30); injury date not reported, likely earlier"
+    },
+    {
+      "team": "Louisville",
+      "player": "Sam Dawson",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-louisville-auburn-gator-bowl-will-lincoln-kienholz-isaac-brown-play",
+      "first_seen": "2026-12-30T12:30:00Z",
+      "note": "DL; listed OUT on the final Gator Bowl injury report (Athlon, Dec 30); injury date not reported, likely earlier"
+    },
+    {
+      "team": "Auburn",
+      "player": "J.J. Faulk",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-louisville-auburn-gator-bowl-will-lincoln-kienholz-isaac-brown-play",
+      "first_seen": "2026-12-30T12:30:00Z",
+      "note": "EDGE; listed OUT on the final Gator Bowl injury report (Athlon, Dec 30); injury date not reported, likely earlier"
+    },
+    {
+      "team": "Kentucky",
+      "player": "CJ Baxter",
+      "reason": "injury",
+      "source": "https://www.wdrbwave.com/2026/12/30/kickoff-kentucky-vs-penn-state-music-city-bowl-how-watch-what-watch/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "RB; WDRB Dec 30 (8:51 AM ET): 'isn't expected to play Wednesday'; Kooga Props moved him to doubtful Dec 30; injured since the loss at Missouri, missed the regular-season finale (old news); first_seen approximate"
+    },
+    {
+      "team": "Florida",
+      "player": "Emeka Ugorji",
+      "reason": "injury",
+      "source": "https://hailfloridahail.com/florida-not-dealing-with-bowl-opt-out-drama-like-other-programs-shows-a-strong-culture-01mb2mgxpsa1",
+      "first_seen": "2026-11-14T12:00:00Z",
+      "note": "offensive lineman (starting RT before the injury); missed Florida's final two regular-season games (old news); Hail Florida Hail Dec 30 and Ozark Edge tracker Dec 29: out for the ReliaQuest Bowl with injury; first_seen approximate"
+    },
+    {
+      "team": "LSU",
+      "player": "Jhase Thomas",
+      "reason": "transfer portal",
+      "source": "https://www.si.com/college/lsu/football/ranking-lsu-thinnest-position-groups-heading-into-the-liberty-bowl",
+      "first_seen": "2026-12-24T18:25:00Z",
+      "note": "S; told On3 Dec 24 he will enter the portal (WAFB, https://www.wafb.com/2026/12/24/lsu-safety-enters-transfer-portal/); SI Dec 25: 'LSU will also be without safety Jhase Thomas'; missed LSU's finale"
     }
   ]
 }

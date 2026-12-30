@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 7:40 AM ET",
+"updated": "Wed Dec 30, 10:23 AM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -11,11 +11,41 @@
 "started": false,
 "props": [
 {
-"player": "Zion Williamson",
+"player": "Derik Queen",
 "team": "New Orleans Pelicans",
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "RoyalsProps",
+"src": "Action Network",
+"rec": "481-430-14",
+"units": 3.0,
+"line": 8.5,
+"odds": -115.0,
+"posted": "10:19 AM"
+}
+],
+"line": 8.5,
+"odds": -120.0,
+"book": "Fanatics",
+"model": {
+"proj": 9.6,
+"min": 20.9,
+"p": 0.534,
+"push": 0.0,
+"ev": -0.021
+}
+},
+{
+"player": "Zion Williamson",
+"team": "New Orleans Pelicans",
+"stat": "Points",
+"side": "Over",
+"n_experts": 2,
 "status": "model disagrees",
 "why": "The model\u2019s EV is 10% or less at the best price open now.",
 "experts": [
@@ -27,17 +57,86 @@
 "line": 21.5,
 "odds": -110.0,
 "posted": "11:59 PM"
+},
+{
+"name": "Buckets Podcast",
+"src": "Action Network",
+"rec": "449-454-27",
+"units": 2.1,
+"line": 21.5,
+"odds": -105.0,
+"posted": "9:55 AM"
 }
 ],
 "line": 21.5,
-"odds": -124.0,
-"book": "Caesars",
+"odds": -105.0,
+"book": "BetMGM",
 "model": {
 "proj": 21.1,
 "min": 33.4,
 "p": 0.442,
 "push": 0.0,
-"ev": -0.202
+"ev": -0.137
+}
+},
+{
+"player": "Saddiq Bey",
+"team": "New Orleans Pelicans",
+"stat": "Threes",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1586-1495-74",
+"units": 88.3,
+"line": 1.5,
+"odds": -115.0,
+"posted": "8:05 AM"
+}
+],
+"line": 1.5,
+"odds": -115.0,
+"book": "Caesars",
+"model": {
+"proj": 1.8,
+"min": 26.6,
+"p": 0.459,
+"push": 0.0,
+"ev": -0.143
+}
+},
+{
+"player": "Isaiah Joe",
+"team": "Detroit Pistons",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Buckets Podcast",
+"src": "Action Network",
+"rec": "449-454-27",
+"units": 2.1,
+"line": 15.5,
+"odds": -117.0,
+"posted": "9:55 AM"
+}
+],
+"line": 15.5,
+"odds": -120.0,
+"book": "Fanatics",
+"model": {
+"proj": 14.8,
+"min": 28.2,
+"p": 0.423,
+"push": 0.0,
+"ev": -0.224
 }
 },
 {
@@ -82,11 +181,71 @@
 "started": false,
 "props": [
 {
+"player": "Kyshawn George",
+"team": "Washington Wizards",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "649-602-28",
+"units": 89.2,
+"line": 4.5,
+"odds": 102.0,
+"posted": "8:09 AM"
+}
+],
+"line": 4.5,
+"odds": -111.0,
+"book": "BetMGM",
+"model": {
+"proj": 4.6,
+"min": 33.1,
+"p": 0.474,
+"push": 0.0,
+"ev": -0.099
+}
+},
+{
+"player": "Collin Murray-Boyles",
+"team": "Toronto Raptors",
+"stat": "Pts+Reb",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Buckets Podcast",
+"src": "Action Network",
+"rec": "449-454-27",
+"units": 2.1,
+"line": 22.5,
+"odds": -105.0,
+"posted": "9:55 AM"
+}
+],
+"line": 22.5,
+"odds": -105.0,
+"book": "BetMGM",
+"model": {
+"proj": 19.7,
+"min": 26.9,
+"p": 0.342,
+"push": 0.0,
+"ev": -0.331
+}
+},
+{
 "player": "Alex Sarr",
 "team": "Washington Wizards",
 "stat": "Points",
 "side": "Over",
-"n_experts": 1,
+"n_experts": 2,
 "status": "model disagrees",
 "why": "The model\u2019s EV is 10% or less at the best price open now.",
 "experts": [
@@ -98,17 +257,56 @@
 "line": 12.5,
 "odds": -117.0,
 "posted": "12:00 AM"
+},
+{
+"name": "Buckets Podcast",
+"src": "Action Network",
+"rec": "449-454-27",
+"units": 2.1,
+"line": 12.5,
+"odds": -120.0,
+"posted": "9:55 AM"
 }
 ],
 "line": 13.5,
-"odds": -115.0,
-"book": "Fanatics",
+"odds": -114.0,
+"book": "FanDuel",
 "model": {
 "proj": 11.6,
 "min": 29.1,
 "p": 0.345,
 "push": 0.0,
-"ev": -0.355
+"ev": -0.352
+}
+},
+{
+"player": "AJ Dybantsa",
+"team": "Washington Wizards",
+"stat": "Threes",
+"side": "Under",
+"n_experts": 1,
+"status": "no price",
+"why": "Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.",
+"experts": [
+{
+"name": "Buckets Podcast",
+"src": "Action Network",
+"rec": "449-454-27",
+"units": 2.1,
+"line": 1.5,
+"odds": -198.0,
+"posted": "9:55 AM"
+}
+],
+"line": 1.5,
+"odds": -198.0,
+"book": "",
+"model": {
+"proj": 1.0,
+"min": 33.4,
+"p": 0.748,
+"push": 0.0,
+"ev": 0.125
 }
 }
 ],
@@ -123,11 +321,43 @@
 "started": false,
 "props": [
 {
+"player": "Jordan Walsh",
+"team": "Boston Celtics",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "649-602-28",
+"units": 89.2,
+"line": 5.5,
+"odds": 110.0,
+"posted": "8:14 AM"
+}
+],
+"line": 5.5,
+"odds": -110.0,
+"book": "Fanatics",
+"model": {
+"proj": 7.2,
+"min": 17.4,
+"p": 0.599,
+"push": 0.0,
+"ev": 0.143
+},
+"logged": "Dec 30 8:21 AM",
+"src": "Action Network"
+},
+{
 "player": "Jayson Tatum",
 "team": "Boston Celtics",
 "stat": "Rebounds",
 "side": "Under",
-"n_experts": 1,
+"n_experts": 2,
 "status": "paper",
 "why": "",
 "experts": [
@@ -139,6 +369,15 @@
 "line": 7.5,
 "odds": -103.0,
 "posted": "2:17 AM"
+},
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1586-1495-74",
+"units": 88.3,
+"line": 7.5,
+"odds": -114.0,
+"posted": "9:57 AM"
 }
 ],
 "line": 7.5,
@@ -153,6 +392,36 @@
 },
 "logged": "Dec 30 2:23 AM",
 "src": "Action Network"
+},
+{
+"player": "Mitchell Robinson",
+"team": "Boston Celtics",
+"stat": "Pts+Reb",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "RoyalsProps",
+"src": "Action Network",
+"rec": "481-430-14",
+"units": 3.0,
+"line": 12.5,
+"odds": -105.0,
+"posted": "9:27 AM"
+}
+],
+"line": 12.5,
+"odds": -110.0,
+"book": "Fanatics",
+"model": {
+"proj": 12.7,
+"min": 20.3,
+"p": 0.477,
+"push": 0.0,
+"ev": -0.089
+}
 }
 ],
 "other_picks": 0
@@ -164,7 +433,38 @@
 "start": "2026-12-31T02:00:00.000Z",
 "tip_et": "Wed Dec 30, 9:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Jaylen Brown",
+"team": "Philadelphia 76ers",
+"stat": "Assists",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "649-602-28",
+"units": 89.2,
+"line": 2.5,
+"odds": -188.0,
+"posted": "8:00 AM"
+}
+],
+"line": 3.5,
+"odds": 124.0,
+"book": "FanDuel",
+"model": {
+"proj": 2.9,
+"min": 29.8,
+"p": 0.327,
+"push": 0.0,
+"ev": -0.267
+}
+}
+],
 "other_picks": 0
 },
 {
@@ -176,11 +476,82 @@
 "started": false,
 "props": [
 {
+"player": "Landry Shamet",
+"team": "New York Knicks",
+"stat": "Points",
+"side": "Over",
+"n_experts": 2,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "RoyalsProps",
+"src": "Action Network",
+"rec": "481-430-14",
+"units": 3.0,
+"line": 8.5,
+"odds": -126.0,
+"posted": "9:28 AM"
+},
+{
+"name": "Buckets Podcast",
+"src": "Action Network",
+"rec": "449-454-27",
+"units": 2.1,
+"line": 9.5,
+"odds": -110.0,
+"posted": "9:55 AM"
+}
+],
+"line": 9.5,
+"odds": -105.0,
+"book": "Fanatics",
+"model": {
+"proj": 12.1,
+"min": 28.9,
+"p": 0.627,
+"push": 0.0,
+"ev": 0.224
+},
+"logged": "Dec 30 9:32 AM",
+"src": "Action Network"
+},
+{
+"player": "Karl-Anthony Towns",
+"team": "New York Knicks",
+"stat": "Points",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1586-1495-74",
+"units": 88.3,
+"line": 21.5,
+"odds": -121.0,
+"posted": "8:05 AM"
+}
+],
+"line": 20.5,
+"odds": 102.0,
+"book": "FanDuel",
+"model": {
+"proj": 21.8,
+"min": 34.3,
+"p": 0.478,
+"push": 0.0,
+"ev": -0.035
+}
+},
+{
 "player": "Karl-Anthony Towns",
 "team": "New York Knicks",
 "stat": "Points",
 "side": "Over",
-"n_experts": 1,
+"n_experts": 2,
 "status": "model disagrees",
 "why": "The model\u2019s EV is 10% or less at the best price open now.",
 "experts": [
@@ -192,17 +563,26 @@
 "line": 20.5,
 "odds": -111.0,
 "posted": "11:59 PM"
+},
+{
+"name": "Buckets Podcast",
+"src": "Action Network",
+"rec": "449-454-27",
+"units": 2.1,
+"line": 20.5,
+"odds": -115.0,
+"posted": "9:55 AM"
 }
 ],
 "line": 21.5,
-"odds": -105.0,
-"book": "Fanatics",
+"odds": 102.0,
+"book": "Caesars",
 "model": {
 "proj": 21.8,
 "min": 34.3,
 "p": 0.474,
 "push": 0.0,
-"ev": -0.075
+"ev": -0.043
 }
 }
 ],
@@ -300,14 +680,44 @@
 }
 ],
 "line": 12.5,
-"odds": -112.0,
+"odds": -114.0,
 "book": "FanDuel",
 "model": {
 "proj": 13.4,
 "min": 18.5,
 "p": 0.509,
 "push": 0.0,
-"ev": -0.036
+"ev": -0.044
+}
+},
+{
+"player": "Alperen Sengun",
+"team": "Houston Rockets",
+"stat": "Points",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1586-1495-74",
+"units": 88.3,
+"line": 21.5,
+"odds": -120.0,
+"posted": "9:57 AM"
+}
+],
+"line": 21.5,
+"odds": -125.0,
+"book": "theScore Bet",
+"model": {
+"proj": 24.6,
+"min": 34.9,
+"p": 0.4,
+"push": 0.0,
+"ev": -0.28
 }
 }
 ],
