@@ -83,15 +83,6 @@
       "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
     },
     {
-      "team": "Louisiana Tech",
-      "player": "Alonzo Jackson",
-      "pos": "LB",
-      "reason": "transfer portal reported",
-      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
-      "first_seen": "2026-12-20T12:00:00Z",
-      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
-    },
-    {
       "team": "Oregon State",
       "player": "Braden Atkinson",
       "pos": "QB",
@@ -1657,6 +1648,51 @@
       "source": "https://www.newsbreak.com/athens-messenger-1590975/5099655285431-bobcats-ready-to-battle-bison-in-snoop-dogg-arizona-bowl",
       "first_seen": "2026-12-30T21:31:00Z",
       "note": "Athens Messenger (Dec 30): portal entrant but still on the two-deep; may play; earliest portal report not found"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Marcus Calwise Jr.",
+      "pos": "WR",
+      "reason": "reported out (unnamed)",
+      "source": "https://www.921theticket.com/2026/12/31/memphis-la-tech-dealing-with-turmoil-ahead-of-first-responder-bowl/",
+      "first_seen": "2027-01-01T00:55:00Z",
+      "note": "92.1 The Ticket (Dec 31, 6:55 PM CT): La Tech's 'top five receivers won't play Saturday' without naming them; he is one of the team's top pass-catchers; no report names him"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Talyn Shettron",
+      "pos": "WR",
+      "reason": "reported out (unnamed)",
+      "source": "https://www.921theticket.com/2026/12/31/memphis-la-tech-dealing-with-turmoil-ahead-of-first-responder-bowl/",
+      "first_seen": "2027-01-01T00:55:00Z",
+      "note": "92.1 The Ticket (Dec 31, 6:55 PM CT): La Tech's 'top five receivers won't play Saturday' without naming them; he is one of the team's top pass-catchers; no report names him"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Dylone Brooks",
+      "pos": "WR",
+      "reason": "reported out (unnamed)",
+      "source": "https://www.921theticket.com/2026/12/31/memphis-la-tech-dealing-with-turmoil-ahead-of-first-responder-bowl/",
+      "first_seen": "2027-01-01T00:55:00Z",
+      "note": "92.1 The Ticket (Dec 31, 6:55 PM CT): La Tech's 'top five receivers won't play Saturday' without naming them; he is one of the team's top pass-catchers; no report names him"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Jacob Henry",
+      "pos": "DT",
+      "reason": "transfer portal reported",
+      "source": "https://roundtable.io/sports/ncaa/oklahoma/football/oklahoma-sooners-citrus-bowl-opt-outs-who-is-playing-against-wisconsin",
+      "first_seen": "2026-12-24T12:00:00Z",
+      "note": "indicated plans to move on, expected to step away from bowl prep (Roundtable Dec 24); not confirmed"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Lexington Matthews",
+      "pos": "P",
+      "reason": "transfer portal reported",
+      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "first_seen": "2026-12-16T12:00:00Z",
+      "note": "listed as portal exit on one undated tracker line; bowl status unknown"
     }
   ],
   "absences": [
@@ -5837,6 +5873,14 @@
       "source": "https://www.newsbreak.com/athens-messenger-1590975/5099655285431-bobcats-ready-to-battle-bison-in-snoop-dogg-arizona-bowl",
       "first_seen": "2026-12-16T12:00:00Z",
       "note": "Athens Messenger (Dec 30): entered the portal and removed from the roster; not playing the Arizona Bowl"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Alonzo Jackson Jr.",
+      "reason": "transfer portal",
+      "source": "https://www.921theticket.com/2026/12/31/memphis-la-tech-dealing-with-turmoil-ahead-of-first-responder-bowl/",
+      "first_seen": "2026-12-20T12:00:00Z",
+      "note": "LB, Sun Belt-leading 11.5 sacks; portal first reported Dec 20 (Blue Chip tracker); 92.1 The Ticket (Dec 31): La Tech will try to replace him for the bowl game"
     }
   ]
 }
