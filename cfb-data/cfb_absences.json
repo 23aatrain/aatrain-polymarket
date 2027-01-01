@@ -1092,15 +1092,6 @@
     },
     {
       "team": "North Dakota State",
-      "player": "Reis Kessel",
-      "pos": "TE",
-      "reason": "transfer portal reported",
-      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
-      "first_seen": "2026-12-30T08:48:00Z",
-      "note": "KOOGA changed doubtful to transfer portal Dec 30 12:48 AM PT; no dated report on the Arizona Bowl; missed NDSU's last game"
-    },
-    {
-      "team": "North Dakota State",
       "player": "Alijah Wayne",
       "pos": "DT",
       "reason": "injury reported",
@@ -1497,15 +1488,6 @@
       "note": "Covers tracker (updated Dec 31 8:51 AM ET) lists transfer portal, no date or source; portal news likely earlier, find the first report before moving to absences"
     },
     {
-      "team": "North Dakota State",
-      "player": "Donovan Woolen",
-      "pos": "LB",
-      "reason": "transfer portal reported",
-      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
-      "first_seen": "2026-12-31T13:51:00Z",
-      "note": "Covers tracker (updated Dec 31 8:51 AM ET) lists him under transfer portal, no date or source; no dated report found yet; first_seen is only when we first saw it, news may be older; bowl status unknown"
-    },
-    {
       "team": "Missouri",
       "player": "Santana Banner",
       "pos": "S",
@@ -1630,6 +1612,105 @@
       "source": "https://bossierpress.com/college-football-depleted-louisiana-tech-to-face-memphis-saturday-in-first-responder-bowl/",
       "first_seen": "2027-01-01T17:34:00Z",
       "note": "Bossier Press (Jan 1) names him among players who have entered the portal; no word on the bowl; not a stats regular; earliest report not found"
+    },
+    {
+      "team": "Wisconsin",
+      "player": "Danny O'Neil",
+      "pos": "QB",
+      "reason": "transfer portal reported",
+      "source": "https://www.theozarkedge.com/cfb/opt-outs/",
+      "first_seen": "2026-12-15T12:00:00Z",
+      "note": "Ozark Edge (Jan 1) lists portal entry 12/15 (CFBD); no dated word on the Citrus Bowl; not a stats regular"
+    },
+    {
+      "team": "Memphis",
+      "player": "Beni Mwamba",
+      "pos": "CB",
+      "reason": "transfer portal reported",
+      "source": "https://www.theozarkedge.com/cfb/opt-outs/",
+      "first_seen": "2026-12-17T12:00:00Z",
+      "note": "Ozark Edge (Jan 1) lists portal entry 12/17 (CFBD); Kooga (Jan 1) questionable; no dated word on the bowl"
+    },
+    {
+      "team": "Memphis",
+      "player": "Jonathan Harding",
+      "pos": "TE",
+      "reason": "transfer portal reported",
+      "source": "https://www.theozarkedge.com/cfb/opt-outs/",
+      "first_seen": "2026-12-16T12:00:00Z",
+      "note": "Ozark Edge (Jan 1) lists portal entry 12/16 (CFBD); no dated word on the bowl; not a stats regular"
+    },
+    {
+      "team": "Memphis",
+      "player": "Weston Simmons",
+      "pos": "LS",
+      "reason": "transfer portal reported",
+      "source": "https://www.theozarkedge.com/cfb/opt-outs/",
+      "first_seen": "2026-12-17T12:00:00Z",
+      "note": "Ozark Edge (Jan 1) lists portal entry 12/17 (CFBD); no dated word on the bowl; long snapper"
+    },
+    {
+      "team": "Memphis",
+      "player": "Garrett Essner",
+      "pos": "TE",
+      "reason": "transfer portal reported",
+      "source": "https://www.theozarkedge.com/cfb/opt-outs/",
+      "first_seen": "2026-12-29T12:00:00Z",
+      "note": "Ozark Edge (Jan 1) lists portal entry 12/29 (CFBD), no word on the bowl; not a stats regular"
+    },
+    {
+      "team": "Memphis",
+      "player": "Rahim Hutchins Jr.",
+      "pos": "WR",
+      "reason": "transfer portal reported",
+      "source": "https://www.theozarkedge.com/cfb/opt-outs/",
+      "first_seen": "2026-12-29T12:00:00Z",
+      "note": "Ozark Edge (Jan 1) lists portal entry 12/29 (CFBD), no word on the bowl; not a stats regular"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Tazio Rosso",
+      "pos": "IOL",
+      "reason": "doubtful (reason not given)",
+      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
+      "first_seen": "2027-01-01T20:30:00Z",
+      "note": "Kooga (updated Jan 1) lists LG doubtful, no date or source; offensive lineman, starter status unknown; VSiN (Dec 31): at least 3 starting OL out, unnamed"
+    },
+    {
+      "team": "North Dakota State",
+      "player": "Jordan McCants",
+      "pos": "WR",
+      "reason": "doubtful (reason not given)",
+      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
+      "first_seen": "2027-01-01T20:30:00Z",
+      "note": "Kooga (updated Jan 1) doubtful, no date or source; not a stats regular"
+    },
+    {
+      "team": "North Dakota State",
+      "player": "Charles Ross III",
+      "pos": "RB",
+      "reason": "questionable (reason not given)",
+      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
+      "first_seen": "2027-01-01T20:30:00Z",
+      "note": "Kooga (updated Jan 1) questionable, no date or source; not a stats regular"
+    },
+    {
+      "team": "North Dakota State",
+      "player": "Mikhale Ford",
+      "pos": "S",
+      "reason": "questionable (reason not given)",
+      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
+      "first_seen": "2027-01-01T20:30:00Z",
+      "note": "Kooga (updated Jan 1) questionable, no date or source; not a stats regular"
+    },
+    {
+      "team": "North Dakota State",
+      "player": "S.J. Green",
+      "pos": "WR",
+      "reason": "questionable (reason not given)",
+      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
+      "first_seen": "2027-01-01T20:30:00Z",
+      "note": "Kooga (updated Jan 1) questionable, no date or source; not a stats regular"
     }
   ],
   "absences": [
@@ -5882,6 +5963,22 @@
       "source": "https://bossierpress.com/college-football-depleted-louisiana-tech-to-face-memphis-saturday-in-first-responder-bowl/",
       "first_seen": "2027-01-01T00:55:00Z",
       "note": "WR; Bossier Press (Jan 1 17:34 UTC) names him among key players who have entered the portal; 92.1 The Ticket/WBBW (Dec 31 6:55 PM CT): La Tech's 'top five receivers won't play Saturday'; first portal report date not found, first_seen = first report the receivers are out"
+    },
+    {
+      "team": "North Dakota State",
+      "player": "Donovan Woolen",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/ndsu-star-makes-transfer-decision-194503706.html",
+      "first_seen": "2026-12-30T20:52:25Z",
+      "note": "LB, team's leading tackler; Heavy (Dec 30 20:52 UTC) first reported he had not practiced for some time and may leave; Heavy/Yahoo (Dec 31 19:45 UTC, citing On3's Pete Nakos) says he is transferring and won't be available for the Arizona Bowl"
+    },
+    {
+      "team": "North Dakota State",
+      "player": "Reis Kessel",
+      "reason": "transfer portal",
+      "source": "https://heavy.com/sports/college-football/north-dakota-state-bison/reiss-kessel-transfer-portal-drew-kessel/",
+      "first_seen": "2026-12-22T12:00:00Z",
+      "note": "TE; portal entry announced Tue Dec 22 by his agency (10F1); Heavy (Dec 23 20:30 UTC) relays WDAY's Dom Izzo: likely won't play the Arizona Bowl; missed NDSU's last game"
     }
   ]
 }

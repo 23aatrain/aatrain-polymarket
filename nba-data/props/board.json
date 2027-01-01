@@ -1,5 +1,5 @@
 {
-"updated": "Fri Jan 1, 1:42 PM ET",
+"updated": "Fri Jan 1, 4:05 PM ET",
 "date": "2027-01-01",
 "games": [
 {
@@ -41,7 +41,7 @@
 }
 }
 ],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "Orlando Magic @ Detroit Pistons",
@@ -114,6 +114,104 @@
 "started": false,
 "props": [
 {
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers",
+"stat": "Assists",
+"side": "Over",
+"n_experts": 5,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 3.5,
+"odds": 115.0,
+"posted": "3:47 PM"
+},
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 4.5,
+"odds": 240.0,
+"posted": "3:47 PM"
+},
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 5.5,
+"odds": 520.0,
+"posted": "3:48 PM"
+},
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 6.5,
+"odds": 950.0,
+"posted": "3:48 PM"
+},
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 7.5,
+"odds": 1750.0,
+"posted": "3:48 PM"
+}
+],
+"line": 3.5,
+"odds": 112.0,
+"book": "Caesars",
+"model": {
+"proj": 4.2,
+"min": 30.3,
+"p": 0.577,
+"push": 0.0,
+"ev": 0.223
+},
+"logged": "Jan 1 3:55 PM",
+"src": "Action Network"
+},
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers",
+"stat": "Pts+Ast",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Brad Thomas",
+"src": "SportsLine",
+"rec": "20-16-0",
+"units": 0.8,
+"line": 25.5,
+"odds": -125.0,
+"posted": "11:06 AM"
+}
+],
+"line": 24.5,
+"odds": -105.0,
+"book": "BetMGM",
+"model": {
+"proj": 24.1,
+"min": 30.3,
+"p": 0.556,
+"push": 0.0,
+"ev": 0.085
+}
+},
+{
 "player": "Kel'el Ware",
 "team": "Milwaukee Bucks",
 "stat": "Rebounds",
@@ -168,15 +266,15 @@
 "posted": "8:32 AM"
 }
 ],
-"line": 9.5,
-"odds": -135.0,
-"book": "Fanatics",
+"line": 10.5,
+"odds": 105.0,
+"book": "BetMGM",
 "model": {
 "proj": 10.9,
 "min": 31.6,
-"p": 0.606,
+"p": 0.496,
 "push": 0.0,
-"ev": 0.054
+"ev": 0.017
 }
 },
 {
@@ -256,7 +354,86 @@
 "start": "2027-01-02T02:30:00.000Z",
 "tip_et": "Fri Jan 1, 9:30 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Jordan Walsh",
+"team": "Boston Celtics",
+"stat": "Pts+Reb",
+"side": "Over",
+"n_experts": 3,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 14.5,
+"odds": 425.0,
+"posted": "3:46 PM"
+},
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 8.5,
+"odds": -103.0,
+"posted": "3:45 PM"
+},
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 11.5,
+"odds": 150.0,
+"posted": "3:47 PM"
+}
+],
+"line": 9.5,
+"odds": -115.0,
+"book": "BetMGM",
+"model": {
+"proj": 9.8,
+"min": 15.8,
+"p": 0.486,
+"push": 0.0,
+"ev": -0.092
+}
+},
+{
+"player": "Baylor Scheierman",
+"team": "Boston Celtics",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "no price",
+"why": "Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.",
+"experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1417-1389-85",
+"units": 135.3,
+"line": 7.2,
+"odds": -114.0,
+"posted": "3:31 PM"
+}
+],
+"line": 7.2,
+"odds": -114.0,
+"book": "",
+"model": {
+"proj": 8.3,
+"min": 20.8,
+"p": 0.545,
+"push": 0.0,
+"ev": 0.022
+}
+}
+],
 "other_picks": 0
 }
 ]
