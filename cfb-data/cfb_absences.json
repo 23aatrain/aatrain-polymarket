@@ -614,15 +614,6 @@
       "note": "KOOGA tracker: questionable (Dec 17); OL, starter status unknown"
     },
     {
-      "team": "Oklahoma",
-      "player": "Tory Blaylock",
-      "pos": "RB",
-      "reason": "plans to enter transfer portal",
-      "source": "https://sports.yahoo.com/college-football/articles/oklahoma-sooners-citrus-bowl-opt-210142822.html",
-      "first_seen": "2026-12-15T12:00:00Z",
-      "note": "Roundtable via Yahoo Dec 24: expected absence (portal plan, window opens Jan 4), not confirmed; Ozark Edge lists portal 12/15; Venables won't address individual decisions"
-    },
-    {
       "team": "Oklahoma State",
       "player": "Jaleel Johnson",
       "pos": "EDGE",
@@ -711,15 +702,6 @@
       "source": "https://cfbrosterwatch.com/opt-outs",
       "first_seen": "2026-12-26T12:00:00Z",
       "note": "CFB Roster Watch (updated Dec 27) lists portal entry 2026-12-26; no word on the bowl"
-    },
-    {
-      "team": "Wisconsin",
-      "player": "Matthew Traynor",
-      "pos": "S",
-      "reason": "transfer portal reported",
-      "source": "https://cfbrosterwatch.com/opt-outs",
-      "first_seen": "2026-12-24T12:00:00Z",
-      "note": "CFB Roster Watch (updated Dec 27) lists portal entry 2026-12-24; no word on the bowl"
     },
     {
       "team": "Louisiana Tech",
@@ -1497,33 +1479,6 @@
       "note": "leading tackler; Athlon Dec 31 3:30 PM ET final injury report: questionable, no injury detail; no SEC report found"
     },
     {
-      "team": "Wisconsin",
-      "player": "Dillan Johnson",
-      "pos": "DT",
-      "reason": "transfer portal reported",
-      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
-      "first_seen": "2026-12-20T12:00:00Z",
-      "note": "Blue Chip Dec 20 portal; Kooga (Milwaukee Journal Sentinel Dec 24): questionable for Citrus"
-    },
-    {
-      "team": "Wisconsin",
-      "player": "Jon Jon Kamara",
-      "pos": "LB",
-      "reason": "transfer portal reported",
-      "source": "https://www.koogaprops.com/college-football/citrus-bowl-opt-outs",
-      "first_seen": "2026-12-24T12:00:00Z",
-      "note": "Covers lists portal; Kooga (Milwaukee Journal Sentinel Dec 24): questionable"
-    },
-    {
-      "team": "Wisconsin",
-      "player": "Thomas Heiberger",
-      "pos": "LB",
-      "reason": "plans to transfer",
-      "source": "https://www.koogaprops.com/college-football/citrus-bowl-opt-outs",
-      "first_seen": "2026-12-28T12:00:00Z",
-      "note": "Kooga cites Badgers On SI/ESPN Dec 28; questionable"
-    },
-    {
       "team": "Oklahoma",
       "player": "Courtland Guillory",
       "pos": "CB",
@@ -1614,15 +1569,6 @@
       "note": "Bossier Press (Jan 1) names him among players who have entered the portal; no word on the bowl; not a stats regular; earliest report not found"
     },
     {
-      "team": "Wisconsin",
-      "player": "Danny O'Neil",
-      "pos": "QB",
-      "reason": "transfer portal reported",
-      "source": "https://www.theozarkedge.com/cfb/opt-outs/",
-      "first_seen": "2026-12-15T12:00:00Z",
-      "note": "Ozark Edge (Jan 1) lists portal entry 12/15 (CFBD); no dated word on the Citrus Bowl; not a stats regular"
-    },
-    {
       "team": "Memphis",
       "player": "Beni Mwamba",
       "pos": "CB",
@@ -1711,6 +1657,15 @@
       "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
       "first_seen": "2027-01-01T20:30:00Z",
       "note": "Kooga (updated Jan 1) questionable, no date or source; not a stats regular"
+    },
+    {
+      "team": "Wisconsin",
+      "player": "Deuce Adams",
+      "pos": "QB",
+      "reason": "transfer portal",
+      "source": "https://heavy.com/sports/college-football/wisconsin-louisville-deuce-adams-quarterback-transfer-portal/",
+      "first_seen": "2026-12-18T17:22:56Z",
+      "note": "conflict: Thamel (Dec 18) said he stays through the bowl; Badgers Wire (Jan 1) lists him among Wisconsin opt-outs; did not attempt a pass in 2026"
     }
   ],
   "absences": [
@@ -5979,6 +5934,70 @@
       "source": "https://heavy.com/sports/college-football/north-dakota-state-bison/reiss-kessel-transfer-portal-drew-kessel/",
       "first_seen": "2026-12-22T12:00:00Z",
       "note": "TE; portal entry announced Tue Dec 22 by his agency (10F1); Heavy (Dec 23 20:30 UTC) relays WDAY's Dom Izzo: likely won't play the Arizona Bowl; missed NDSU's last game"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Taylor Heim",
+      "reason": "injury",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-07-30T12:00:00Z",
+      "note": "LB; season-ending knee injury (torn ACL per SBD) suffered before the 2026 season (Franchise OK, dated Jul 30, 2026; SI Dec 29: 'injury just before the season'), so old news; SBD (updated Jan 1 4:01 PM ET): Venables said Jan 1 he is medically cleared but won't play vs Wisconsin"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Tory Blaylock",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/betting/article/2026-27-college-football-bowl-schedule-odds-betting-picks-best-bets-for-lsu-iowa-state-005205925.html",
+      "first_seen": "2026-12-15T12:00:00Z",
+      "note": "RB; portal plan first listed Dec 15 (Ozark Edge); Yahoo betting preview (Dec 31 9:49 PM UTC) says he 'hits the portal and will not play' in the Citrus Bowl"
+    },
+    {
+      "team": "Wisconsin",
+      "player": "Matthew Traynor",
+      "reason": "transfer portal",
+      "source": "https://badgerswire.usatoday.com/story/sports/college/badgers/football/2027/01/01/every-ethos-citrus-bowl-opt-out-oklahoma-shorthanded-vs-wisconsin/93450218007/",
+      "first_seen": "2026-12-24T12:00:00Z",
+      "note": "S; Badgers Wire (Jan 1 21:42 UTC) 'every Wisconsin opt-out': will not be suiting up, plan to enter the portal; first_seen = earlier portal report (https://cfbrosterwatch.com/opt-outs)"
+    },
+    {
+      "team": "Wisconsin",
+      "player": "Dillan Johnson",
+      "reason": "transfer portal",
+      "source": "https://badgerswire.usatoday.com/story/sports/college/badgers/football/2027/01/01/every-ethos-citrus-bowl-opt-out-oklahoma-shorthanded-vs-wisconsin/93450218007/",
+      "first_seen": "2026-12-20T12:00:00Z",
+      "note": "DT; Badgers Wire (Jan 1 21:42 UTC) 'every Wisconsin opt-out': will not be suiting up, plan to enter the portal; first_seen = earlier portal report (https://bluechipanalytics.com/college-football/opt-outs/)"
+    },
+    {
+      "team": "Wisconsin",
+      "player": "Jon Jon Kamara",
+      "reason": "transfer portal",
+      "source": "https://badgerswire.usatoday.com/story/sports/college/badgers/football/2027/01/01/every-ethos-citrus-bowl-opt-out-oklahoma-shorthanded-vs-wisconsin/93450218007/",
+      "first_seen": "2026-12-24T12:00:00Z",
+      "note": "LB; Badgers Wire (Jan 1 21:42 UTC) 'every Wisconsin opt-out': will not be suiting up, plan to enter the portal; first_seen = earlier portal report (https://www.koogaprops.com/college-football/citrus-bowl-opt-outs)"
+    },
+    {
+      "team": "Wisconsin",
+      "player": "Thomas Heiberger",
+      "reason": "transfer portal",
+      "source": "https://badgerswire.usatoday.com/story/sports/college/badgers/football/2027/01/01/every-ethos-citrus-bowl-opt-out-oklahoma-shorthanded-vs-wisconsin/93450218007/",
+      "first_seen": "2026-12-28T12:00:00Z",
+      "note": "LB; Badgers Wire (Jan 1 21:42 UTC) 'every Wisconsin opt-out': will not be suiting up, plan to enter the portal; first_seen = earlier portal report (https://www.koogaprops.com/college-football/citrus-bowl-opt-outs)"
+    },
+    {
+      "team": "Wisconsin",
+      "player": "Danny O'Neil",
+      "reason": "transfer portal",
+      "source": "https://badgerswire.usatoday.com/story/sports/college/badgers/football/2027/01/01/every-ethos-citrus-bowl-opt-out-oklahoma-shorthanded-vs-wisconsin/93450218007/",
+      "first_seen": "2026-12-15T12:00:00Z",
+      "note": "QB; Badgers Wire (Jan 1 21:42 UTC) 'every Wisconsin opt-out': will not be suiting up, plan to enter the portal; first_seen = earlier portal report (https://www.theozarkedge.com/cfb/opt-outs/)"
+    },
+    {
+      "team": "Wisconsin",
+      "player": "Carter Smith",
+      "reason": "transfer portal",
+      "source": "https://badgerswire.usatoday.com/story/sports/college/badgers/football/2027/01/01/every-ethos-citrus-bowl-opt-out-oklahoma-shorthanded-vs-wisconsin/93450218007/",
+      "first_seen": "2026-12-18T12:00:00Z",
+      "note": "QB, did not play in 2026; portal plan first reported by On3 (Pete Nakos) Dec 18 (Heavy, Dec 19); Badgers Wire Jan 1: will not be suiting up"
     }
   ]
 }
